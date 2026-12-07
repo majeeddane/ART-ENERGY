@@ -114,7 +114,7 @@ export function Navbar({ locale }: { locale: Locale }) {
     ...(flags.clients
       ? [{ id: "clients", label: dict.hidden.clients.label }]
       : []),
-    ...(flags.team ? [{ id: "team", label: dict.hidden.team.label }] : []),
+    ...(flags.team ? [{ id: "gifts", label: dict.gifts.label }] : []),
     ...(flags.journal
       ? [{ id: "journal", label: dict.hidden.journal.label }]
       : []),

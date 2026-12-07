@@ -15,6 +15,7 @@ import {
   Clapperboard as LClapperboard,
   Eye as LEye,
   Film as LFilm,
+  Gift as LGift,
   Globe as LGlobe,
   Image as LImage,
   Layers as LLayers,
@@ -22,6 +23,7 @@ import {
   Lightbulb as LLightbulb,
   Lock as LLock,
   Mail as LMail,
+  MapPin as LMapPin,
   Megaphone as LMegaphone,
   Menu as LMenu,
   Mic as LMic,
@@ -107,6 +109,7 @@ export const Clapperboard = make(LClapperboard);
 export const Close = make(LX);
 export const Eye = make(LEye);
 export const Film = make(LFilm);
+export const Gift = make(LGift);
 export const Globe = make(LGlobe);
 export const ImageIcon = make(LImage);
 export const Layers = make(LLayers);
@@ -114,6 +117,7 @@ export const LayoutGrid = make(LLayoutGrid);
 export const Lightbulb = make(LLightbulb);
 export const Lock = make(LLock);
 export const Mail = make(LMail);
+export const MapPin = make(LMapPin);
 export const Megaphone = make(LMegaphone);
 export const Menu = make(LMenu);
 export const Mic = make(LMic);

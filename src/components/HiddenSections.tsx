@@ -2,7 +2,7 @@
 
 import { SectionLabel } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { ArrowUpRight } from "@/components/ui/Icons";
+import { ArrowUpRight, Gift, Lock, Sparkle } from "@/components/ui/Icons";
 import {
   useDict,
   useFlags,
@@ -12,7 +12,6 @@ import type { Locale } from "@content/model";
 import type {
   ClientItem,
   JournalItem,
-  TeamItem,
   WorkItem,
 } from "@content/model";
 
@@ -196,37 +195,45 @@ function ClientCard({ item }: { item: ClientItem }) {
   );
 }
 
-function TeamCard({ item, locale }: { item: TeamItem; locale: Locale }) {
-  const name = pick(locale, item.nameAr, item.nameEn);
-  const role = pick(locale, item.roleAr, item.roleEn);
-  const bio = pick(locale, item.bioAr, item.bioEn);
+type GiftPackage = {
+  number: string;
+  title: string;
+  text: string;
+  features: string[];
+};
+
+function GiftCard({ pkg, badge }: { pkg: GiftPackage; badge: string }) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-line bg-card">
-      <div className="relative aspect-[4/5] bg-gradient-to-br from-teal-500/15 via-gold/10 to-transparent">
-        {item.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={item.image}
-            alt={name}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <span className="absolute inset-0 flex items-center justify-center font-grotesk text-[10px] tracking-[0.24em] text-muted">
-            {name || "ART ENERGY"}
-          </span>
-        )}
-      </div>
-      <div className="p-5">
-        <h3 className="text-lg font-bold">{name}</h3>
-        {role && (
-          <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-gold-700">
-            {role}
-          </p>
-        )}
-        {bio && <p className="mt-3 text-sm leading-7 text-muted">{bio}</p>}
-      </div>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card p-6 shadow-soft transition duration-500 hover:border-gold/50 hover:shadow-soft-hover">
+      <span className="absolute end-5 top-5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-gold-700">
+        {badge}
+      </span>
+      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold-700">
+        <Gift size={22} />
+      </span>
+      <span
+        className="mt-5 font-grotesk text-[10px] tracking-[0.2em] text-muted"
+        dir="ltr"
+      >
+        {pkg.number}
+      </span>
+      <h3 className="mt-1 text-xl font-bold">{pkg.title}</h3>
+      <p className="mt-2 text-sm leading-7 text-muted">{pkg.text}</p>
+      <ul className="mt-5 space-y-2 border-t border-line pt-4">
+        {pkg.features.map((feature) => (
+          <li
+            key={feature}
+            className="flex items-center gap-2 text-[0.8rem] text-foreground/75"
+          >
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+            {feature}
+          </li>
+        ))}
+      </ul>
+      <span className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-line bg-canvas py-3 text-xs font-semibold text-muted">
+        <Lock size={13} />
+        {badge}
+      </span>
     </article>
   );
 }
@@ -364,36 +371,32 @@ export function HiddenSections({ locale }: { locale: Locale }) {
           />
         ))}
 
-      {flags.team &&
-        (hidden.team.length > 0 ? (
-          <section
-            id="team"
-            className="border-y border-line bg-canvas py-20 text-foreground sm:py-24"
-          >
-            <div className="container">
-              <Head
-                label={dict.hidden.team.label}
-                title={dict.hidden.team.title}
-                text={dict.hidden.team.text}
-                tone="light"
-              />
-              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {hidden.team.map((item, index) => (
-                  <Reveal key={item.id} delay={index * 0.05}>
-                    <TeamCard item={item} locale={locale} />
-                  </Reveal>
-                ))}
-              </div>
+      {flags.team && (
+        <section
+          id="gifts"
+          className="border-y border-line bg-canvas py-20 text-foreground sm:py-24"
+        >
+          <div className="container">
+            <Head
+              label={dict.gifts.label}
+              title={dict.gifts.title}
+              text={dict.gifts.text}
+              tone="light"
+            />
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {dict.gifts.items.map((pkg, index) => (
+                <Reveal key={pkg.number} delay={index * 0.05}>
+                  <GiftCard pkg={pkg} badge={dict.gifts.badge} />
+                </Reveal>
+              ))}
             </div>
-          </section>
-        ) : (
-          <Placeholder
-            id="team"
-            label={dict.hidden.team.label}
-            title={dict.hidden.team.title}
-            text={dict.hidden.team.text}
-          />
-        ))}
+            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-dashed border-gold/40 bg-gold/[0.06] px-5 py-4 text-sm text-foreground/70">
+              <Sparkle size={16} className="mt-0.5 shrink-0 text-gold-700" />
+              <p className="leading-7">{dict.gifts.note}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {flags.journal &&
         (hidden.journal.length > 0 ? (

@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Check,
   Mail,
+  MapPin,
   Phone,
   Send,
   WhatsApp,
@@ -244,6 +245,19 @@ export function Contact({ locale }: { locale: Locale }) {
                 className="shrink-0 text-white/30 transition group-hover:text-[#F2E04E] rtl:-scale-x-100"
               />
             </a>
+            <div className="flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.03] p-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#3DC1C5]/40 text-[#3DC1C5]">
+                <MapPin size={18} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[10px] uppercase tracking-[0.2em] text-white/40">
+                  {dict.contact.addressLabel}
+                </span>
+                <span className="mt-0.5 block text-sm font-medium leading-6 text-[#F7F2E9]">
+                  {locale === "ar" ? settings.addressAr : settings.addressEn}
+                </span>
+              </span>
+            </div>
           </div>
 
           <div className="mt-10 flex items-center gap-3">

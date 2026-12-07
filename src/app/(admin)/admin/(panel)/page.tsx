@@ -53,12 +53,11 @@ export default async function AdminOverviewPage() {
   const hiddenCount =
     data.hidden.work.length +
     data.hidden.clients.length +
-    data.hidden.team.length +
     data.hidden.journal.length;
 
   const inquiriesCount = await getContactInquiryCount({});
   const clientsCount = data.hidden.clients.length;
-  const teamCount = data.hidden.team.length;
+  const giftCount = dict.gifts.items.length;
   const journalCount = data.hidden.journal.length;
 
   const enabledFlags = (
@@ -68,7 +67,7 @@ export default async function AdminOverviewPage() {
   const flagLabels: Record<keyof typeof data.flags, string> = {
     work: "الأعمال",
     clients: "العملاء",
-    team: "الفريق",
+    team: "الهدايا",
     journal: "المدونة",
   };
 
@@ -133,9 +132,9 @@ export default async function AdminOverviewPage() {
           icon={<ImageIcon size={16} />}
         />
         <StatCard
-          label="أعضاء الفريق"
-          value={teamCount}
-          hint="أعضاء الفريق المعروضون"
+          label="باقات الهدايا"
+          value={giftCount}
+          hint="باقات دعائية — قريبًا"
           tone="green"
           icon={<ImageIcon size={16} />}
         />

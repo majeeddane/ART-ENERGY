@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   ChartColumn,
   Mail,
+  MapPin,
   Megaphone,
   Palette,
   Phone,
@@ -37,7 +38,7 @@ export function Footer({ locale }: { locale: Locale }) {
     ...(flags.clients
       ? [{ id: "clients", label: dict.hidden.clients.label }]
       : []),
-    ...(flags.team ? [{ id: "team", label: dict.hidden.team.label }] : []),
+    ...(flags.team ? [{ id: "gifts", label: dict.gifts.label }] : []),
     ...(flags.journal
       ? [{ id: "journal", label: dict.hidden.journal.label }]
       : []),
@@ -158,6 +159,14 @@ export function Footer({ locale }: { locale: Locale }) {
                   </span>
                 </a>
               </li>
+              {(settings.addressAr || settings.addressEn) && (
+                <li className="flex items-center gap-3 text-white/60">
+                  <MapPin size={14} className="shrink-0 text-[#3DC1C5]" />
+                  <span className="leading-6">
+                    {locale === "ar" ? settings.addressAr : settings.addressEn}
+                  </span>
+                </li>
+              )}
             </ul>
 
             {socials.length > 0 && (
@@ -190,7 +199,30 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="relative mt-16 flex flex-col gap-3 border-t border-white/10 py-6 text-[10px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative mt-14 border-t border-white/10 pt-6">
+          <p className="eyebrow text-[9px] text-[#F2E04E]/70">
+            {dict.footer.officialTitle}
+          </p>
+          <div className="mt-4 grid gap-3 text-[11px] leading-6 text-white/55 sm:grid-cols-3 sm:items-center">
+            <p className="font-semibold text-white/75">
+              {dict.footer.officialCompany}
+            </p>
+            <p>
+              {dict.footer.crLabel}:{" "}
+              <span className="font-grotesk text-white/75" dir="ltr">
+                {dict.footer.crNumber}
+              </span>
+            </p>
+            <p>
+              {dict.footer.vatLabel}:{" "}
+              <span className="font-grotesk text-white/75" dir="ltr">
+                {dict.footer.vatNumber}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div className="relative mt-8 flex flex-col gap-3 border-t border-white/10 py-6 text-[10px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} ART ENERGY — {dict.footer.rights}
           </p>

@@ -7,14 +7,14 @@ import { ChevronDown } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
 import { newId } from "@/lib/admin-client";
 import type { SiteData } from "@content/site";
-import type { ClientItem, HiddenData, JournalItem, TeamItem, WorkItem } from "@content/model";
+import type { ClientItem, HiddenData, JournalItem, WorkItem } from "@content/model";
 
 type HiddenKey = keyof HiddenData;
 
 const TAB_META: Record<HiddenKey, { label: string; hint: string; anchor: string }> = {
   work: { label: "الأعمال", hint: "أضف المشاريع مع صورة وتصنيف وسنة ورابط اختياري.", anchor: "#work" },
   clients: { label: "العملاء", hint: "أضف أسماء العملاء وشعاراتهم وروابط مواقعهم.", anchor: "#clients" },
-  team: { label: "الفريق", hint: "أضف أعضاء الفريق مع الصورة والدور والنبذة.", anchor: "#team" },
+  team: { label: "الهدايا الدعائية", hint: "قسم باقات الهدايا الدعائية — ستُفعَّل الباقات للطلب لاحقًا.", anchor: "#gifts" },
   journal: { label: "المدونة", hint: "أضف المقالات مع التاريخ والمقتطف والرابط.", anchor: "#journal" },
 };
 
@@ -185,40 +185,6 @@ function ClientList({ items, onChange }: { items: ClientItem[]; onChange: (items
   );
 }
 
-function TeamList({ items, onChange }: { items: TeamItem[]; onChange: (items: TeamItem[]) => void }) {
-  const update = (index: number, patch: Partial<TeamItem>) => onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
-  return (
-    <div className="space-y-3">
-      {items.map((item, index) => (
-        <Shell key={item.id} index={index} title={item.nameAr || item.nameEn} onMove={(direction) => onChange(moveItem(items, index, direction))} canMoveUp={index > 0} canMoveDown={index < items.length - 1} onDelete={() => onChange(items.filter((_, i) => i !== index))}>
-          <Field label="الاسم (عربي)">
-            <input className="admin-input" value={item.nameAr} onChange={(event) => update(index, { nameAr: event.target.value })} />
-          </Field>
-          <Field label="الاسم (إنجليزي)">
-            <input className="admin-input" dir="ltr" value={item.nameEn} onChange={(event) => update(index, { nameEn: event.target.value })} />
-          </Field>
-          <Field label="الدور (عربي)">
-            <input className="admin-input" value={item.roleAr} onChange={(event) => update(index, { roleAr: event.target.value })} />
-          </Field>
-          <Field label="الدور (إنجليزي)">
-            <input className="admin-input" dir="ltr" value={item.roleEn} onChange={(event) => update(index, { roleEn: event.target.value })} />
-          </Field>
-          <Field label="نبذة (عربي)" className="sm:col-span-2">
-            <textarea className="admin-textarea" value={item.bioAr} onChange={(event) => update(index, { bioAr: event.target.value })} />
-          </Field>
-          <Field label="نبذة (إنجليزي)" className="sm:col-span-2">
-            <textarea className="admin-textarea" dir="ltr" value={item.bioEn} onChange={(event) => update(index, { bioEn: event.target.value })} />
-          </Field>
-          <div className="sm:col-span-2">
-            <ImageField label="صورة العضو" value={item.image} onChange={(value) => update(index, { image: value })} />
-          </div>
-        </Shell>
-      ))}
-      <AddButton label="إضافة عضو" onClick={() => onChange([...items, { id: newId(), nameAr: "", nameEn: "", roleAr: "", roleEn: "", bioAr: "", bioEn: "", image: "" }])} />
-    </div>
-  );
-}
-
 function JournalList({ items, onChange }: { items: JournalItem[]; onChange: (items: JournalItem[]) => void }) {
   const update = (index: number, patch: Partial<JournalItem>) => onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
   return (
@@ -272,14 +238,15 @@ export function SectionsEditor({ initialData }: { initialData: SiteData }) {
   };
 
   const meta = TAB_META[tab];
-  const count = draft.hidden[tab].length;
+  const giftCount = draft.content.ar.gifts.items.length;
+  const count = tab === "team" ? giftCount : draft.hidden[tab].length;
 
   return (
     <div>
       <PageHeader
         eyebrow="HIDDEN SECTIONS / الأقسام المخفية"
         title="الأقسام المخفية"
-        description="أضف الأعمال والعملاء والفريق والمقالات. كل عنصر هنا يظهر تلقائيًا عند تفعيل القسم."
+        description="أضف الأعمال والعملاء والهدايا والمقالات. كل عنصر هنا يظهر تلقائيًا عند تفعيل القسم."
       />
 
       <div className="admin-tabs mb-4 overflow-x-auto">
@@ -292,7 +259,7 @@ export function SectionsEditor({ initialData }: { initialData: SiteData }) {
           >
             {TAB_META[key].label}
             <span className={cn("font-grotesk text-[9px]", tab === key ? "text-[#F2E04E]/60" : "text-[#B3ABA0]")}>
-              {draft.hidden[key].length}
+              {key === "team" ? giftCount : draft.hidden[key].length}
             </span>
           </button>
         ))}
@@ -326,7 +293,11 @@ export function SectionsEditor({ initialData }: { initialData: SiteData }) {
           <div className="mt-4">
             {tab === "work" && <WorkList items={draft.hidden.work} onChange={(items) => setHidden("work", items)} />}
             {tab === "clients" && <ClientList items={draft.hidden.clients} onChange={(items) => setHidden("clients", items)} />}
-            {tab === "team" && <TeamList items={draft.hidden.team} onChange={(items) => setHidden("team", items)} />}
+            {tab === "team" && (
+              <Notice tone="info">
+                باقات الهدايا الدعائية جاهزة للعرض في الموقع بشارة «قريبًا». سيتم تفعيل إدارة الباقات والطلب لاحقًا.
+              </Notice>
+            )}
             {tab === "journal" && <JournalList items={draft.hidden.journal} onChange={(items) => setHidden("journal", items)} />}
           </div>
         </Card>

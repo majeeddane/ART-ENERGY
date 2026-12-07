@@ -255,7 +255,7 @@ export function AppearanceManager({ initialData }: { initialData: SiteData }) {
                     : key === "clients"
                       ? "قسم العملاء"
                       : key === "team"
-                        ? "قسم الفريق"
+                        ? "قسم الهدايا الدعائية"
                         : "قسم المدونة"
                 }
                 checked={draft.flags[key as keyof typeof draft.flags]}

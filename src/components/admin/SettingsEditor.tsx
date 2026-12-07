@@ -17,8 +17,8 @@ const FLAG_COPY: Record<keyof FeatureFlags, { label: string; description: string
     description: "شعارات العملاء والشراكات.",
   },
   team: {
-    label: "قسم الفريق",
-    description: "بطاقات أعضاء الفريق والأدوار والنبذات.",
+    label: "قسم الهدايا الدعائية",
+    description: "باقات الهدايا الدعائية — معروضة بشارة «قريبًا» لحين تفعيل الطلب.",
   },
   journal: {
     label: "قسم المدونة",
@@ -206,7 +206,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteData }) {
                 onChange={(event) => setSettings({ phoneDisplay: event.target.value })}
               />
             </Field>
-            <Field label="رابط الهاتف" hint="مثال: tel:+966557897425">
+            <Field label="رابط الهاتف" hint="مثال: tel:+966550561844">
               <input
                 className="admin-input"
                 dir="ltr"
@@ -216,7 +216,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteData }) {
             </Field>
             <Field
               label="رقم واتساب"
-              hint="أرقام فقط مع رمز الدولة، بدون + أو مسافات. مثال: 966557897425"
+              hint="أرقام فقط مع رمز الدولة، بدون + أو مسافات. مثال: 966550561844"
             >
               <input
                 className="admin-input"

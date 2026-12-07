@@ -171,10 +171,10 @@ content/site.ts
 
 ```ts
 export const siteConfig = {
-  email: "Waterkind0@gmail.com",
-  phoneDisplay: "+966 55 789 7425",
-  phoneHref: "tel:+966557897425",
-  whatsapp: "966557897425",
+  email: "info.art.energy.media@gmail.com",
+  phoneDisplay: "0550561844",
+  phoneHref: "tel:+966550561844",
+  whatsapp: "966550561844",
   // ...
 };
 ```
@@ -291,7 +291,7 @@ src/app/api/contact/route.ts
    ```env
    RESEND_API_KEY=re_xxxxxxxx
    CONTACT_FROM_EMAIL="ART ENERGY <website@your-domain.com>"
-   CONTACT_TO_EMAIL=Waterkind0@gmail.com
+   CONTACT_TO_EMAIL=info.art.energy.media@gmail.com
    ```
 
 ### الخيار 3 — Webhook عام
