@@ -19,11 +19,16 @@ export function Reveal({
   once?: boolean;
 }) {
   const reduced = useReducedMotionSafe();
+  // Always start visible; animation only adds entrance effect on scroll.
+  // This ensures text is never hidden if JS is slow or disabled.
+  const initial = reduced ? false : { opacity: 1, y: 0 };
+  const whileInView = { opacity: 1, y: 0 };
+
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={initial}
+      whileInView={whileInView}
       viewport={{ once, margin: "-10% 0px -12% 0px" }}
       transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
     >
@@ -44,7 +49,7 @@ export function Stagger({
   return (
     <motion.div
       className={className}
-      initial="hidden"
+      initial="show"
       whileInView="show"
       viewport={{ once: true, margin: "-8%" }}
       variants={{
@@ -94,13 +99,14 @@ export function WordReveal({
   const reduced = useReducedMotionSafe();
   const words = text.split(" ");
   if (reduced) return <Tag className={className}>{text}</Tag>;
+  // Default visible; animation adds subtle word-level delay
   return (
     <Tag className={cn(className)}>
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
           className="inline-block overflow-hidden pb-[0.06em] align-bottom"
-          initial="hidden"
+          initial="show"
           whileInView="show"
           viewport={{ once: true, margin: "-12%" }}
         >

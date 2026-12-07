@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "@/components/ui/Icons";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { cn, scrollToSection } from "@/lib/utils";
@@ -36,7 +36,8 @@ export function Hero({ locale }: { locale: Locale }) {
         alt={dict.meta.ogAlt}
         fill
         priority
-        unoptimized={/^https?:\/\//i.test(heroImage)}
+        fetchPriority="high"
+        quality={82}
         sizes="100vw"
         className="object-cover object-center"
       />
@@ -52,8 +53,8 @@ export function Hero({ locale }: { locale: Locale }) {
         <div className="max-w-[44rem]">
           {/* brand lockup over the image */}
           <motion.div
-            className="inline-flex flex-col items-start"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+            className="hero-reveal inline-flex flex-col items-start"
+            initial={reduced ? false : { opacity: 1, y: 0 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.1, ease }}
           >
@@ -77,10 +78,10 @@ export function Hero({ locale }: { locale: Locale }) {
               <span key={line} className="block overflow-hidden pb-[0.04em]">
                 <motion.span
                   className={cn(
-                    "block",
+                    "hero-reveal block",
                     i === 2 && "text-[#F0D48A]",
                   )}
-                  initial={reduced ? false : { y: "110%" }}
+                  initial="show"
                   animate={ready ? { y: "0%" } : {}}
                   transition={{
                     duration: 1.05,
@@ -95,8 +96,8 @@ export function Hero({ locale }: { locale: Locale }) {
           </h1>
 
           <motion.div
-            className="mt-6 max-w-xl sm:mt-7"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+            className="hero-reveal mt-6 max-w-xl sm:mt-7"
+            initial="show"
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.42, ease }}
           >
@@ -109,8 +110,8 @@ export function Hero({ locale }: { locale: Locale }) {
           </motion.div>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-3"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+            className="hero-reveal mt-8 flex flex-wrap items-center gap-3"
+            initial="show"
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.52, ease }}
           >
@@ -133,28 +134,19 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* scroll cue, kept away from the copy */}
-      <motion.button
+      {/* scroll cue - simplified, always visible text */}
+      <button
         type="button"
         onClick={() => scrollToSection("about")}
-        className="absolute bottom-10 end-8 z-20 hidden flex-col items-center gap-3 text-[#F7F2E9]/55 transition hover:text-[#F7F2E9] lg:flex"
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ delay: 1.1, duration: 0.8 }}
+        className="absolute bottom-10 end-8 z-20 lg:flex flex-col items-center gap-3 text-[#F7F2E9]/55 transition hover:text-[#F7F2E9]"
       >
         <span className="font-grotesk text-[8.5px] uppercase tracking-[0.32em]" dir="ltr">
           Scroll
         </span>
-        <span className="relative h-14 w-px overflow-hidden bg-white/25">
-          <motion.span
-            className="absolute inset-x-0 top-0 h-4 bg-[#F2E04E]/80"
-            animate={{ y: [-16, 56] }}
-            transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
+        <span className="relative h-14 w-px overflow-hidden bg-white/25" />
         <ArrowDown size={13} />
         <span className="sr-only">{dict.ui.scroll}</span>
-      </motion.button>
+      </button>
     </section>
   );
 }

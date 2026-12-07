@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m as motion, useScroll, useTransform } from "framer-motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { Sparkle, Check } from "@/components/ui/Icons";
 import { Icon3D } from "@/components/ui/Icon3D";
 import { SectionLabel } from "@/components/ui/Section";
-import { WordReveal, Reveal } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 import { useDict } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 
@@ -33,14 +33,13 @@ function IdeaVisual({ top, bottom }: { top: string; bottom: string }) {
       <div className="absolute inset-6 rounded-full border border-ink/10" />
       <div className="absolute inset-0 rounded-full border border-gold/35 bg-[radial-gradient(circle_at_32%_24%,#FFFDF8_0%,#FAF2DD_48%,#EEE0BA_100%)] shadow-[0_40px_90px_-55px_rgba(209,162,70,0.5)]" />
       <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.55),transparent_55%)]" />
-      <div className="dot-grid absolute inset-0 rounded-full opacity-[0.16]" />
 
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
           className="absolute"
           style={
             reduced
-              ? { opacity: 0 }
+              ? { opacity: 1 }
               : { opacity: qOpacity, scale: qScale, rotate: qRotate, y: qY }
           }
         >
@@ -60,7 +59,7 @@ function IdeaVisual({ top, bottom }: { top: string; bottom: string }) {
           }
         >
           <span className="absolute h-[80%] w-[80%] rounded-full border border-ink/10" />
-          <Icon3D name="light-bulb" size={176} className="drop-shadow-[0_18px_28px_rgba(11,39,48,0.22)]" priority />
+          <Icon3D name="light-bulb" size={176} className="drop-shadow-[0_18px_28px_rgba(11,39,48,0.22)]" />
         </motion.div>
       </div>
 
@@ -155,10 +154,11 @@ export function About({ locale }: { locale: Locale }) {
             <h2 className="section-title mt-3 max-w-2xl font-display">
               {dict.about.title}
             </h2>
-            <WordReveal
-              text={dict.about.body}
-              className="mt-7 max-w-2xl text-lg leading-9 text-muted sm:text-xl sm:leading-10"
-            />
+            <Reveal>
+              <p className="mt-7 max-w-2xl text-lg leading-9 text-muted sm:text-xl sm:leading-10">
+                {dict.about.body}
+              </p>
+            </Reveal>
 
             <ul className="mt-9 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {dict.about.specialties.map((item, i) => (
