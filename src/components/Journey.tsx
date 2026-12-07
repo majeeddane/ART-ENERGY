@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m as motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { SectionLabel } from "@/components/ui/Section";
 import { Icon3D } from "@/components/ui/Icon3D";
 import type { Icon3DName } from "@/components/ui/Icon3D";
@@ -201,7 +201,7 @@ export function Journey({ locale }: { locale: Locale }) {
               <motion.div
                 key={stage.number}
                 id={`journey-${stage.number}`}
-                initial={{ opacity: 0, y: 28 }}
+                initial="show"
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-15%" }}
                 transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
