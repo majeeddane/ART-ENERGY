@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import { previews } from "@/components/ServicePreviews";
 import { SectionLabel } from "@/components/ui/Section";
 import { ArrowUpRight, Check } from "@/components/ui/Icons";
@@ -24,79 +23,98 @@ export function Services({ locale }: { locale: Locale }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const stRef = useRef<ScrollTrigger | null>(null);
+  const stRef = useRef<ScrollTriggerType | null>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     if (reduced) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 1024px)", () => {
-      const pin = viewportRef.current;
-      const track = trackRef.current;
-      if (!pin || !track) return;
+    let disposed = false;
+    let revert: (() => void) | null = null;
 
-      const amount = () => {
-        const panel = track.querySelector<HTMLElement>(".service-panel");
-        if (!panel) return 0;
-        const styles = getComputedStyle(track);
-        const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
-        return (
-          (dict.services.items.length - 1) * (panel.offsetWidth + gap)
-        );
-      };
-      const isRtl = document.documentElement.dir === "rtl";
+    (async () => {
+      const [gsapModule, triggerModule] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (disposed) return;
 
-      const tween = gsap.to(track, {
-        x: () => (isRtl ? amount() : -amount()),
-        ease: "none",
-        scrollTrigger: {
-          trigger: pin,
-          start: "top top",
-          end: () => `+=${amount() + window.innerHeight * 0.3}`,
-          pin: true,
-          scrub: 0.8,
-          snap: {
-            snapTo: 1 / (dict.services.items.length - 1),
-            duration: { min: 0.2, max: 0.6 },
-            delay: 0.08,
-            ease: "power2.inOut",
+      const gsap = gsapModule.gsap;
+      const ScrollTrigger = triggerModule.ScrollTrigger;
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1024px)", () => {
+        const pin = viewportRef.current;
+        const track = trackRef.current;
+        if (!pin || !track) return;
+
+        const amount = () => {
+          const panel = track.querySelector<HTMLElement>(".service-panel");
+          if (!panel) return 0;
+          const styles = getComputedStyle(track);
+          const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+          return (
+            (dict.services.items.length - 1) * (panel.offsetWidth + gap)
+          );
+        };
+        const isRtl = document.documentElement.dir === "rtl";
+
+        const tween = gsap.to(track, {
+          x: () => (isRtl ? amount() : -amount()),
+          ease: "none",
+          scrollTrigger: {
+            trigger: pin,
+            start: "top top",
+            end: () => `+=${amount() + window.innerHeight * 0.3}`,
+            pin: true,
+            scrub: 0.8,
+            snap: {
+              snapTo: 1 / (dict.services.items.length - 1),
+              duration: { min: 0.2, max: 0.6 },
+              delay: 0.08,
+              ease: "power2.inOut",
+            },
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${self.progress})`;
+              }
+              const idx = Math.min(
+                dict.services.items.length - 1,
+                Math.round(self.progress * (dict.services.items.length - 1)),
+              );
+              setActive((prev) => (prev === idx ? prev : idx));
+            },
           },
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (progressRef.current) {
-              progressRef.current.style.transform = `scaleX(${self.progress})`;
-            }
-            const idx = Math.min(
-              dict.services.items.length - 1,
-              Math.round(self.progress * (dict.services.items.length - 1)),
-            );
-            setActive((prev) => (prev === idx ? prev : idx));
-          },
-        },
+        });
+
+        stRef.current = tween.scrollTrigger ?? null;
+        ScrollTrigger.refresh();
+
+        return () => {
+          stRef.current = null;
+          tween.scrollTrigger?.kill();
+          tween.kill();
+          gsap.set(track, { clearProps: "x" });
+        };
       });
 
-      stRef.current = tween.scrollTrigger ?? null;
-      ScrollTrigger.refresh();
-
-      return () => {
-        stRef.current = null;
-        tween.scrollTrigger?.kill();
-        tween.kill();
-        gsap.set(track, { clearProps: "x" });
+      const refresh = () => ScrollTrigger.refresh();
+      window.addEventListener("load", refresh);
+      const t = window.setTimeout(refresh, 700);
+      revert = () => {
+        window.removeEventListener("load", refresh);
+        window.clearTimeout(t);
+        mm.revert();
       };
-    });
-
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    const t = window.setTimeout(refresh, 700);
+    })();
 
     return () => {
-      window.removeEventListener("load", refresh);
-      window.clearTimeout(t);
-      mm.revert();
+      disposed = true;
+      revert?.();
+      stRef.current = null;
     };
   }, [reduced, dict.services.items.length]);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { BrandMark } from "@/components/brand/Logo";
 import { Icon3D } from "@/components/ui/Icon3D";
 import { Layers, LayoutGrid, PenTool, Play, Sparkle } from "@/components/ui/Icons";

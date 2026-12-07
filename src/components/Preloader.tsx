@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { Icon3D } from "@/components/ui/Icon3D";
 
@@ -51,7 +51,7 @@ export function Preloader({ skipLabel }: { skipLabel: string }) {
     if (started.current) return;
     started.current = true;
 
-    const duration = 600;
+    const duration = 420;
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
@@ -144,7 +144,6 @@ export function Preloader({ skipLabel }: { skipLabel: string }) {
               <Icon3D
                 name="light-bulb"
                 size={116}
-                priority
                 className="drop-shadow-[0_22px_36px_rgba(0,0,0,0.45)]"
               />
             </motion.div>

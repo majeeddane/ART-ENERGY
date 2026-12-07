@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/Section";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { Icon3D } from "@/components/ui/Icon3D";
@@ -84,7 +84,7 @@ export function Campaigns({ locale }: { locale: Locale }) {
           <div className="relative mx-auto w-full max-w-[520px]">
             <motion.div
               className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_50px_120px_-60px_rgba(0,0,0,0.9)]"
-              initial={{ opacity: 0, y: 24 }}
+              initial="show"
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-15%" }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}

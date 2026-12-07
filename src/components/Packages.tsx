@@ -1,21 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { PackageBuilder } from "@/components/PackageBuilder";
 import { SectionLabel } from "@/components/ui/Section";
-import { ArrowUpRight, Check, Sparkle } from "@/components/ui/Icons";
+import { ArrowUpRight, Check, Sparkle, WhatsApp } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { useQuote } from "@/components/providers/QuoteProvider";
 import { useSound } from "@/components/providers/SoundProvider";
-import { cn, scrollToSection } from "@/lib/utils";
+import { cn, scrollToSection, whatsappLink } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
-import { useDict } from "@/components/providers/SiteDataProvider";
+import { useDict, useSettings } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 
 export function Packages({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
+  const settings = useSettings();
   const [tab, setTab] = useState<"ready" | "builder">("ready");
   const { selectPackage, quote } = useQuote();
   const { play } = useSound();
@@ -132,14 +133,16 @@ export function Packages({ locale }: { locale: Locale }) {
                             >
                               {plan.number}
                             </span>
-                            <span
-                              className={cn(
-                                "eyebrow text-[8px]",
-                                featured ? "text-[#F2E04E]/70" : "text-muted",
-                              )}
-                            >
-                              {dict.packages.period}
-                            </span>
+                            {featured ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#F2E04E] px-2.5 py-1 text-[9px] font-bold leading-none text-[#0B2730] shadow-[0_10px_24px_-12px_rgba(242,224,78,0.9)]">
+                                <Sparkle size={10} />
+                                {dict.packages.featured}
+                              </span>
+                            ) : (
+                              <span className="eyebrow text-[8px] text-muted">
+                                {dict.packages.period}
+                              </span>
+                            )}
                           </div>
 
                           <div className="mt-7">
@@ -215,22 +218,45 @@ export function Packages({ locale }: { locale: Locale }) {
                                   : "btn-primary",
                               )}
                             >
-                              {dict.packages.cta}
+                              {dict.packages.addToQuote}
                               <ArrowUpRight size={15} className="rtl:-scale-x-100" />
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => customise(plan.number, plan.name)}
-                              className={cn(
-                                "flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-[10px] transition",
-                                featured
-                                  ? "text-white/40 hover:text-[#F2E04E]"
-                                  : "text-muted hover:text-foreground",
-                              )}
-                            >
-                              <Sparkle size={11} />
-                              {dict.packages.tabBuilder}
-                            </button>
+                            <div className="flex items-center justify-between gap-2">
+                              <button
+                                type="button"
+                                onClick={() => customise(plan.number, plan.name)}
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 rounded-full px-1 py-1.5 text-[10px] transition",
+                                  featured
+                                    ? "text-white/55 hover:text-[#F2E04E]"
+                                    : "text-muted hover:text-foreground",
+                                )}
+                              >
+                                <Sparkle size={11} />
+                                {dict.packages.tabBuilder}
+                              </button>
+                              <a
+                                href={whatsappLink(
+                                  dict.packages.whatsappTemplate.replace(
+                                    "{package}",
+                                    plan.name,
+                                  ),
+                                  settings.whatsapp,
+                                )}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${dict.packages.whatsapp} — ${plan.name}`}
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[10px] font-semibold transition",
+                                  featured
+                                    ? "text-[#F2E04E]/85 hover:text-[#F2E04E]"
+                                    : "text-[#0F7480] hover:text-[#139CAA]",
+                                )}
+                              >
+                                <WhatsApp size={13} />
+                                {dict.packages.whatsapp}
+                              </a>
+                            </div>
                           </div>
 
                         </TiltCard>

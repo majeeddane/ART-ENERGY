@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/Section";
 import { Check } from "@/components/ui/Icons";
 import { Icon3D } from "@/components/ui/Icon3D";
@@ -46,7 +46,7 @@ export function WhyUs({ locale }: { locale: Locale }) {
           {dict.why.items.map((item, i) => (
             <motion.div
               key={item}
-              initial={{ opacity: 0, y: 22 }}
+              initial="show"
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}

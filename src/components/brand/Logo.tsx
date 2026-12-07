@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 import { cn } from "@/lib/utils";
 
@@ -141,10 +142,13 @@ export function Wordmark({
       aria-label="ART ENERGY — Advertising, marketing and media production"
     >
       {logoSrc ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={logoSrc}
           alt="ART ENERGY"
+          width={512}
+          height={512}
+          quality={90}
+          sizes="(max-width: 640px) 120px, 176px"
           className={cn(
             "shrink-0 rounded-lg bg-white object-contain ring-1 ring-black/5",
             logoClassName ?? "h-11 w-auto max-w-[11rem]",

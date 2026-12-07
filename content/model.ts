@@ -20,6 +20,10 @@ export type SiteSettings = {
   nameAr: string;
   nameEn: string;
   legalName: string;
+  companyAr: string;
+  companyEn: string;
+  commercialRegistration: string;
+  vatNumber: string;
   url: string;
   email: string;
   phoneDisplay: string;

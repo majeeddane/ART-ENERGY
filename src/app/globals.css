@@ -345,7 +345,6 @@ html[dir="ltr"] .section-title {
     color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
 }
 .btn:active {
   transform: scale(0.97);
@@ -531,7 +530,6 @@ html[dir="ltr"] .section-title {
 .tilt-inner {
   transform-style: preserve-3d;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
 }
 .tilt-glare {
   background: radial-gradient(
@@ -587,7 +585,6 @@ html[dir="rtl"] .flip:focus-within .flip-inner {
 /* service panels */
 .service-track {
   display: flex;
-  will-change: transform;
 }
 .service-panel {
   width: 100%;
@@ -843,3 +840,67 @@ input[type="number"]::-webkit-inner-spin-button {
     display: none !important;
   }
 }
+
+/* ───────────────────────────────────────────────────────────
+   Mobile paint guard
+   The hero copy is animated on desktop, but on phones it must be
+   visible in the very first HTML paint (LCP) instead of waiting
+   for hydration. These rules neutralise the inline motion styles.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .hero-reveal,
+  .hero-reveal > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────
+   Horizontal rails
+   Vertical scrolling always wins; horizontal panning is contained
+   to the rail so the page itself never scrolls sideways.
+   ─────────────────────────────────────────────────────────── */
+.rail {
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.25rem;
+}
+.rail > * {
+  scroll-snap-stop: normal;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Comfortable touch targets (WCAG 2.5.8 / Apple HIG). Text links keep
+   their natural flow; controls and icon links get a 44px box. */
+@media (pointer: coarse) {
+  button,
+  .btn,
+  a[aria-label] {
+    min-height: 44px;
+  }
+  a[aria-label] {
+    min-width: 44px;
+  }
+}
+
+/* Phones: skip the most expensive paint work (full-page grain blending and
+   very wide blur radii) while keeping the teal/gold glow identity intact. */
+@media (max-width: 767px) {
+  .grain::after {
+    display: none;
+  }
+  .blur-3xl {
+    filter: blur(28px);
+  }
+  .blur-2xl {
+    filter: blur(20px);
+  }
+}
+

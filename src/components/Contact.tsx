@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/Section";
 import { ChartColumn } from "@/components/ui/Icons";
 import {
@@ -129,6 +129,7 @@ export function Contact({ locale }: { locale: Locale }) {
       if (res.ok && data.ok) {
         setStatus("success");
         play("success");
+        window.dispatchEvent(new Event("ae:contact-success"));
       } else if (data.fallback) {
         setStatus("fallback");
         play("click");
