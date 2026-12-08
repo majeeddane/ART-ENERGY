@@ -21,11 +21,12 @@ import { HiddenSections } from "@/components/HiddenSections";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { SoundProvider } from "@/components/providers/SoundProvider";
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
-import { useDict } from "@/components/providers/SiteDataProvider";
+import { useDict, useFlags } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 
 export function Site({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
+  const flags = useFlags();
 
   return (
     <SoundProvider>
@@ -47,7 +48,7 @@ export function Site({ locale }: { locale: Locale }) {
             <Capabilities locale={locale} />
             <Services locale={locale} />
             <Journey locale={locale} />
-            <Packages locale={locale} />
+            {flags.packages && <Packages locale={locale} />}
             <Production locale={locale} />
             <Campaigns locale={locale} />
             <WhyUs locale={locale} />

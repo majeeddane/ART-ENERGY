@@ -64,7 +64,7 @@ export default async function AdminOverviewPage() {
     Object.keys(data.flags) as Array<keyof typeof data.flags>
   ).filter((key) => data.flags[key]);
 
-  const flagLabels: Record<keyof typeof data.flags, string> = {
+  const flagLabels: Record<"work" | "clients" | "team" | "journal", string> = {
     work: "الأعمال",
     clients: "العملاء",
     team: "الهدايا",

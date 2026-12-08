@@ -47,7 +47,7 @@ export function FloatingWhatsApp({ locale }: { locale: Locale }) {
         aria-label={dict.contact.whatsappCta}
         className="group flex items-center gap-2.5"
       >
-        <span className="pointer-events-none hidden max-w-0 overflow-hidden whitespace-nowrap rounded-full bg-[#0B2730] px-0 py-2 text-[10px] font-semibold text-[#F7F2E9] opacity-0 shadow-lg transition-all duration-500 group-hover:max-w-[180px] group-hover:px-3.5 group-hover:opacity-100 lg:block">
+        <span className="pointer-events-none hidden max-w-0 overflow-hidden whitespace-nowrap rounded-full bg-[#0B2730] px-0 py-2 text-small font-semibold text-[#F7F2E9] opacity-0 shadow-lg transition-all duration-500 group-hover:max-w-[180px] group-hover:px-3.5 group-hover:opacity-100 lg:block">
           {dict.contact.whatsappCta}
         </span>
         <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#062b18] shadow-[0_16px_40px_-16px_rgba(37,211,102,0.9)] transition duration-300 group-hover:scale-105 sm:h-14 sm:w-14">

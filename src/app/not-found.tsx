@@ -27,15 +27,15 @@ export default function NotFound() {
             <BrandMark idPrefix="ae-404" className="mx-auto h-16 w-16 sm:h-20 sm:w-20" />
 
             <p
-              className="mt-8 font-grotesk text-[11px] font-semibold uppercase tracking-[0.34em] text-[#F2E04E]/80"
+              className="mt-8 font-grotesk text-small font-semibold uppercase tracking-[0.34em] text-[#F2E04E]/80"
               dir="ltr"
             >
               Error 404
             </p>
-            <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">
+            <h1 className="mt-3 text-section font-bold  sm:text-section">
               الصفحة غير موجودة
             </h1>
-            <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#F7F2E9]/60">
+            <p className="mx-auto mt-4 max-w-md text-small  text-[#F7F2E9]/60">
               ربما تغيّر الرابط أو حُذفت الصفحة. يمكنك العودة إلى الصفحة الرئيسية
               أو التواصل معنا مباشرة وسنساعدك.
             </p>
@@ -53,7 +53,7 @@ export default function NotFound() {
             </div>
 
             <p
-              className="mt-10 font-grotesk text-[10px] uppercase tracking-[0.24em] text-[#F7F2E9]/30"
+              className="mt-10 font-grotesk text-small uppercase tracking-[0.24em] text-[#F7F2E9]/30"
               dir="ltr"
             >
               ART ENERGY — Advertising · Marketing · Media

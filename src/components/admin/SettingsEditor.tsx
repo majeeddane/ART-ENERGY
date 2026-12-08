@@ -24,6 +24,16 @@ const FLAG_COPY: Record<keyof FeatureFlags, { label: string; description: string
     label: "قسم المدونة",
     description: "المقالات والرؤى والأخبار.",
   },
+  packages: {
+    label: "قسم الباقات",
+    description:
+      "إظهار أو إخفاء قسم الباقات بالكامل، مع أزراره وروابطه في القائمة.",
+  },
+  packagePrices: {
+    label: "أسعار الباقات",
+    description:
+      "عند الإيقاف تُخفى الأسعار وتظهر «السعر عند الطلب»، وتبقى الباقات وأزرار الطلب.",
+  },
 };
 
 const SOCIAL_FIELDS: Array<[keyof SocialLinks, string, React.ComponentType<{ size?: number; className?: string }>]> = [

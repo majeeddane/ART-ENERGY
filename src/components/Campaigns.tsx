@@ -10,12 +10,14 @@ import { useQuote } from "@/components/providers/QuoteProvider";
 import { useSound } from "@/components/providers/SoundProvider";
 import { scrollToSection } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
-import { useDict, useSettings } from "@/components/providers/SiteDataProvider";
+import { useDict, useFlags, useSettings } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 
 export function Campaigns({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
   const settings = useSettings();
+  const flags = useFlags();
+  const showPrices = flags.packagePrices;
   const { setServiceFocus } = useQuote();
   const { play } = useSound();
   const steps = dict.campaigns.steps;
@@ -42,29 +44,37 @@ export function Campaigns({ locale }: { locale: Locale }) {
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="mt-5 max-w-md text-sm leading-7 text-white/55 sm:text-base">
+              <p className="mt-5 max-w-md text-small  text-white/55 sm:text-body">
                 {dict.campaigns.text}
               </p>
             </Reveal>
 
             <div className="mt-10 flex flex-wrap items-end gap-6">
               <div className="rounded-card border border-[#D1A246]/30 bg-white/[0.03] px-5 py-4 shadow-glass backdrop-blur">
-                <span className="eyebrow text-[8px] text-[#F2E04E]/60">
+                <span className="eyebrow text-small text-[#F2E04E]/60">
                   {dict.campaigns.rangeLabel}
                 </span>
                 <div className="mt-2 flex items-baseline gap-2" dir="ltr">
-                  <span className="font-grotesk text-2xl font-semibold sm:text-3xl" dir="ltr">
-                    {formatNumber(settings.campaignMin, locale)}
-                  </span>
-                  <span className="text-[#D1A246]">—</span>
-                  <span className="font-grotesk text-2xl font-semibold sm:text-3xl" dir="ltr">
-                    {formatNumber(settings.campaignMax, locale)}
-                  </span>
-                  <span className="text-xs text-white/45">{dict.ui.sar}</span>
+                  {showPrices ? (
+                    <>
+                      <span className="font-grotesk text-subtitle font-semibold sm:text-section" dir="ltr">
+                        {formatNumber(settings.campaignMin, locale)}
+                      </span>
+                      <span className="text-[#D1A246]">—</span>
+                      <span className="font-grotesk text-subtitle font-semibold sm:text-section" dir="ltr">
+                        {formatNumber(settings.campaignMax, locale)}
+                      </span>
+                      <span className="text-small text-white/45">{dict.ui.sar}</span>
+                    </>
+                  ) : (
+                    <span className="text-subtitle font-semibold text-[#F2E04E]">
+                      {dict.packages.priceOnRequest}
+                    </span>
+                  )}
                 </div>
               </div>
               <span className="h-10 w-px bg-white/10" />
-              <div className="flex items-center gap-3 text-[9px] uppercase tracking-[0.2em] text-white/35" dir="ltr">
+              <div className="flex items-center gap-3 text-small uppercase tracking-[0.2em] text-white/35" dir="ltr">
                 <Icon3D name="megaphone" size={22} />
                 BIG GOALS / BIG IMPACT
               </div>
@@ -104,20 +114,20 @@ export function Campaigns({ locale }: { locale: Locale }) {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3DC1C5] opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#3DC1C5]" />
                 </span>
-                <span className="font-grotesk text-[9px] tracking-[0.24em] text-white/70" dir="ltr">
+                <span className="font-grotesk text-small tracking-[0.24em] text-white/70" dir="ltr">
                   ON SET
                 </span>
               </div>
 
               <div className="absolute end-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 backdrop-blur">
                 <Icon3D name="clapper-board" size={18} />
-                <span className="font-grotesk text-[9px] tracking-[0.24em] text-white/70" dir="ltr">
+                <span className="font-grotesk text-small tracking-[0.24em] text-white/70" dir="ltr">
                   PRODUCTION
                 </span>
               </div>
 
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <span className="font-grotesk text-[8px] tracking-[0.26em] text-[#F2E04E]/75" dir="ltr">
+                <span className="font-grotesk text-small tracking-[0.26em] text-[#F2E04E]/75" dir="ltr">
                   CREATIVE MEDIA AGENCY
                 </span>
               </div>
@@ -126,17 +136,17 @@ export function Campaigns({ locale }: { locale: Locale }) {
             <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
               {steps.map((step, i) => (
                 <div key={step} className="flex items-start gap-2.5 bg-[#04181E]/85 px-4 py-3.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#D1A246]/50 bg-[#07262F] font-grotesk text-[8px] text-[#F2E04E]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#D1A246]/50 bg-[#07262F] font-grotesk text-small text-[#F2E04E]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[10.5px] leading-4 text-white/70 sm:text-[11.5px] sm:leading-5">
+                  <span className="text-small  text-white/70 sm:text-small ">
                     {step}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 flex items-center gap-4 font-grotesk text-[9px] tracking-[0.22em] text-white/35" dir="ltr">
+            <div className="mt-6 flex items-center gap-4 font-grotesk text-small tracking-[0.22em] text-white/35" dir="ltr">
               <span>IDEA</span>
               <span className="h-px flex-1 bg-gradient-to-r from-[#3DC1C5]/50 via-[#D1A246]/40 to-[#F2E04E]/60" />
               <Icon3D name="rocket" size={18} />

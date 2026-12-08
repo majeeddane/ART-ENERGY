@@ -100,28 +100,28 @@ export function Journey({ locale }: { locale: Locale }) {
               {dict.journey.title}
             </h2>
           </Reveal>
-          <p className="mt-5 text-sm text-white/45">{dict.journey.hint}</p>
+          <p className="mt-5 text-small text-white/45">{dict.journey.hint}</p>
 
           <nav
             aria-label={dict.journey.stagesLabel}
             className="mt-7 hidden lg:block"
           >
             <div className="flex items-end justify-between border-t border-white/10 pt-4">
-              <span className="text-[10px] tracking-[0.18em] text-white/40">
+              <span className="text-small tracking-[0.18em] text-white/40">
                 {dict.journey.counter}
               </span>
               <span
-                className="font-grotesk text-[9px] tracking-[0.22em] text-white/35"
+                className="font-grotesk text-small tracking-[0.22em] text-white/35"
                 dir="ltr"
               >
                 {stages[active].number} / {stages[stages.length - 1].number}
               </span>
             </div>
             <div className="mt-1.5 flex items-baseline gap-3">
-              <span className="font-display text-4xl leading-none text-[#F2E04E]">
+              <span className="font-display text-section  text-[#F2E04E]">
                 {stages[active].number}
               </span>
-              <span className="pb-0.5 text-sm text-white/55">
+              <span className="pb-0.5 text-small text-white/55">
                 {stages[active].title}
               </span>
             </div>
@@ -140,10 +140,10 @@ export function Journey({ locale }: { locale: Locale }) {
                         : "border-white/10 text-white/35 hover:border-white/30 hover:text-white/70",
                     )}
                   >
-                    <span className="font-grotesk text-[10px] tracking-[0.16em]">
+                    <span className="font-grotesk text-small tracking-[0.16em]">
                       {stage.number}
                     </span>
-                    <span className="w-full truncate text-center text-[9px] leading-tight">
+                    <span className="w-full break-words text-center text-small ">
                       {stage.title}
                     </span>
                   </button>
@@ -154,10 +154,10 @@ export function Journey({ locale }: { locale: Locale }) {
 
           <div className="mt-6 hidden max-w-sm rounded-card border border-white/10 bg-white/[0.03] p-4 shadow-glass backdrop-blur-sm xl:block [@media(max-height:900px)]:hidden">
             <div className="flex items-center justify-between">
-              <span className="font-grotesk text-[9px] tracking-[0.24em] text-white/40" dir="ltr">
+              <span className="font-grotesk text-small tracking-[0.24em] text-white/40" dir="ltr">
                 THE ROADMAP
               </span>
-              <span className="flex items-center gap-1.5 font-grotesk text-[8px] tracking-[0.18em] text-[#F2E04E]/70" dir="ltr">
+              <span className="flex items-center gap-1.5 font-grotesk text-small tracking-[0.18em] text-[#F2E04E]/70" dir="ltr">
                 <Icon3D name="chart-up" size={14} />
                 IDEA → IMPACT
               </span>
@@ -182,7 +182,7 @@ export function Journey({ locale }: { locale: Locale }) {
                 </motion.span>
               ))}
             </div>
-            <div className="mt-3 flex justify-between font-grotesk text-[8px] tracking-[0.18em] text-white/30" dir="ltr">
+            <div className="mt-3 flex justify-between font-grotesk text-small tracking-[0.18em] text-white/30" dir="ltr">
               <span>IDEA</span>
               <span>IMPACT</span>
             </div>
@@ -216,12 +216,12 @@ export function Journey({ locale }: { locale: Locale }) {
                 </span>
 
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="font-grotesk text-[10px] tracking-[0.24em] text-[#D1A246]">
+                  <span className="font-grotesk text-small tracking-[0.24em] text-[#D1A246]">
                     {stage.number}
                   </span>
-                  <h3 className="text-2xl font-bold sm:text-3xl">{stage.title}</h3>
+                  <h3 className="text-subtitle font-bold sm:text-section">{stage.title}</h3>
                 </div>
-                <p className="mt-3 max-w-md text-sm leading-7 text-white/55 sm:text-base">
+                <p className="mt-3 max-w-md text-small  text-white/55 sm:text-body">
                   {stage.text}
                 </p>
                 <div className="mt-5 h-px w-full max-w-md bg-gradient-to-r from-white/15 to-transparent" />
@@ -231,7 +231,7 @@ export function Journey({ locale }: { locale: Locale }) {
 
           <div className="relative mt-6 flex items-center gap-3 ps-1">
             <span className="h-2 w-2 rounded-full bg-[#F2E04E]" />
-            <span className="font-grotesk text-[9px] tracking-[0.24em] text-[#F2E04E]/70" dir="ltr">
+            <span className="font-grotesk text-small tracking-[0.24em] text-[#F2E04E]/70" dir="ltr">
               FINAL NOTE / IMPACT
             </span>
           </div>

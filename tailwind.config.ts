@@ -54,13 +54,21 @@ const config: Config = {
         card: "var(--card)",
       },
       fontFamily: {
-        arabic: ["var(--font-arabic)", "system-ui", "sans-serif"],
+        arabic: [
+          "var(--font-arabic)",
+          "var(--font-latin)",
+          "system-ui",
+          "sans-serif",
+        ],
+        latin: ["var(--font-latin)", "var(--font-arabic)", "system-ui", "sans-serif"],
         grotesk: ["var(--font-grotesk)", "system-ui", "sans-serif"],
       },
       fontSize: {
-        "clamp-hero": "clamp(3.2rem, 8.2vw, 8.6rem)",
-        "clamp-title": "clamp(2.3rem, 5.4vw, 5rem)",
-        "clamp-sub": "clamp(1.45rem, 2.6vw, 2.35rem)",
+        hero: ["var(--text-hero)", { lineHeight: "1.2" }],
+        section: ["var(--text-section)", { lineHeight: "1.2" }],
+        subtitle: ["var(--text-subtitle)", { lineHeight: "1.2" }],
+        body: ["var(--text-body)", { lineHeight: "1.7" }],
+        small: ["var(--text-small)", { lineHeight: "1.7" }],
       },
       letterSpacing: {
         tightest: "-0.045em",

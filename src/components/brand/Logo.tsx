@@ -164,7 +164,7 @@ export function Wordmark({
         <span className="flex flex-col justify-center">
           <span
             className={cn(
-              "font-grotesk text-[15px] font-semibold leading-none tracking-[0.18em]",
+              "font-grotesk text-body font-semibold  tracking-[0.18em]",
               tone === "light" ? "text-[#F7F2E9]" : "text-foreground",
             )}
             dir="ltr"
@@ -173,7 +173,7 @@ export function Wordmark({
           </span>
           <span
             className={cn(
-              "mt-1.5 font-grotesk text-[7.5px] uppercase leading-none tracking-[0.16em]",
+              "mt-1.5 font-grotesk text-small uppercase  tracking-[0.16em]",
               tone === "light" ? "text-[#F7F2E9]/60" : "text-muted",
             )}
             dir="ltr"

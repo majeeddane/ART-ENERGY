@@ -37,12 +37,17 @@ export const siteConfig = {
  * Hidden-by-default sections. Turn them on from .env.local:
  * NEXT_PUBLIC_SHOW_WORK=true, NEXT_PUBLIC_SHOW_CLIENTS=true,
  * NEXT_PUBLIC_SHOW_TEAM=true, NEXT_PUBLIC_SHOW_JOURNAL=true
+ * Packages are visible by default; prices are hidden by default and can be
+ * enabled with NEXT_PUBLIC_SHOW_PACKAGE_PRICES=true. Set
+ * NEXT_PUBLIC_SHOW_PACKAGES=false to hide the whole packages section.
  */
 export const featureFlags = {
   work: process.env.NEXT_PUBLIC_SHOW_WORK === "true",
   clients: process.env.NEXT_PUBLIC_SHOW_CLIENTS === "true",
   team: process.env.NEXT_PUBLIC_SHOW_TEAM === "true",
   journal: process.env.NEXT_PUBLIC_SHOW_JOURNAL === "true",
+  packages: process.env.NEXT_PUBLIC_SHOW_PACKAGES !== "false",
+  packagePrices: process.env.NEXT_PUBLIC_SHOW_PACKAGE_PRICES === "true",
 } as const;
 
 const ar = {
@@ -303,6 +308,10 @@ const ar = {
     label: "الباقات",
     title: "باقات شهرية تنمو مع علامتك",
     note: "الأسعار شهرية وتشمل ما هو مذكور في كل باقة.",
+    notePricesHidden:
+      "الأسعار تُحدَّد حسب احتياج علامتك. تواصل معنا لطلب عرض سعر مخصص.",
+    priceOnRequest: "السعر عند الطلب",
+    priceOnRequestHint: "عرض مخصص حسب احتياجك",
     period: "شهريًا",
     cta: "اطلب هذه الباقة",
     featured: "الأكثر طلبًا",
@@ -386,6 +395,8 @@ const ar = {
     label: "خدمات إنتاج مستقلة",
     title: "الإنتاج المرئي والإعلامي",
     note: "الأسعار ابتداءً من، كما وردت في البروفايل.",
+    notePricesHidden:
+      "تواصل معنا لمعرفة تكلفة الخدمة المناسبة لمشروعك.",
     add: "أضف إلى طلبك",
     items: [
       { number: "01", title: "فيديوهات السوشيال ميديا", price: 3500 },
@@ -780,6 +791,10 @@ const en: Dict = {
     label: "Packages",
     title: "Monthly packages that grow with your brand",
     note: "Prices are monthly and include what is listed in each package.",
+    notePricesHidden:
+      "Pricing is tailored to your brand. Contact us for a custom quote.",
+    priceOnRequest: "Price on request",
+    priceOnRequestHint: "Tailored to your needs",
     period: "per month",
     cta: "Request this package",
     featured: "Most popular",
@@ -863,6 +878,8 @@ const en: Dict = {
     label: "Independent production services",
     title: "Visual & media production",
     note: "Prices are starting from, exactly as listed in the profile.",
+    notePricesHidden:
+      "Contact us for a quote tailored to your project.",
     add: "Add to your request",
     items: [
       { number: "01", title: "Social media videos", price: 3500 },
@@ -1064,6 +1081,8 @@ export const defaultFlags: FeatureFlags = {
   clients: featureFlags.clients,
   team: featureFlags.team,
   journal: featureFlags.journal,
+  packages: featureFlags.packages,
+  packagePrices: featureFlags.packagePrices,
 };
 
 export function emptyHidden(): HiddenData {

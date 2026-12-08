@@ -59,14 +59,14 @@ export function Hero({ locale }: { locale: Locale }) {
             transition={{ duration: 0.9, delay: 0.1, ease }}
           >
             <span
-              className="whitespace-nowrap font-grotesk text-[1.08rem] font-semibold uppercase leading-none tracking-[0.14em] text-[#F7F2E9] sm:text-[1.3rem] sm:tracking-[0.18em]"
+              className="whitespace-nowrap font-grotesk text-body font-semibold uppercase  tracking-[0.14em] text-[#F7F2E9] sm:text-subtitle sm:tracking-[0.18em]"
               dir="ltr"
             >
               ART ENERGY
             </span>
             <span className="mt-2 flex items-center gap-2" dir="ltr">
               <span className="h-px w-5 shrink-0 bg-[#F2E04E]/60" aria-hidden />
-              <span className="whitespace-nowrap font-grotesk text-[7.5px] uppercase leading-none tracking-[0.22em] text-[#F2E04E]/90 sm:text-[8.5px] sm:tracking-[0.26em]">
+              <span className="whitespace-nowrap font-grotesk text-small uppercase  tracking-[0.22em] text-[#F2E04E]/90 sm:text-small sm:tracking-[0.26em]">
                 Creative media agency
               </span>
             </span>
@@ -75,7 +75,7 @@ export function Hero({ locale }: { locale: Locale }) {
           {/* headline */}
           <h1 className="hero-title mt-6 font-display text-[#F7F2E9] sm:mt-7">
             {lines.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.04em]">
+              <span key={line} className="block pb-[0.04em]">
                 <motion.span
                   className={cn(
                     "hero-reveal block",
@@ -101,10 +101,10 @@ export function Hero({ locale }: { locale: Locale }) {
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.42, ease }}
           >
-            <p className="text-base font-medium leading-8 text-[#F7F2E9]/85 sm:text-lg">
+            <p className="text-body font-medium  text-[#F7F2E9]/85 sm:text-subtitle">
               {dict.hero.subtitle}
             </p>
-            <p className="mt-2.5 text-[0.9rem] leading-7 text-[#F7F2E9]/60 sm:text-[0.95rem]">
+            <p className="mt-2.5 text-small  text-[#F7F2E9]/60 sm:text-body">
               {dict.hero.body}
             </p>
           </motion.div>
@@ -140,7 +140,7 @@ export function Hero({ locale }: { locale: Locale }) {
         onClick={() => scrollToSection("about")}
         className="absolute bottom-10 end-8 z-20 lg:flex flex-col items-center gap-3 text-[#F7F2E9]/55 transition hover:text-[#F7F2E9]"
       >
-        <span className="font-grotesk text-[8.5px] uppercase tracking-[0.32em]" dir="ltr">
+        <span className="font-grotesk text-small uppercase tracking-[0.32em]" dir="ltr">
           Scroll
         </span>
         <span className="relative h-14 w-px overflow-hidden bg-white/25" />

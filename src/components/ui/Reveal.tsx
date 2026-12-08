@@ -105,7 +105,7 @@ export function WordReveal({
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
-          className="inline-block overflow-hidden pb-[0.06em] align-bottom"
+          className="inline-block pb-[0.06em] align-bottom"
           initial="show"
           whileInView="show"
           viewport={{ once: true, margin: "-12%" }}

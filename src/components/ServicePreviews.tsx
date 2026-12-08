@@ -18,10 +18,10 @@ export function StrategyPreview() {
     <div className="relative h-full min-h-[320px] overflow-hidden rounded-card bg-[#07262F] p-5 text-[#F7F2E9]">
       <div className="dot-grid absolute inset-0 opacity-20" />
       <div className="relative flex items-center justify-between">
-        <span className="font-grotesk text-[9px] tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
+        <span className="font-grotesk text-small tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
           STRATEGY / LAB
         </span>
-        <span className="flex items-center gap-1.5 font-grotesk text-[8px] tracking-[0.2em] text-white/40" dir="ltr">
+        <span className="flex items-center gap-1.5 font-grotesk text-small tracking-[0.2em] text-white/40" dir="ltr">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#3DC1C5]" />
           LIVE
         </span>
@@ -68,7 +68,7 @@ export function StrategyPreview() {
           <circle cx="400" cy="42" r="5" fill="#F2E04E" />
           <circle cx="400" cy="42" r="12" fill="none" stroke="#F2E04E" strokeOpacity="0.3" />
         </svg>
-        <div className="absolute end-2 top-0 rounded-lg border border-white/10 bg-white/5 px-2 py-1 font-grotesk text-[8px] tracking-[0.18em] text-white/60" dir="ltr">
+        <div className="absolute end-2 top-0 rounded-lg border border-white/10 bg-white/5 px-2 py-1 font-grotesk text-small tracking-[0.18em] text-white/60" dir="ltr">
           03 / GROWTH
         </div>
       </div>
@@ -77,7 +77,7 @@ export function StrategyPreview() {
         {["MARKET", "PLAN", "MEASURE"].map((label, i) => (
           <div
             key={label}
-            className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-2 text-center font-grotesk text-[7.5px] tracking-[0.14em] text-white/60"
+            className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-2 text-center font-grotesk text-small tracking-[0.14em] text-white/60"
             dir="ltr"
           >
             <span className="mx-auto mb-1 block h-6 w-full overflow-hidden rounded-sm bg-white/5">
@@ -116,7 +116,7 @@ const identityTiles = [
     label: "TYPE",
     icon: (
       <span
-        className="font-grotesk text-2xl font-semibold leading-none text-[#0B2730]"
+        className="font-grotesk text-subtitle font-semibold  text-[#0B2730]"
         dir="ltr"
       >
         Aa
@@ -146,7 +146,7 @@ export function BrandPreview() {
     <div className="relative h-full min-h-[320px] overflow-hidden rounded-card border border-line bg-[#F3EDE1] p-5">
       <div className="absolute -end-10 -top-10 h-44 w-44 rounded-full bg-[#F2E04E]" />
       <div className="relative flex items-center justify-between">
-        <span className="font-grotesk text-[9px] tracking-[0.26em] text-[#0B2730]/75" dir="ltr">
+        <span className="font-grotesk text-small tracking-[0.26em] text-[#0B2730]/75" dir="ltr">
           IDENTITY / SYSTEM
         </span>
         <Icon3D name="palette" size={22} />
@@ -162,7 +162,7 @@ export function BrandPreview() {
           >
             <span className="flex h-8 items-center justify-center">{tile.icon}</span>
             <span
-              className="font-grotesk text-[7px] tracking-[0.18em] text-[#0B2730]/45"
+              className="font-grotesk text-small tracking-[0.18em] text-[#0B2730]/45"
               dir="ltr"
             >
               {tile.label}
@@ -172,7 +172,7 @@ export function BrandPreview() {
       </div>
 
       <div className="relative mt-4 flex items-center justify-between rounded-xl border border-[#0B2730]/10 bg-[#FBF8F1] px-3 py-2.5">
-        <span className="font-grotesk text-[8px] tracking-[0.2em] text-[#0B2730]/55" dir="ltr">
+        <span className="font-grotesk text-small tracking-[0.2em] text-[#0B2730]/55" dir="ltr">
           PRIMARY / #139CAA
         </span>
         <div className="flex gap-1.5">
@@ -239,7 +239,7 @@ export function ContentPreview() {
           {["+", "◇", "↗", "♥"].map((c, i) => (
             <motion.span
               key={c}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-xs text-white/70 backdrop-blur"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-small text-white/70 backdrop-blur"
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
             >
@@ -248,7 +248,7 @@ export function ContentPreview() {
           ))}
         </div>
       </div>
-      <div className="absolute bottom-4 start-5 flex items-center gap-2 font-grotesk text-[8px] tracking-[0.22em] text-white/45" dir="ltr">
+      <div className="absolute bottom-4 start-5 flex items-center gap-2 font-grotesk text-small tracking-[0.22em] text-white/45" dir="ltr">
         <Icon3D name="chart-up" size={16} />
         CONTENT / 03
       </div>
@@ -273,7 +273,7 @@ export function ProductionPreview() {
           <Play size={20} className="ms-0.5" />
         </span>
       </div>
-      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 font-grotesk text-[8px] tracking-[0.22em] text-white/70" dir="ltr">
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 font-grotesk text-small tracking-[0.22em] text-white/70" dir="ltr">
         <span>REC / 04</span>
         <span className="flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-[#F28C28]" /> 00:24
@@ -286,7 +286,7 @@ export function ProductionPreview() {
           <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/15">
             <div className="h-full w-2/5 rounded-full bg-[#F2E04E]" />
           </div>
-          <span className="font-grotesk text-[8px] tracking-[0.18em] text-white/50" dir="ltr">
+          <span className="font-grotesk text-small tracking-[0.18em] text-white/50" dir="ltr">
             FILM / 04
           </span>
         </div>
@@ -300,10 +300,10 @@ export function PrintPreview() {
     <div className="relative h-full min-h-[320px] overflow-hidden rounded-card border border-line bg-[#E9E1D2] p-5">
       <div className="paper-lines absolute inset-0 opacity-40" />
       <div className="relative flex items-center justify-between">
-        <span className="font-grotesk text-[9px] tracking-[0.26em] text-[#0B2730]/55" dir="ltr">
+        <span className="font-grotesk text-small tracking-[0.26em] text-[#0B2730]/55" dir="ltr">
           PRINT / 05
         </span>
-        <span className="font-grotesk text-[8px] tracking-[0.2em] text-[#0B2730]/70" dir="ltr">
+        <span className="font-grotesk text-small tracking-[0.2em] text-[#0B2730]/70" dir="ltr">
           A4 — A5 — DL
         </span>
       </div>
@@ -312,15 +312,15 @@ export function PrintPreview() {
         <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-r-md rounded-l-sm bg-[#0B2730]/10" />
         <div className="absolute inset-0 overflow-hidden rounded-r-md rounded-l-sm border border-[#0B2730]/15 bg-[#0B2730] shadow-xl">
           <div className="flex h-full flex-col justify-between p-4 text-[#F7F2E9]">
-            <span className="font-grotesk text-[7px] tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
+            <span className="font-grotesk text-small tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
               ART ENERGY
             </span>
             <div>
               <span className="block h-[2px] w-8 bg-[#D1A246]" />
-              <p className="mt-2 font-grotesk text-lg font-semibold leading-none" dir="ltr">
+              <p className="mt-2 font-grotesk text-subtitle font-semibold " dir="ltr">
                 PROFILE
               </p>
-              <p className="mt-1 font-grotesk text-[6px] uppercase tracking-[0.2em] text-white/50" dir="ltr">
+              <p className="mt-1 font-grotesk text-small uppercase tracking-[0.2em] text-white/50" dir="ltr">
                 PRODUCTION & TECHNICAL CONSULTING
               </p>
             </div>
@@ -349,7 +349,7 @@ export function PrintPreview() {
         ))}
       </div>
 
-      <div className="relative mt-4 flex items-center justify-between text-[8px] font-medium uppercase tracking-[0.2em] text-[#0B2730]/70" dir="ltr">
+      <div className="relative mt-4 flex items-center justify-between text-small font-medium uppercase tracking-[0.2em] text-[#0B2730]/70" dir="ltr">
         <span>BROCHURE</span>
         <span>CATALOGUE</span>
         <span>REPORT</span>
@@ -363,7 +363,7 @@ export function CampaignPreview() {
     <div className="relative h-full min-h-[320px] overflow-hidden rounded-card bg-[#07262F] p-5 text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(209,162,70,0.18),transparent_60%)]" />
       <div className="relative flex items-center justify-between">
-        <span className="font-grotesk text-[9px] tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
+        <span className="font-grotesk text-small tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
           CAMPAIGN / 06
         </span>
         <Icon3D name="megaphone" size={22} />
@@ -378,7 +378,7 @@ export function CampaignPreview() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#04181E] via-[#04181E]/20 to-transparent" />
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between font-grotesk text-[8px] tracking-[0.24em]" dir="ltr">
+        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between font-grotesk text-small tracking-[0.24em]" dir="ltr">
           <span className="text-[#F2E04E]">IDEA</span>
           <span className="h-px flex-1 mx-3 bg-gradient-to-r from-[#3DC1C5]/70 via-[#D1A246]/60 to-[#F2E04E]/70" />
           <span className="text-white/70">IMPACT</span>
@@ -392,10 +392,10 @@ export function CampaignPreview() {
             className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-2.5 text-center"
             dir="ltr"
           >
-            <span className="font-grotesk text-[7px] tracking-[0.18em] text-[#F2E04E]/70">
+            <span className="font-grotesk text-small tracking-[0.18em] text-[#F2E04E]/70">
               0{i + 1}
             </span>
-            <span className="mt-0.5 block font-grotesk text-[8px] tracking-[0.16em] text-white/65">
+            <span className="mt-0.5 block font-grotesk text-small tracking-[0.16em] text-white/65">
               {label}
             </span>
           </div>

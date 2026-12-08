@@ -59,7 +59,7 @@ function OrbitStamp({ text, locale }: { text: string; locale: Locale }) {
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#8a6a25] dark:text-[#E8C97E]">
         <Icon3D name="megaphone" size={30} />
         <span
-          className="font-grotesk text-[6.2px] uppercase tracking-[0.2em]"
+          className="font-grotesk text-small uppercase tracking-[0.2em]"
           dir="ltr"
         >
           STRATEGY / CREATIVE
@@ -87,7 +87,7 @@ export function Capabilities({ locale }: { locale: Locale }) {
               <h2 className="section-title mt-4 font-display">{c.title}</h2>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="mt-4 max-w-md text-sm leading-7 text-muted">
+              <p className="mt-4 max-w-md text-small  text-muted">
                 {c.text}
               </p>
             </Reveal>
@@ -106,7 +106,7 @@ export function Capabilities({ locale }: { locale: Locale }) {
             >
               <article className="group flex h-full flex-col bg-card p-6 transition-colors duration-500 hover:bg-[#139CAA]/[0.045] dark:hover:bg-white/[0.04] sm:p-8">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-grotesk text-[10px] tracking-[0.24em] text-gold-700">
+                  <span className="font-grotesk text-small tracking-[0.24em] text-gold-700">
                     {group.number}
                   </span>
                   <Icon3D
@@ -115,16 +115,16 @@ export function Capabilities({ locale }: { locale: Locale }) {
                     className="transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-12"
                   />
                 </div>
-                <h3 className="mt-7 text-2xl font-bold leading-tight">
+                <h3 className="mt-7 text-subtitle font-bold ">
                   {group.title}
                 </h3>
-                <p className="mt-4 text-[12.5px] leading-7 text-muted">
+                <p className="mt-4 text-small  text-muted">
                   {group.items.map((item, i) => (
                     <span key={item}>
                       {i > 0 && (
                         <span
                           aria-hidden
-                          className="px-1.5 font-grotesk text-[10px] text-gold/70"
+                          className="px-1.5 font-grotesk text-small text-gold/70"
                         >
                           {"//"}
                         </span>
@@ -144,7 +144,7 @@ export function Capabilities({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => scrollToSection("services")}
             className={cn(
-              "group inline-flex items-center gap-2 border-b border-line pb-1.5 text-xs font-semibold text-foreground transition hover:border-gold hover:text-gold-500",
+              "group inline-flex items-center gap-2 border-b border-line pb-1.5 text-small font-semibold text-foreground transition hover:border-gold hover:text-gold-500",
             )}
           >
             {c.link}

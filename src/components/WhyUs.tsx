@@ -34,7 +34,7 @@ export function WhyUs({ locale }: { locale: Locale }) {
               <span className="absolute bottom-4 right-4 h-3 w-3 border-b border-r border-gold/70" />
               <span className="pointer-events-none absolute inset-0 rounded-[1.75rem] bg-[radial-gradient(circle_at_32%_22%,rgba(242,224,78,0.35),transparent_62%)]" />
               <Icon3D name="trophy" size={86} className="relative drop-shadow-[0_16px_24px_rgba(11,39,48,0.18)]" />
-              <span className="relative font-grotesk text-[8px] tracking-[0.24em] text-[#0B2730]/55" dir="ltr">
+              <span className="relative font-grotesk text-small tracking-[0.24em] text-[#0B2730]/55" dir="ltr">
                 FOCUS / IMPACT
               </span>
             </div>
@@ -52,10 +52,10 @@ export function WhyUs({ locale }: { locale: Locale }) {
               transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="group flex items-center gap-4 border-b border-line py-6 transition-colors first:border-t sm:gap-7 sm:py-7"
             >
-              <span className="font-grotesk text-[10px] tracking-[0.2em] text-muted/60 transition group-hover:text-gold-700">
+              <span className="font-grotesk text-small tracking-[0.2em] text-muted/60 transition group-hover:text-gold-700">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="flex-1 text-xl font-semibold transition group-hover:translate-x-1 sm:text-2xl rtl:group-hover:-translate-x-1">
+              <span className="flex-1 text-subtitle font-semibold transition group-hover:translate-x-1 sm:text-subtitle rtl:group-hover:-translate-x-1">
                 {item}
               </span>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-700 transition duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-[#0B2730]">
@@ -63,7 +63,7 @@ export function WhyUs({ locale }: { locale: Locale }) {
               </span>
             </motion.div>
           ))}
-          <div className="mt-8 flex items-center gap-3 text-[9px] uppercase tracking-[0.22em] text-muted" dir="ltr">
+          <div className="mt-8 flex items-center gap-3 text-small uppercase tracking-[0.22em] text-muted" dir="ltr">
             <span className="h-px w-8 bg-gold" />
             {String(dict.why.items.length).padStart(2, "0")} / REASONS
           </div>

@@ -445,7 +445,7 @@ export function HeroManager({ initialData }: { initialData: SiteData }) {
               { key: "capabilities", label: L.showCapabilities, flag: "work" },
               { key: "services", label: L.showServices, flag: "work" },
               { key: "journey", label: L.showJourney, flag: "work" },
-              { key: "packages", label: L.showPackages, flag: "work" },
+              { key: "packages", label: L.showPackages, flag: "packages" },
               { key: "production", label: L.showProduction, flag: "work" },
               { key: "campaigns", label: L.showCampaigns, flag: "work" },
               { key: "why", label: L.showWhy, flag: "work" },

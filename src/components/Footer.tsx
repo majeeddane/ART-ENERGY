@@ -30,7 +30,9 @@ export function Footer({ locale }: { locale: Locale }) {
   const links = [
     { id: "about", label: dict.nav.about },
     { id: "services", label: dict.nav.services },
-    { id: "packages", label: dict.nav.packages },
+    ...(flags.packages
+      ? [{ id: "packages", label: dict.nav.packages }]
+      : []),
     { id: "production", label: dict.nav.production },
     { id: "campaigns", label: dict.nav.campaigns },
     { id: "why", label: dict.nav.why },
@@ -74,7 +76,7 @@ export function Footer({ locale }: { locale: Locale }) {
               logoSrc={settings.logoUrl}
               idPrefix="ae-footer"
             />
-            <p className="mt-6 max-w-xs text-sm leading-7 text-white/45">
+            <p className="mt-6 max-w-xs text-small  text-white/45">
               {locale === "ar"
                 ? "وكالة دعاية وإعلام تبني العلامات التجارية من الفكرة إلى الأثر."
                 : "An advertising and media agency building brands from idea to impact."}
@@ -85,7 +87,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 <Palette size={13} />
                 <ChartColumn size={13} />
               </span>
-              <span className="font-grotesk text-[8px] uppercase tracking-[0.24em] text-white/55" dir="ltr">
+              <span className="font-grotesk text-small uppercase tracking-[0.24em] text-white/55" dir="ltr">
                 STRATEGY / CREATIVE / IMPACT
               </span>
             </div>
@@ -93,7 +95,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={toTop}
-              className="group mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 py-2 pe-5 ps-2 text-xs text-white/60 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
+              className="group mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 py-2 pe-5 ps-2 text-small text-white/60 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2E04E] text-[#0B2730] transition group-hover:-translate-y-0.5">
                 <ArrowUp size={16} />
@@ -103,7 +105,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
 
           <nav aria-label={dict.footer.navTitle}>
-            <h3 className="eyebrow text-[9px] text-[#F2E04E]/70">
+            <h3 className="eyebrow text-small text-[#F2E04E]/70">
               {dict.footer.navTitle}
             </h3>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
@@ -112,7 +114,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     onClick={() => scrollToSection(link.id)}
-                    className="link-line text-xs text-white/50 transition hover:text-white"
+                    className="link-line text-small text-white/50 transition hover:text-white"
                   >
                     {link.label}
                   </button>
@@ -122,10 +124,10 @@ export function Footer({ locale }: { locale: Locale }) {
           </nav>
 
           <div>
-            <h3 className="eyebrow text-[9px] text-[#F2E04E]/70">
+            <h3 className="eyebrow text-small text-[#F2E04E]/70">
               {dict.footer.contactTitle}
             </h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-5 space-y-3 text-small">
               <li>
                 <a
                   href={settings.phoneHref}
@@ -162,7 +164,7 @@ export function Footer({ locale }: { locale: Locale }) {
               {(settings.addressAr || settings.addressEn) && (
                 <li className="flex items-center gap-3 text-white/60">
                   <MapPin size={14} className="shrink-0 text-[#3DC1C5]" />
-                  <span className="leading-6">
+                  <span className="">
                     {locale === "ar" ? settings.addressAr : settings.addressEn}
                   </span>
                 </li>
@@ -177,7 +179,7 @@ export function Footer({ locale }: { locale: Locale }) {
                       href={settings.social[key as keyof typeof settings.social]}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-medium text-white/60 transition hover:border-gold hover:text-[#F2E04E]"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-small font-medium text-white/60 transition hover:border-gold hover:text-[#F2E04E]"
                       dir="ltr"
                     >
                       {label}
@@ -190,7 +192,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <div className="mt-7 flex items-center gap-2">
               <Link
                 href={locale === "ar" ? "/en" : "/"}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-[10px] font-semibold text-white/60 transition hover:border-gold hover:text-[#F2E04E]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-small font-semibold text-white/60 transition hover:border-gold hover:text-[#F2E04E]"
               >
                 {dict.ui.language}
                 <ArrowUpRight size={12} className="rtl:-scale-x-100" />
@@ -200,10 +202,10 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div className="relative mt-14 border-t border-white/10 pt-6">
-          <p className="eyebrow text-[9px] text-[#F2E04E]/70">
+          <p className="eyebrow text-small text-[#F2E04E]/70">
             {dict.footer.officialTitle}
           </p>
-          <div className="mt-4 grid gap-3 text-[11px] leading-6 text-white/55 sm:grid-cols-3 sm:items-center">
+          <div className="mt-4 grid gap-3 text-small  text-white/55 sm:grid-cols-3 sm:items-center">
             <p className="font-semibold text-white/75">
               {dict.footer.officialCompany}
             </p>
@@ -222,7 +224,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="relative mt-8 flex flex-col gap-3 border-t border-white/10 py-6 text-[10px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative mt-8 flex flex-col gap-3 border-t border-white/10 py-6 text-small text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} ART ENERGY — {dict.footer.rights}
           </p>
@@ -232,7 +234,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </p>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[9px] font-semibold tracking-[0.08em] text-white/50 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-small font-semibold tracking-[0.08em] text-white/50 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
             >
               <Lock size={11} />
               {dict.footer.admin}

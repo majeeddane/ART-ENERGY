@@ -48,6 +48,10 @@ export type FeatureFlags = {
   clients: boolean;
   team: boolean;
   journal: boolean;
+  /** Show the monthly packages section at all. */
+  packages: boolean;
+  /** Show package prices; when false the cards show “price on request”. */
+  packagePrices: boolean;
 };
 
 export type MediaItem = {

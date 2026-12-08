@@ -104,6 +104,17 @@ export function AppearanceManager({ initialData }: { initialData: SiteData }) {
     clients: "clients",
     team: "team",
     journal: "journal",
+    packages: "packages",
+    packagePrices: "packagePrices",
+  };
+
+  const flagLabels: Record<string, string> = {
+    work: "قسم الأعمال",
+    clients: "قسم العملاء",
+    team: "قسم الهدايا الدعائية",
+    journal: "قسم المدونة",
+    packages: "قسم الباقات",
+    packagePrices: "أسعار الباقات",
   };
 
   return (
@@ -250,13 +261,7 @@ export function AppearanceManager({ initialData }: { initialData: SiteData }) {
               <Toggle
                 key={key}
                 label={
-                  key === "work"
-                    ? "قسم الأعمال"
-                    : key === "clients"
-                      ? "قسم العملاء"
-                      : key === "team"
-                        ? "قسم الهدايا الدعائية"
-                        : "قسم المدونة"
+                  flagLabels[key] ?? key
                 }
                 checked={draft.flags[key as keyof typeof draft.flags]}
                 onChange={(value) => updateFlag(key as keyof typeof draft.flags, value)}

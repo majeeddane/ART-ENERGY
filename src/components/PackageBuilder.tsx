@@ -8,12 +8,14 @@ import { useQuote } from "@/components/providers/QuoteProvider";
 import { useSound } from "@/components/providers/SoundProvider";
 import { cn, scrollToSection, whatsappLink } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
-import { useDict, useSettings } from "@/components/providers/SiteDataProvider";
+import { useDict, useFlags, useSettings } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 
 export function PackageBuilder({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
   const settings = useSettings();
+  const flags = useFlags();
+  const showPrices = flags.packagePrices;
   const b = dict.packages.builder;
   const { quote, selectPackage, clearPackage, toggleProduction, setCampaign, reset } =
     useQuote();
@@ -58,30 +60,43 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
     const lines: string[] = [m, "", intro, ""];
     if (plan) {
       lines.push(
-        `• ${plan.name} — ${plan.nickname}: ${formatNumber(plan.price, locale)} ${dict.ui.sar} / ${dict.packages.period}`,
+        showPrices
+          ? `• ${plan.name} — ${plan.nickname}: ${formatNumber(plan.price, locale)} ${dict.ui.sar} / ${dict.packages.period}`
+          : `• ${plan.name} — ${plan.nickname}`,
       );
     }
     productionItems.forEach((item) => {
       lines.push(
-        `• ${item.title}: ${dict.ui.from} ${formatNumber(item.price, locale)} ${dict.ui.sar}`,
+        showPrices
+          ? `• ${item.title}: ${dict.ui.from} ${formatNumber(item.price, locale)} ${dict.ui.sar}`
+          : `• ${item.title}`,
       );
     });
     if (quote.campaign) {
       lines.push(
-        `• ${b.campaignName}: ${formatNumber(settings.campaignMin, locale)} – ${formatNumber(settings.campaignMax, locale)} ${dict.ui.sar}`,
+        showPrices
+          ? `• ${b.campaignName}: ${formatNumber(settings.campaignMin, locale)} – ${formatNumber(settings.campaignMax, locale)} ${dict.ui.sar}`
+          : `• ${b.campaignName}`,
       );
     }
-    if (hasSelection) {
+    if (hasSelection && showPrices) {
       lines.push(
         "",
         `${b.total}: ${formatNumber(totalMin, locale)}${isRange ? ` – ${formatNumber(totalMax, locale)}` : ""} ${dict.ui.sar}${totalBasis ? ` (${totalBasis})` : ""}`,
       );
-    } else {
+    } else if (!hasSelection) {
       lines.push(
         "",
         locale === "ar"
           ? "أرغب في مناقشة مشروع جديد."
           : "I would like to discuss a new project.",
+      );
+    } else {
+      lines.push(
+        "",
+        locale === "ar"
+          ? "أرغب في الحصول على عرض سعر لهذا الاختيار."
+          : "I would like a quote for this selection.",
       );
     }
     return lines.join("\n");
@@ -102,6 +117,7 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
     totalBasis,
     settings.campaignMin,
     settings.campaignMax,
+    showPrices,
   ]);
 
   const togglePkg = (id: string, name: string) => {
@@ -116,8 +132,8 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
         <div className="p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-2xl font-bold sm:text-3xl">{b.title}</h3>
-              <p className="mt-3 max-w-lg text-sm leading-7 text-muted">
+              <h3 className="text-subtitle font-bold sm:text-section">{b.title}</h3>
+              <p className="mt-3 max-w-lg text-small  text-muted">
                 {b.description}
               </p>
             </div>
@@ -127,8 +143,8 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
           <div className="mt-8 space-y-8">
             <div>
               <div className="flex items-center justify-between">
-                <h4 className="flex items-center gap-2 text-sm font-bold">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B2730] font-grotesk text-[9px] text-[#F2E04E]">
+                <h4 className="flex items-center gap-2 text-small font-bold">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B2730] font-grotesk text-small text-[#F2E04E]">
                     01
                   </span>
                   {b.step1}
@@ -140,7 +156,7 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                       clearPackage();
                       play("click");
                     }}
-                    className="text-[11px] text-muted underline-offset-4 hover:underline"
+                    className="text-small text-muted underline-offset-4 hover:underline"
                   >
                     {dict.ui.remove}
                   </button>
@@ -171,14 +187,14 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                       >
                         {active && <Check size={10} />}
                       </span>
-                      <span className="flex-1 text-[0.82rem] font-medium">
+                      <span className="flex-1 text-small font-medium">
                         {p.name}
                         <span className="mx-1.5 text-muted">—</span>
                         <span className="text-muted">{p.nickname}</span>
                       </span>
-                      <span className="shrink-0 font-grotesk text-xs font-semibold" dir="ltr">
+                      <span className="shrink-0 font-grotesk text-small font-semibold" dir="ltr">
                         {formatNumber(p.price, locale)}{" "}
-                        <span className="text-[9px] font-normal text-muted">
+                        <span className="text-small font-normal text-muted">
                           {dict.ui.sar}
                         </span>
                       </span>
@@ -189,8 +205,8 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
             </div>
 
             <div>
-              <h4 className="flex items-center gap-2 text-sm font-bold">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B2730] font-grotesk text-[9px] text-[#F2E04E]">
+              <h4 className="flex items-center gap-2 text-small font-bold">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B2730] font-grotesk text-small text-[#F2E04E]">
                   02
                 </span>
                 {b.step2}
@@ -224,10 +240,10 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                           {active ? <Check size={10} /> : <Plus size={9} />}
                         </span>
                         <span>
-                          <span className="block text-[0.78rem] font-medium leading-5">
+                          <span className="block text-small font-medium ">
                             {item.title}
                           </span>
-                          <span className="mt-0.5 block font-grotesk text-[9px] text-muted" dir="ltr">
+                          <span className="mt-0.5 block font-grotesk text-small text-muted" dir="ltr">
                             {dict.ui.from} {formatNumber(item.price, locale)}{" "}
                             {dict.ui.sar}
                           </span>
@@ -240,8 +256,8 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
             </div>
 
             <div>
-              <h4 className="flex items-center gap-2 text-sm font-bold">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B2730] font-grotesk text-[9px] text-[#F2E04E]">
+              <h4 className="flex items-center gap-2 text-small font-bold">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B2730] font-grotesk text-small text-[#F2E04E]">
                   03
                 </span>
                 {b.step3}
@@ -272,10 +288,10 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                     {quote.campaign && <Check size={11} />}
                   </span>
                   <span>
-                    <span className="block text-sm font-semibold">{b.campaignName}</span>
+                    <span className="block text-small font-semibold">{b.campaignName}</span>
                     <span
                       className={cn(
-                        "mt-0.5 block font-grotesk text-[9px]",
+                        "mt-0.5 block font-grotesk text-small",
                         quote.campaign ? "text-[#F2E04E]/70" : "text-muted",
                       )}
                       dir="ltr"
@@ -294,79 +310,92 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
           <div className="pointer-events-none absolute -bottom-24 -start-16 h-64 w-64 rounded-full bg-[#D1A246]/15 blur-3xl" />
           <div className="relative">
             <div className="flex items-center justify-between">
-              <span className="eyebrow text-[9px] text-[#F2E04E]/80">{b.total}</span>
+              <span className="eyebrow text-small text-[#F2E04E]/80">{b.total}</span>
               <ChartColumn size={15} className="text-[#3DC1C5]" />
             </div>
 
-            <div
-              className="mt-5 flex flex-wrap items-end gap-x-2 gap-y-1"
-              aria-live="polite"
-            >
-              <AnimatedNumber
-                value={totalMin}
-                locale={locale}
-                className="font-grotesk text-5xl font-semibold leading-none sm:text-6xl"
-              />
-              {isRange && (
-                <>
-                  <span className="font-grotesk text-2xl text-[#F2E04E]/60">–</span>
+            {showPrices ? (
+              <>
+                <div
+                  className="mt-5 flex flex-wrap items-end gap-x-2 gap-y-1"
+                  aria-live="polite"
+                >
                   <AnimatedNumber
-                    value={totalMax}
+                    value={totalMin}
                     locale={locale}
-                    className="font-grotesk text-3xl font-light leading-none text-[#F2E04E] sm:text-4xl"
+                    className="font-grotesk text-section font-semibold  sm:text-section"
                   />
-                </>
-              )}
-              <span className="pb-1 text-sm text-white/60">{dict.ui.sar}</span>
-            </div>
-            {totalBasis && (
-              <p className="mt-2 text-[10px] text-white/45">{totalBasis}</p>
+                  {isRange && (
+                    <>
+                      <span className="font-grotesk text-subtitle text-[#F2E04E]/60">–</span>
+                      <AnimatedNumber
+                        value={totalMax}
+                        locale={locale}
+                        className="font-grotesk text-section font-light  text-[#F2E04E] sm:text-section"
+                      />
+                    </>
+                  )}
+                  <span className="pb-1 text-small text-white/60">{dict.ui.sar}</span>
+                </div>
+                {totalBasis && (
+                  <p className="mt-2 text-small text-white/45">{totalBasis}</p>
+                )}
+
+                <div className="mt-7 space-y-2.5 border-t border-white/10 pt-5 text-small">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-white/50">{b.step1}</span>
+                    <span className="flex items-center gap-1.5 font-grotesk">
+                      {monthly > 0 ? (
+                        <>
+                          {formatNumber(monthly, locale)}
+                          <span className="text-small text-white/40">{dict.ui.sar}</span>
+                        </>
+                      ) : (
+                        <span className="text-white/30">—</span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-white/50">{b.step2}</span>
+                    <span className="flex items-center gap-1.5 font-grotesk">
+                      {productionMin > 0 ? (
+                        <>
+                          {formatNumber(productionMin, locale)}
+                          <span className="text-small text-white/40">{dict.ui.sar}</span>
+                        </>
+                      ) : (
+                        <span className="text-white/30">—</span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-white/50">{b.campaignName}</span>
+                    <span className="flex items-center gap-1.5 font-grotesk">
+                      {quote.campaign ? (
+                        <span className="text-[#F2E04E]">
+                          {formatNumber(settings.campaignMin, locale)} –{" "}
+                          {formatNumber(settings.campaignMax, locale)}
+                        </span>
+                      ) : (
+                        <span className="text-white/30">—</span>
+                      )}
+                    </span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="mt-5">
+                <p className="text-subtitle font-semibold text-[#F2E04E]">
+                  {dict.packages.priceOnRequest}
+                </p>
+                <p className="mt-2 text-small text-white/50">
+                  {dict.packages.priceOnRequestHint}
+                </p>
+              </div>
             )}
 
-            <div className="mt-7 space-y-2.5 border-t border-white/10 pt-5 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-white/50">{b.step1}</span>
-                <span className="flex items-center gap-1.5 font-grotesk">
-                  {monthly > 0 ? (
-                    <>
-                      {formatNumber(monthly, locale)}
-                      <span className="text-[9px] text-white/40">{dict.ui.sar}</span>
-                    </>
-                  ) : (
-                    <span className="text-white/30">—</span>
-                  )}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-white/50">{b.step2}</span>
-                <span className="flex items-center gap-1.5 font-grotesk">
-                  {productionMin > 0 ? (
-                    <>
-                      {formatNumber(productionMin, locale)}
-                      <span className="text-[9px] text-white/40">{dict.ui.sar}</span>
-                    </>
-                  ) : (
-                    <span className="text-white/30">—</span>
-                  )}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-white/50">{b.campaignName}</span>
-                <span className="flex items-center gap-1.5 font-grotesk">
-                  {quote.campaign ? (
-                    <span className="text-[#F2E04E]">
-                      {formatNumber(settings.campaignMin, locale)} –{" "}
-                      {formatNumber(settings.campaignMax, locale)}
-                    </span>
-                  ) : (
-                    <span className="text-white/30">—</span>
-                  )}
-                </span>
-              </div>
-            </div>
-
             {!hasSelection && (
-              <p className="mt-5 rounded-lg border border-dashed border-white/15 px-3 py-3 text-center text-[11px] text-white/40">
+              <p className="mt-5 rounded-lg border border-dashed border-white/15 px-3 py-3 text-center text-small text-white/40">
                 {b.empty}
               </p>
             )}
@@ -398,15 +427,15 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                   reset();
                   play("click");
                 }}
-                className="shrink-0 text-[10px] text-white/40 underline-offset-4 transition hover:text-white hover:underline"
+                className="shrink-0 text-small text-white/40 underline-offset-4 transition hover:text-white hover:underline"
               >
                 {b.reset}
               </button>
-              <span className="text-end text-[9px] text-white/30">
+              <span className="text-end text-small text-white/30">
                 {dict.packages.note}
               </span>
             </div>
-            <p className="mt-3 text-[9px] leading-4 text-white/30">{b.disclaimer}</p>
+            <p className="mt-3 text-small  text-white/30">{b.disclaimer}</p>
           </div>
         </aside>
       </div>

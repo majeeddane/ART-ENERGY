@@ -63,10 +63,10 @@ function IdeaVisual({ top, bottom }: { top: string; bottom: string }) {
         </motion.div>
       </div>
 
-      <span className="absolute -start-3 top-8 rounded-full border border-ink/15 bg-[#FBF8F1] px-3 py-1.5 font-grotesk text-[9px] tracking-[0.24em] text-ink/70" dir="ltr">
+      <span className="absolute -start-3 top-8 rounded-full border border-ink/15 bg-[#FBF8F1] px-3 py-1.5 font-grotesk text-small tracking-[0.24em] text-ink/70" dir="ltr">
         {top}
       </span>
-      <span className="absolute -end-2 bottom-8 rounded-full bg-[#0B2730] px-3 py-1.5 font-grotesk text-[9px] tracking-[0.24em] text-[#F2E04E]" dir="ltr">
+      <span className="absolute -end-2 bottom-8 rounded-full bg-[#0B2730] px-3 py-1.5 font-grotesk text-small tracking-[0.24em] text-[#F2E04E]" dir="ltr">
         {bottom}
       </span>
       <Sparkle className="absolute end-10 top-12 text-ink/50" size={20} />
@@ -107,7 +107,7 @@ function FlipCard({
       <div className="flip-inner">
         <div className="flip-face flex flex-col justify-between border border-line bg-card p-7 shadow-soft">
           <div className="flex items-start justify-between">
-            <span className="font-grotesk text-[10px] tracking-[0.24em] text-gold-700">
+            <span className="font-grotesk text-small tracking-[0.24em] text-gold-700">
               {index}
             </span>
             <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-white/60">
@@ -115,8 +115,8 @@ function FlipCard({
             </span>
           </div>
           <div>
-            <h3 className="text-3xl font-bold">{label}</h3>
-            <p className="mt-3 inline-flex items-center gap-2 text-xs text-muted">
+            <h3 className="text-section font-bold">{label}</h3>
+            <p className="mt-3 inline-flex items-center gap-2 text-small text-muted">
               {hint}
               <span aria-hidden className="inline-block h-px w-6 bg-gold" />
             </p>
@@ -125,11 +125,11 @@ function FlipCard({
         <div className="flip-face flip-back flex flex-col justify-between bg-[var(--night-3)] p-7 text-[#F7F2E9]">
           <div className="flex items-center justify-between">
             <span className="eyebrow text-[#F2E04E]">{label}</span>
-            <span className="font-grotesk text-[10px] tracking-[0.24em] text-white/40">
+            <span className="font-grotesk text-small tracking-[0.24em] text-white/40">
               {index}
             </span>
           </div>
-          <p className="text-lg font-medium leading-9">{text}</p>
+          <p className="text-subtitle font-medium ">{text}</p>
           <span className="h-px w-full bg-gradient-to-r from-[#F2E04E]/60 to-transparent" />
         </div>
       </div>
@@ -147,7 +147,7 @@ export function About({ locale }: { locale: Locale }) {
           <div>
             <SectionLabel>{dict.about.label}</SectionLabel>
             <Reveal>
-              <p className="mt-6 flex items-center gap-3 font-grotesk text-[10px] uppercase tracking-[0.3em] text-gold-700">
+              <p className="mt-6 flex items-center gap-3 font-grotesk text-small uppercase tracking-[0.3em] text-gold-700">
                 <span className="h-px w-10 bg-gold" /> {dict.about.kicker}
               </p>
             </Reveal>
@@ -155,7 +155,7 @@ export function About({ locale }: { locale: Locale }) {
               {dict.about.title}
             </h2>
             <Reveal>
-              <p className="mt-7 max-w-2xl text-lg leading-9 text-muted sm:text-xl sm:leading-10">
+              <p className="mt-7 max-w-2xl text-subtitle  text-muted sm:text-subtitle ">
                 {dict.about.body}
               </p>
             </Reveal>
@@ -165,7 +165,7 @@ export function About({ locale }: { locale: Locale }) {
                 <li key={item}>
                   <Reveal
                     delay={i * 0.05}
-                    className="flex items-center gap-3 border-b border-line pb-3 text-sm font-medium"
+                    className="flex items-center gap-3 border-b border-line pb-3 text-small font-medium"
                   >
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-700">
                       <Check size={13} />

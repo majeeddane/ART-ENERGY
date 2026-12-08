@@ -95,7 +95,9 @@ export function Navbar({ locale }: { locale: Locale }) {
     { id: "about", label: dict.nav.about },
     { id: "services", label: dict.nav.services },
     { id: "journey", label: dict.nav.journey },
-    { id: "packages", label: dict.nav.packages },
+    ...(flags.packages
+      ? [{ id: "packages", label: dict.nav.packages }]
+      : []),
     { id: "production", label: dict.nav.production },
     { id: "campaigns", label: dict.nav.campaigns },
     { id: "why", label: dict.nav.why },
@@ -106,7 +108,9 @@ export function Navbar({ locale }: { locale: Locale }) {
     { id: "about", label: dict.nav.about },
     { id: "services", label: dict.nav.services },
     { id: "journey", label: dict.nav.journey },
-    { id: "packages", label: dict.nav.packages },
+    ...(flags.packages
+      ? [{ id: "packages", label: dict.nav.packages }]
+      : []),
     { id: "production", label: dict.nav.production },
     { id: "campaigns", label: dict.nav.campaigns },
     { id: "why", label: dict.nav.why },
@@ -160,7 +164,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                   type="button"
                   onClick={() => go(link.id)}
                   onMouseEnter={() => play("hover")}
-                  className="link-line text-[0.82rem] font-medium text-foreground/75 transition hover:text-[color:var(--accent-teal)]"
+                  className="link-line text-small font-medium text-foreground/75 transition hover:text-[color:var(--accent-teal)]"
                 >
                   {link.label}
                 </button>
@@ -171,7 +175,7 @@ export function Navbar({ locale }: { locale: Locale }) {
               <Link
                 href={locale === "ar" ? "/en" : "/"}
                 className={cn(
-                  "hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[0.72rem] font-semibold transition hover:border-gold sm:inline-flex",
+                  "hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 text-small font-semibold transition hover:border-gold sm:inline-flex",
                 )}
               >
                 <Globe size={14} aria-hidden />
@@ -194,7 +198,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                 type="button"
                 onClick={() => go("contact")}
                 onMouseEnter={() => play("hover")}
-                className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-3.5 text-[0.72rem] font-semibold transition hover:border-gold sm:inline-flex lg:hidden"
+                className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-3.5 text-small font-semibold transition hover:border-gold sm:inline-flex lg:hidden"
               >
                 <Phone size={14} aria-hidden />
                 <span className="sr-only">{dict.ui.phone}</span>
@@ -205,7 +209,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                   type="button"
                   onClick={() => go("contact")}
                   onMouseEnter={() => play("hover")}
-                  className="btn btn-primary h-10 min-h-0 px-4 text-[0.8rem]"
+                  className="btn btn-primary h-10 min-h-0 px-4 text-small"
                 >
                   {dict.hero.ctaPrimary}
                   <ArrowUpRight size={15} className="rtl:-scale-x-100" />
@@ -268,7 +272,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                 </button>
               </div>
 
-              <div className="relative z-10 mt-10 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#F2E04E]/80">
+              <div className="relative z-10 mt-10 flex items-center gap-3 text-small uppercase tracking-[0.22em] text-[#F2E04E]/80">
                 <Megaphone size={14} className="text-[#F2E04E]" />
                 <span dir="ltr">ART ENERGY / INDEX</span>
               </div>
@@ -285,7 +289,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                     className="group flex items-baseline justify-between border-b border-white/10 py-3.5 text-start"
                   >
                     <span className="menu-link font-display">{link.label}</span>
-                    <span className="font-grotesk text-[10px] tracking-[0.2em] text-gold/70">
+                    <span className="font-grotesk text-small tracking-[0.2em] text-gold/70">
                       0{i + 1}
                     </span>
                   </motion.button>
@@ -295,7 +299,7 @@ export function Navbar({ locale }: { locale: Locale }) {
               <div className="relative z-10 mt-10 grid grid-cols-2 gap-3">
                 <Link
                   href={locale === "ar" ? "/en" : "/"}
-                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold"
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-4 text-small font-semibold"
                 >
                   <Globe size={16} aria-hidden />
                   {dict.ui.language}
@@ -304,7 +308,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold"
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-4 text-small font-semibold"
                 >
                   {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
                   {theme === "dark" ? dict.ui.themeLight : dict.ui.themeDark}
@@ -313,14 +317,14 @@ export function Navbar({ locale }: { locale: Locale }) {
                   href={`https://wa.me/${settings.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F28C28] px-4 text-sm font-bold text-[#1b1206]"
+                  className="col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F28C28] px-4 text-small font-bold text-[#1b1206]"
                 >
                   <WhatsApp size={16} />
                   {dict.ui.whatsapp}
                 </a>
               </div>
 
-              <div className="relative z-10 mt-8 space-y-2 text-sm text-[#F7F2E9]/60">
+              <div className="relative z-10 mt-8 space-y-2 text-small text-[#F7F2E9]/60">
                 <a href={settings.phoneHref} className="flex items-center gap-2">
                   <Phone size={14} />
                   <span dir="ltr">{settings.phoneDisplay}</span>

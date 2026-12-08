@@ -41,8 +41,8 @@ function Head({
       <p
         className={
           tone === "dark"
-            ? "mt-3 max-w-lg text-sm text-white/55"
-            : "mt-3 max-w-lg text-sm text-muted"
+            ? "mt-3 max-w-lg text-small text-white/55"
+            : "mt-3 max-w-lg text-small text-muted"
         }
       >
         {text}
@@ -121,24 +121,24 @@ function WorkCard({
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
           />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center font-grotesk text-[10px] tracking-[0.24em] text-muted">
+          <span className="absolute inset-0 flex items-center justify-center font-grotesk text-small tracking-[0.24em] text-muted">
             ART ENERGY / WORK
           </span>
         )}
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-[#04181E]/85 to-transparent p-4 text-[#F7F2E9]">
-          <span className="text-[11px] font-medium">{category}</span>
-          <span className="font-grotesk text-[10px] text-white/60" dir="ltr">
+          <span className="text-small font-medium">{category}</span>
+          <span className="font-grotesk text-small text-white/60" dir="ltr">
             {item.year}
           </span>
         </div>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <h3 className="text-xl font-bold leading-snug transition group-hover:text-teal-600">
+          <h3 className="text-subtitle font-bold  transition group-hover:text-teal-600">
             {title}
           </h3>
           {description && (
-            <p className="mt-2 line-clamp-2 text-sm leading-7 text-muted">
+            <p className="mt-2  text-small  text-muted">
               {description}
             </p>
           )}
@@ -179,7 +179,7 @@ function ClientCard({ item }: { item: ClientItem }) {
           className="max-h-14 max-w-[80%] object-contain opacity-80 transition hover:opacity-100"
         />
       ) : (
-        <span className="font-display text-2xl text-[#F2E04E]/80">
+        <span className="font-display text-subtitle text-[#F2E04E]/80">
           {item.name}
         </span>
       )}
@@ -205,32 +205,32 @@ type GiftPackage = {
 function GiftCard({ pkg, badge }: { pkg: GiftPackage; badge: string }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card p-6 shadow-soft transition duration-500 hover:border-gold/50 hover:shadow-soft-hover">
-      <span className="absolute end-5 top-5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-gold-700">
+      <span className="absolute end-5 top-5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-small font-semibold tracking-[0.14em] text-gold-700">
         {badge}
       </span>
       <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold-700">
         <Gift size={22} />
       </span>
       <span
-        className="mt-5 font-grotesk text-[10px] tracking-[0.2em] text-muted"
+        className="mt-5 font-grotesk text-small tracking-[0.2em] text-muted"
         dir="ltr"
       >
         {pkg.number}
       </span>
-      <h3 className="mt-1 text-xl font-bold">{pkg.title}</h3>
-      <p className="mt-2 text-sm leading-7 text-muted">{pkg.text}</p>
+      <h3 className="mt-1 text-subtitle font-bold">{pkg.title}</h3>
+      <p className="mt-2 text-small  text-muted">{pkg.text}</p>
       <ul className="mt-5 space-y-2 border-t border-line pt-4">
         {pkg.features.map((feature) => (
           <li
             key={feature}
-            className="flex items-center gap-2 text-[0.8rem] text-foreground/75"
+            className="flex items-center gap-2 text-small text-foreground/75"
           >
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
             {feature}
           </li>
         ))}
       </ul>
-      <span className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-line bg-canvas py-3 text-xs font-semibold text-muted">
+      <span className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-line bg-canvas py-3 text-small font-semibold text-muted">
         <Lock size={13} />
         {badge}
       </span>
@@ -255,26 +255,26 @@ function JournalRow({ item, locale }: { item: JournalItem; locale: Locale }) {
               className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           ) : (
-            <span className="absolute inset-0 flex items-center justify-center font-grotesk text-[9px] tracking-[0.22em] text-white/40">
+            <span className="absolute inset-0 flex items-center justify-center font-grotesk text-small tracking-[0.22em] text-white/40">
               ART ENERGY
             </span>
           )}
         </div>
-        <span className="mt-2 block font-grotesk text-[10px] tracking-[0.2em] text-[#F2E04E]/70" dir="ltr">
+        <span className="mt-2 block font-grotesk text-small tracking-[0.2em] text-[#F2E04E]/70" dir="ltr">
           {item.date}
         </span>
       </div>
       <div>
-        <h3 className="text-xl font-bold transition group-hover:text-[#F2E04E] sm:text-2xl">
+        <h3 className="text-subtitle font-bold transition group-hover:text-[#F2E04E] sm:text-subtitle">
           {title}
         </h3>
         {excerpt && (
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-white/55">
+          <p className="mt-2 max-w-2xl text-small  text-white/55">
             {excerpt}
           </p>
         )}
         {item.href && (
-          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F2E04E]/80">
+          <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-[#F2E04E]/80">
             {locale === "ar" ? "اقرأ المزيد" : "Read more"}
             <ArrowUpRight size={13} className="rtl:-scale-x-100" />
           </span>
@@ -390,9 +390,9 @@ export function HiddenSections({ locale }: { locale: Locale }) {
                 </Reveal>
               ))}
             </div>
-            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-dashed border-gold/40 bg-gold/[0.06] px-5 py-4 text-sm text-foreground/70">
+            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-dashed border-gold/40 bg-gold/[0.06] px-5 py-4 text-small text-foreground/70">
               <Sparkle size={16} className="mt-0.5 shrink-0 text-gold-700" />
-              <p className="leading-7">{dict.gifts.note}</p>
+              <p className="">{dict.gifts.note}</p>
             </div>
           </div>
         </section>
