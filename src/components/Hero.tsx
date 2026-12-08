@@ -22,7 +22,14 @@ export function Hero({ locale }: { locale: Locale }) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const lines = [dict.hero.titleA, dict.hero.titleB, dict.hero.titleC];
+  // The headline is written as two deliberate lines instead of letting the
+  // browser choose its own breaks. Arabic: "حلول متكاملة من الفكرة" then
+  // "إلى التأثير". English keeps the semantic order: "Integrated solutions"
+  // then "from idea to impact".
+  const lines =
+    locale === "ar"
+      ? [`${dict.hero.titleA} ${dict.hero.titleB}`, dict.hero.titleC]
+      : [dict.hero.titleA, `${dict.hero.titleB} ${dict.hero.titleC}`];
   const ease = [0.16, 1, 0.3, 1] as const;
 
   return (
@@ -50,7 +57,7 @@ export function Hero({ locale }: { locale: Locale }) {
       </div>
 
       <div className="container relative z-10 flex min-h-[100svh] flex-col justify-end pb-14 pt-28 sm:pb-16 sm:pt-32 lg:pb-20">
-        <div className="max-w-[44rem]">
+        <div className="w-full lg:w-[58vw] lg:max-w-full">
           {/* brand lockup over the image */}
           <motion.div
             className="hero-reveal inline-flex flex-col items-start"
@@ -72,14 +79,14 @@ export function Hero({ locale }: { locale: Locale }) {
             </span>
           </motion.div>
 
-          {/* headline */}
-          <h1 className="hero-title mt-6 font-display text-[#F7F2E9] sm:mt-7">
+          {/* headline: exactly two balanced lines, the second in gold */}
+          <h1 className="hero-title mt-6 font-display text-[#F7F2E9] text-balance">
             {lines.map((line, i) => (
-              <span key={line} className="block pb-[0.04em]">
+              <span key={line} className="block">
                 <motion.span
                   className={cn(
                     "hero-reveal block",
-                    i === 2 && "text-[#F0D48A]",
+                    i === 1 && "text-[#F0D48A]",
                   )}
                   initial="show"
                   animate={ready ? { y: "0%" } : {}}
@@ -96,15 +103,15 @@ export function Hero({ locale }: { locale: Locale }) {
           </h1>
 
           <motion.div
-            className="hero-reveal mt-6 max-w-xl sm:mt-7"
+            className="hero-reveal mt-6 w-full"
             initial="show"
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.42, ease }}
           >
-            <p className="text-body font-medium  text-[#F7F2E9]/85 sm:text-subtitle">
+            <p className="text-balance text-body font-medium text-[#F7F2E9]/85 sm:text-subtitle">
               {dict.hero.subtitle}
             </p>
-            <p className="mt-2.5 text-small  text-[#F7F2E9]/60 sm:text-body">
+            <p className="mt-2.5 text-balance text-small text-[#F7F2E9]/60 sm:text-body">
               {dict.hero.body}
             </p>
           </motion.div>
@@ -118,7 +125,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => scrollToSection("contact")}
-              className="btn btn-primary"
+              className="btn btn-primary hero-cta"
             >
               {dict.hero.ctaPrimary}
               <ArrowUpRight className="rtl:-scale-x-100" size={18} />
@@ -126,7 +133,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => scrollToSection("services")}
-              className="btn border border-white/35 bg-white/5 text-[#F7F2E9] backdrop-blur-sm transition hover:border-white/60 hover:bg-white/12"
+              className="btn hero-cta border border-white/35 bg-white/5 text-[#F7F2E9] backdrop-blur-sm transition hover:border-white/60 hover:bg-white/12"
             >
               {dict.hero.ctaSecondary}
             </button>

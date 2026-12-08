@@ -65,12 +65,21 @@
   /* Legacy token kept for existing utilities; Latin text uses Inter. */
   --font-grotesk: var(--font-latin);
 
-  /* One fixed scale for the whole public site. */
-  --text-hero: clamp(2.5rem, 6vw, 4.5rem);
+  /* One fixed scale for the whole public site. The hero is calibrated so
+     its first line ("حلول متكاملة من الفكرة") always fits in two lines. */
+  --text-hero: clamp(1.65rem, 8.5vw, 4.5rem);
   --text-section: clamp(1.75rem, 4vw, 2.75rem);
   --text-subtitle: 1.25rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
+}
+
+/* Desktop: the copy block is 60% wide, so the hero size is capped to keep
+   each manually-written line on one visual line. */
+@media (min-width: 1024px) {
+  :root {
+    --text-hero: clamp(2.75rem, 5.35vw, 4.5rem);
+  }
 }
 
 /* ───────────────────────────────────────────────────────────
@@ -458,6 +467,12 @@ html[dir="rtl"] main#main :where(*:not([dir="ltr"])) {
 }
 .btn:active {
   transform: scale(0.97);
+}
+/* Hero CTAs must sit side by side with a 12px gap even on 320px screens. */
+@media (max-width: 399px) {
+  .hero-cta {
+    padding-inline: 0.75rem;
+  }
 }
 
 .btn-primary {
