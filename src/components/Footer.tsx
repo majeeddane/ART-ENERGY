@@ -11,7 +11,6 @@ import {
   Megaphone,
   Palette,
   Phone,
-  Lock,
   WhatsApp,
 } from "@/components/ui/Icons";
 import { scrollToSection } from "@/lib/utils";
@@ -41,7 +40,6 @@ export function Footer({ locale }: { locale: Locale }) {
     ...(flags.clients
       ? [{ id: "clients", label: dict.hidden.clients.label }]
       : []),
-    ...(flags.team ? [{ id: "gifts", label: dict.gifts.label }] : []),
     ...(flags.journal
       ? [{ id: "journal", label: dict.hidden.journal.label }]
       : []),
@@ -67,7 +65,7 @@ export function Footer({ locale }: { locale: Locale }) {
               logoSrc={settings.logoUrl}
               idPrefix="ae-footer"
             />
-            <p className="mt-6 max-w-xs text-small  text-white/45">
+            <p className="mt-6 max-w-xs text-small  text-white/70">
               {locale === "ar"
                 ? "وكالة دعاية وإعلام تبني العلامات التجارية من الفكرة إلى الأثر."
                 : "An advertising and media agency building brands from idea to impact."}
@@ -78,15 +76,12 @@ export function Footer({ locale }: { locale: Locale }) {
                 <Palette size={13} />
                 <ChartColumn size={13} />
               </span>
-              <span className="font-grotesk text-small uppercase tracking-[0.24em] text-white/55" dir="ltr">
-                STRATEGY / CREATIVE / IMPACT
-              </span>
             </div>
 
             <button
               type="button"
               onClick={toTop}
-              className="group mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 py-2 pe-5 ps-2 text-small text-white/60 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
+              className="group mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 py-2 pe-5 ps-2 text-small text-white/80 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2E04E] text-[#0B2730] transition group-hover:-translate-y-0.5">
                 <ArrowUp size={16} />
@@ -105,7 +100,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     onClick={() => scrollToSection(link.id)}
-                    className="link-line text-small text-white/50 transition hover:text-white"
+                    className="link-line text-small text-white/75 transition hover:text-white"
                   >
                     {link.label}
                   </button>
@@ -122,7 +117,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <li>
                 <a
                   href={settings.phoneHref}
-                  className="group inline-flex items-center gap-3 text-white/60 transition hover:text-white"
+                  className="group inline-flex items-center gap-3 text-white/80 transition hover:text-white"
                 >
                   <Phone size={14} className="text-[#3DC1C5]" />
                   <span dir="ltr" className="font-grotesk">
@@ -135,7 +130,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   href={`https://wa.me/${settings.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 text-white/60 transition hover:text-white"
+                  className="group inline-flex items-center gap-3 text-white/80 transition hover:text-white"
                 >
                   <WhatsApp size={14} className="text-[#F28C28]" />
                   {dict.ui.whatsapp}
@@ -144,7 +139,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <li>
                 <a
                   href={`mailto:${settings.email}`}
-                  className="group inline-flex items-center gap-3 text-white/60 transition hover:text-white"
+                  className="group inline-flex items-center gap-3 text-white/80 transition hover:text-white"
                 >
                   <Mail size={14} className="text-[#D1A246]" />
                   <span dir="ltr" className="font-grotesk break-all">
@@ -153,7 +148,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 </a>
               </li>
               {(settings.addressAr || settings.addressEn) && (
-                <li className="flex items-center gap-3 text-white/60">
+                <li className="flex items-center gap-3 text-white/80">
                   <MapPin size={14} className="shrink-0 text-[#3DC1C5]" />
                   <span className="">
                     {locale === "ar" ? settings.addressAr : settings.addressEn}
@@ -176,7 +171,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <div className="mt-7 flex items-center gap-2">
               <Link
                 href={locale === "ar" ? "/en" : "/"}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-small font-semibold text-white/60 transition hover:border-gold hover:text-[#F2E04E]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-small font-semibold text-white/80 transition hover:border-gold hover:text-[#F2E04E]"
               >
                 {dict.ui.language}
                 <ArrowUpRight size={12} className="rtl:-scale-x-100" />
@@ -189,7 +184,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <p className="eyebrow text-small text-[#F2E04E]/70">
             {dict.footer.officialTitle}
           </p>
-          <div className="mt-4 grid gap-3 text-small  text-white/55 sm:grid-cols-3 sm:items-center">
+          <div className="mt-4 grid gap-3 text-small  text-white/75 sm:grid-cols-3 sm:items-center">
             <p className="font-semibold text-white/75">
               {dict.footer.officialCompany}
             </p>
@@ -208,7 +203,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="relative mt-8 flex flex-col gap-3 border-t border-white/10 py-6 text-small text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative mt-8 flex flex-col gap-3 border-t border-white/10 py-6 text-small text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} ART ENERGY — {dict.footer.rights}
           </p>
@@ -216,13 +211,6 @@ export function Footer({ locale }: { locale: Locale }) {
             <p className="font-grotesk tracking-[0.16em]" dir="ltr">
               {dict.footer.tagline}
             </p>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-small font-semibold tracking-[0.08em] text-white/50 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
-            >
-              <Lock size={11} />
-              {dict.footer.admin}
-            </Link>
           </div>
         </div>
       </div>

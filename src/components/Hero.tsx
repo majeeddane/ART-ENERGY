@@ -111,7 +111,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <p className="text-balance text-body font-medium text-[#F7F2E9]/85 sm:text-subtitle">
               {dict.hero.subtitle}
             </p>
-            <p className="mt-2.5 text-balance text-small text-[#F7F2E9]/60 sm:text-body">
+            <p className="mt-2.5 text-balance text-small text-[#F7F2E9]/80 sm:text-body">
               {dict.hero.body}
             </p>
           </motion.div>
@@ -145,11 +145,9 @@ export function Hero({ locale }: { locale: Locale }) {
       <button
         type="button"
         onClick={() => scrollToSection("about")}
-        className="absolute bottom-10 end-8 z-20 lg:flex flex-col items-center gap-3 text-[#F7F2E9]/55 transition hover:text-[#F7F2E9]"
+        className="absolute bottom-10 end-8 z-20 lg:flex flex-col items-center gap-3 text-[#F7F2E9]/80 transition hover:text-[#F7F2E9]"
       >
-        <span className="font-grotesk text-small uppercase tracking-[0.32em]" dir="ltr">
-          Scroll
-        </span>
+        <span className="text-small tracking-[0.08em]">{dict.ui.scroll}</span>
         <span className="relative h-14 w-px overflow-hidden bg-white/25" />
         <ArrowDown size={13} />
         <span className="sr-only">{dict.ui.scroll}</span>

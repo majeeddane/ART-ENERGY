@@ -73,11 +73,6 @@ export function Campaigns({ locale }: { locale: Locale }) {
                   )}
                 </div>
               </div>
-              <span className="h-10 w-px bg-white/10" />
-              <div className="flex items-center gap-3 text-small uppercase tracking-[0.2em] text-white/35" dir="ltr">
-                <Icon3D name="megaphone" size={22} />
-                BIG GOALS / BIG IMPACT
-              </div>
             </div>
 
             <button
@@ -144,14 +139,6 @@ export function Campaigns({ locale }: { locale: Locale }) {
                   </span>
                 </div>
               ))}
-            </div>
-
-            <div className="mt-6 flex items-center gap-4 font-grotesk text-small tracking-[0.22em] text-white/35" dir="ltr">
-              <span>IDEA</span>
-              <span className="h-px flex-1 bg-gradient-to-r from-[#3DC1C5]/50 via-[#D1A246]/40 to-[#F2E04E]/60" />
-              <Icon3D name="rocket" size={18} />
-              <span className="h-px flex-1 bg-gradient-to-r from-[#F2E04E]/40 via-[#D1A246]/30 to-transparent" />
-              <span>IMPACT</span>
             </div>
           </div>
         </div>

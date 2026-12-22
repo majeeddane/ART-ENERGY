@@ -21,7 +21,7 @@ export function StrategyPreview() {
         <span className="font-grotesk text-small tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
           STRATEGY / LAB
         </span>
-        <span className="flex items-center gap-1.5 font-grotesk text-small tracking-[0.2em] text-white/40" dir="ltr">
+        <span className="flex items-center gap-1.5 font-grotesk text-small tracking-[0.2em] text-white/70" dir="ltr">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#3DC1C5]" />
           LIVE
         </span>

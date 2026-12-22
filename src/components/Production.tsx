@@ -148,13 +148,13 @@ export function Production({ locale }: { locale: Locale }) {
                     <h3 className="text-subtitle font-bold ">{item.title}</h3>
                     {showPrices && (
                       <p className="mt-1 flex items-baseline gap-1.5 font-grotesk text-small text-[#F2E04E]">
-                        <span className="text-small uppercase tracking-[0.16em] text-white/40" dir="ltr">
+                        <span className="text-small uppercase tracking-[0.16em] text-white/70" dir="ltr">
                           {dict.ui.from}
                         </span>
                         <span className="text-small font-semibold" dir="ltr">
                           {formatNumber(item.price, locale)}
                         </span>
-                        <span className="text-small text-white/40">{dict.ui.sar}</span>
+                        <span className="text-small text-white/70">{dict.ui.sar}</span>
                       </p>
                     )}
                   </div>

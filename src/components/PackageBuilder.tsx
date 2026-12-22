@@ -348,7 +348,7 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                       {monthly > 0 ? (
                         <>
                           {formatNumber(monthly, locale)}
-                          <span className="text-small text-white/40">{dict.ui.sar}</span>
+                          <span className="text-small text-white/70">{dict.ui.sar}</span>
                         </>
                       ) : (
                         <span className="text-white/30">—</span>
@@ -361,7 +361,7 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                       {productionMin > 0 ? (
                         <>
                           {formatNumber(productionMin, locale)}
-                          <span className="text-small text-white/40">{dict.ui.sar}</span>
+                          <span className="text-small text-white/70">{dict.ui.sar}</span>
                         </>
                       ) : (
                         <span className="text-white/30">—</span>
@@ -395,7 +395,7 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
             )}
 
             {!hasSelection && (
-              <p className="mt-5 rounded-lg border border-dashed border-white/15 px-3 py-3 text-center text-small text-white/40">
+              <p className="mt-5 rounded-lg border border-dashed border-white/15 px-3 py-3 text-center text-small text-white/70">
                 {b.empty}
               </p>
             )}
@@ -427,7 +427,7 @@ export function PackageBuilder({ locale }: { locale: Locale }) {
                   reset();
                   play("click");
                 }}
-                className="shrink-0 text-small text-white/40 underline-offset-4 transition hover:text-white hover:underline"
+                className="shrink-0 text-small text-white/70 underline-offset-4 transition hover:text-white hover:underline"
               >
                 {b.reset}
               </button>

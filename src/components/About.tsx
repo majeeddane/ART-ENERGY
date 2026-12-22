@@ -125,7 +125,7 @@ function FlipCard({
         <div className="flip-face flip-back flex flex-col justify-between bg-[var(--night-3)] p-7 text-[#F7F2E9]">
           <div className="flex items-center justify-between">
             <span className="eyebrow text-[#F2E04E]">{label}</span>
-            <span className="font-grotesk text-small tracking-[0.24em] text-white/40">
+            <span className="font-grotesk text-small tracking-[0.24em] text-white/70">
               {index}
             </span>
           </div>
@@ -140,7 +140,7 @@ function FlipCard({
 export function About({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
   return (
-    <section id="about" className="relative overflow-hidden bg-canvas py-24 sm:py-32">
+    <section id="about" className="relative overflow-hidden bg-canvas py-16 sm:py-20">
       <div className="pointer-events-none absolute -end-24 top-10 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
       <div className="container relative">
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">

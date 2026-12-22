@@ -66,15 +66,9 @@ export function Services({ locale }: { locale: Locale }) {
           scrollTrigger: {
             trigger: pin,
             start: "top top",
-            end: () => `+=${amount() + window.innerHeight * 0.3}`,
+            end: () => `+=${amount()}`,
             pin: true,
-            scrub: 0.8,
-            snap: {
-              snapTo: 1 / (dict.services.items.length - 1),
-              duration: { min: 0.2, max: 0.6 },
-              delay: 0.08,
-              ease: "power2.inOut",
-            },
+            scrub: 0.35,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -289,8 +283,7 @@ export function Services({ locale }: { locale: Locale }) {
                 />
               </div>
               <div className="mt-2 flex justify-between font-grotesk text-small tracking-[0.2em] text-muted">
-                <span dir="ltr">SCROLL</span>
-                <span dir="ltr">HORIZONTAL</span>
+                <span>{dict.ui.scroll}</span>
               </div>
             </div>
           </div>

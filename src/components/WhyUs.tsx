@@ -12,7 +12,7 @@ export function WhyUs({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
 
   return (
-    <section id="why" className="relative overflow-hidden bg-canvas py-24 sm:py-32">
+    <section id="why" className="relative overflow-hidden bg-canvas py-16 sm:py-20">
       <div className="pointer-events-none absolute -start-24 top-1/3 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl" />
       <div className="container relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:h-fit">

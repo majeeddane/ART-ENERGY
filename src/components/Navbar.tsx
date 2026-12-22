@@ -118,7 +118,6 @@ export function Navbar({ locale }: { locale: Locale }) {
     ...(flags.clients
       ? [{ id: "clients", label: dict.hidden.clients.label }]
       : []),
-    ...(flags.team ? [{ id: "gifts", label: dict.gifts.label }] : []),
     ...(flags.journal
       ? [{ id: "journal", label: dict.hidden.journal.label }]
       : []),
@@ -148,8 +147,8 @@ export function Navbar({ locale }: { locale: Locale }) {
             >
               <Wordmark
                 tone="auto"
-                markClassName="h-10 w-10"
-                logoClassName="h-12 w-auto max-w-[11rem]"
+                markClassName="h-12 w-12"
+                logoClassName="h-14 w-auto max-w-[13rem]"
                 compact={false}
                 logoSrc={settings.logoUrl}
                 idPrefix="ae-nav"
@@ -256,8 +255,8 @@ export function Navbar({ locale }: { locale: Locale }) {
               <div className="relative z-10 flex items-center justify-between">
                 <Wordmark
                   tone="light"
-                  markClassName="h-10 w-10"
-                  logoClassName="h-12 w-auto max-w-[11rem]"
+                  markClassName="h-12 w-12"
+                  logoClassName="h-14 w-auto max-w-[13rem]"
                   logoSrc={settings.logoUrl}
                   idPrefix="ae-menu"
                 />
@@ -274,7 +273,7 @@ export function Navbar({ locale }: { locale: Locale }) {
 
               <div className="relative z-10 mt-10 flex items-center gap-3 text-small uppercase tracking-[0.22em] text-[#F2E04E]/80">
                 <Megaphone size={14} className="text-[#F2E04E]" />
-                <span dir="ltr">ART ENERGY / INDEX</span>
+                <span>{dict.ui.menu}</span>
               </div>
 
               <nav className="relative z-10 mt-5 flex flex-col" aria-label={dict.ui.menu}>
@@ -324,7 +323,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                 </a>
               </div>
 
-              <div className="relative z-10 mt-8 space-y-2 text-small text-[#F7F2E9]/60">
+              <div className="relative z-10 mt-8 space-y-2 text-small text-[#F7F2E9]/80">
                 <a href={settings.phoneHref} className="flex items-center gap-2">
                   <Phone size={14} />
                   <span dir="ltr">{settings.phoneDisplay}</span>

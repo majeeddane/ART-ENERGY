@@ -90,7 +90,7 @@
   --surface: #f3ede1;
   --card: #fffdf8;
   --fg: #0b2730;
-  --muted: #56696c;
+  --muted: #3f5458;
   --line: rgba(11, 39, 48, 0.14);
   --line-strong: rgba(11, 39, 48, 0.26);
   --teal: #139caa;
@@ -110,7 +110,7 @@
   --night-2: #07262f;
   --night-3: #0e3f4d;
   --night-fg: #f7f2e9;
-  --night-muted: rgba(247, 242, 233, 0.62);
+  --night-muted: rgba(247, 242, 233, 0.78);
   --night-line: rgba(247, 242, 233, 0.13);
   --night-line-strong: rgba(247, 242, 233, 0.26);
   --night-glow: rgba(19, 156, 170, 0.26);
@@ -126,7 +126,7 @@
   --surface: #0a2c35;
   --card: #0c333d;
   --fg: #f5f1e7;
-  --muted: #a5babc;
+  --muted: #bccfd1;
   --line: rgba(245, 241, 231, 0.16);
   --line-strong: rgba(245, 241, 231, 0.3);
   --teal-soft: #0e3f4d;
@@ -139,7 +139,7 @@
   --night-2: #062128;
   --night-3: #0c3744;
   --night-fg: #f5f1e7;
-  --night-muted: rgba(245, 241, 231, 0.58);
+  --night-muted: rgba(245, 241, 231, 0.76);
   --night-line: rgba(245, 241, 231, 0.11);
   --night-line-strong: rgba(245, 241, 231, 0.24);
   --night-glow: rgba(19, 156, 170, 0.3);
@@ -575,7 +575,7 @@ html[dir="rtl"] main#main :where(*:not([dir="ltr"])) {
   border-radius: 0;
 }
 .field::placeholder {
-  color: color-mix(in srgb, var(--muted) 75%, transparent);
+  color: color-mix(in srgb, var(--muted) 92%, transparent);
 }
 .field:focus {
   outline: none;

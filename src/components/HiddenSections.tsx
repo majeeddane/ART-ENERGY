@@ -255,7 +255,7 @@ function JournalRow({ item, locale }: { item: JournalItem; locale: Locale }) {
               className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           ) : (
-            <span className="absolute inset-0 flex items-center justify-center font-grotesk text-small tracking-[0.22em] text-white/40">
+            <span className="absolute inset-0 flex items-center justify-center font-grotesk text-small tracking-[0.22em] text-white/70">
               ART ENERGY
             </span>
           )}
@@ -371,7 +371,7 @@ export function HiddenSections({ locale }: { locale: Locale }) {
           />
         ))}
 
-      {flags.team && (
+      {false && flags.team && (
         <section
           id="gifts"
           className="border-y border-line bg-canvas py-20 text-foreground sm:py-24"

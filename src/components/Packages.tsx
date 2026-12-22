@@ -41,7 +41,7 @@ export function Packages({ locale }: { locale: Locale }) {
   };
 
   return (
-    <section id="packages" className="relative overflow-hidden bg-canvas py-24 sm:py-32">
+    <section id="packages" className="relative overflow-hidden bg-canvas py-16 sm:py-20">
       <div className="pointer-events-none absolute -start-32 top-24 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl" />
       <div className="pointer-events-none absolute -end-24 bottom-10 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
 

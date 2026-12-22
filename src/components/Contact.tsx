@@ -181,7 +181,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 <Phone size={18} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/70">
                   {dict.contact.phoneLabel}
                 </span>
                 <span className="mt-0.5 block font-grotesk text-subtitle font-medium" dir="ltr">
@@ -208,7 +208,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 <WhatsApp size={19} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/70">
                   {dict.ui.whatsapp}
                 </span>
                 <span className="mt-0.5 block font-grotesk text-subtitle font-medium" dir="ltr">
@@ -229,7 +229,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 <Mail size={18} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/70">
                   {dict.contact.emailLabel}
                 </span>
                 <span className="mt-0.5 block break-words font-grotesk text-small font-medium sm:text-body" dir="ltr">
@@ -246,7 +246,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 <MapPin size={18} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/70">
                   {dict.contact.addressLabel}
                 </span>
                 <span className="mt-0.5 block text-small font-medium  text-[#F7F2E9]">
@@ -268,7 +268,7 @@ export function Contact({ locale }: { locale: Locale }) {
 
           <div className="mt-10 flex items-center gap-3">
             <ChartColumn size={15} className="text-[#F2E04E]" />
-            <span className="font-grotesk text-small uppercase tracking-[0.22em] text-white/35" dir="ltr">
+            <span className="font-grotesk text-small uppercase tracking-[0.22em] text-white/65" dir="ltr">
               READY TO GROW
             </span>
           </div>

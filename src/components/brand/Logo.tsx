@@ -150,14 +150,14 @@ export function Wordmark({
           quality={90}
           sizes="(max-width: 640px) 120px, 176px"
           className={cn(
-            "shrink-0 rounded-lg bg-white object-contain ring-1 ring-black/5",
-            logoClassName ?? "h-11 w-auto max-w-[11rem]",
+            "shrink-0 rounded-xl bg-white/95 object-contain p-1 shadow-sm ring-1 ring-black/10",
+            logoClassName ?? "h-14 w-auto max-w-[13rem]",
           )}
         />
       ) : (
         <BrandMark
           idPrefix={idPrefix}
-          className={cn("h-11 w-11 shrink-0", markClassName)}
+          className={cn("h-12 w-12 shrink-0", markClassName)}
         />
       )}
       {!compact && (
@@ -173,8 +173,8 @@ export function Wordmark({
           </span>
           <span
             className={cn(
-              "mt-1.5 font-grotesk text-small uppercase  tracking-[0.16em]",
-              tone === "light" ? "text-[#F7F2E9]/60" : "text-muted",
+              "mt-1 font-grotesk text-small uppercase tracking-[0.14em]",
+              tone === "light" ? "text-[#F7F2E9]/80" : "text-foreground/70",
             )}
             dir="ltr"
           >

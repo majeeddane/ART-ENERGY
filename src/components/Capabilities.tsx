@@ -58,12 +58,6 @@ function OrbitStamp({ text, locale }: { text: string; locale: Locale }) {
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#8a6a25] dark:text-[#E8C97E]">
         <Icon3D name="megaphone" size={30} />
-        <span
-          className="font-grotesk text-small uppercase tracking-[0.2em]"
-          dir="ltr"
-        >
-          STRATEGY / CREATIVE
-        </span>
       </span>
       <Icon3D name="sparkles" size={20} className="absolute -end-1 top-2" />
     </div>

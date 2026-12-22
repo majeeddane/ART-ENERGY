@@ -45,7 +45,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       gsapLib.registerPlugin(ScrollTrigger);
 
       instance = new LenisCtor({
-        lerp: 0.085,
+        lerp: 0.12,
         smoothWheel: true,
         wheelMultiplier: 1,
         touchMultiplier: 1.4,

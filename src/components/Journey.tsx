@@ -107,11 +107,11 @@ export function Journey({ locale }: { locale: Locale }) {
             className="mt-7 hidden lg:block"
           >
             <div className="flex items-end justify-between border-t border-white/10 pt-4">
-              <span className="text-small tracking-[0.18em] text-white/40">
+              <span className="text-small tracking-[0.18em] text-white/70">
                 {dict.journey.counter}
               </span>
               <span
-                className="font-grotesk text-small tracking-[0.22em] text-white/35"
+                className="font-grotesk text-small tracking-[0.22em] text-white/65"
                 dir="ltr"
               >
                 {stages[active].number} / {stages[stages.length - 1].number}
@@ -137,7 +137,7 @@ export function Journey({ locale }: { locale: Locale }) {
                       "flex w-full flex-col items-center gap-1.5 border-t-2 pt-2 transition-colors duration-300",
                       active === i
                         ? "border-[#F2E04E] text-[#F2E04E]"
-                        : "border-white/10 text-white/35 hover:border-white/30 hover:text-white/70",
+                        : "border-white/10 text-white/65 hover:border-white/30 hover:text-white/70",
                     )}
                   >
                     <span className="font-grotesk text-small tracking-[0.16em]">
@@ -154,12 +154,12 @@ export function Journey({ locale }: { locale: Locale }) {
 
           <div className="mt-6 hidden max-w-sm rounded-card border border-white/10 bg-white/[0.03] p-4 shadow-glass backdrop-blur-sm xl:block [@media(max-height:900px)]:hidden">
             <div className="flex items-center justify-between">
-              <span className="font-grotesk text-small tracking-[0.24em] text-white/40" dir="ltr">
-                THE ROADMAP
+              <span className="font-grotesk text-small tracking-[0.24em] text-white/70" dir="ltr">
+                خارطة الطريق
               </span>
               <span className="flex items-center gap-1.5 font-grotesk text-small tracking-[0.18em] text-[#F2E04E]/70" dir="ltr">
                 <Icon3D name="chart-up" size={14} />
-                IDEA → IMPACT
+                من الفكرة إلى الأثر
               </span>
             </div>
             <div className="relative mt-5 flex items-center justify-between">
@@ -182,9 +182,9 @@ export function Journey({ locale }: { locale: Locale }) {
                 </motion.span>
               ))}
             </div>
-            <div className="mt-3 flex justify-between font-grotesk text-small tracking-[0.18em] text-white/30" dir="ltr">
-              <span>IDEA</span>
-              <span>IMPACT</span>
+            <div className="mt-3 flex justify-between font-grotesk text-small tracking-[0.18em] text-white/65" dir="ltr">
+              <span>الفكرة</span>
+              <span>الأثر</span>
             </div>
           </div>
         </div>
