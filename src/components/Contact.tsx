@@ -177,7 +177,7 @@ export function Contact({ locale }: { locale: Locale }) {
               href={settings.phoneHref}
               className="group flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.03] p-4 transition duration-300 hover:border-[#F2E04E]/40 hover:bg-white/[0.06]"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#3DC1C5]/40 text-[#3DC1C5]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/45 bg-[#0B2730] text-gold-300">
                 <Phone size={18} />
               </span>
               <span className="min-w-0 flex-1">
@@ -204,7 +204,7 @@ export function Contact({ locale }: { locale: Locale }) {
               rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.03] p-4 transition duration-300 hover:border-[#F2E04E]/40 hover:bg-white/[0.06]"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F28C28]/40 text-[#F28C28]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/45 bg-[#0B2730] text-gold-300">
                 <WhatsApp size={19} />
               </span>
               <span className="min-w-0 flex-1">
@@ -225,7 +225,7 @@ export function Contact({ locale }: { locale: Locale }) {
               href={`mailto:${settings.email}`}
               className="group flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.03] p-4 transition duration-300 hover:border-[#F2E04E]/40 hover:bg-white/[0.06]"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D1A246]/40 text-[#D1A246]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/45 bg-[#0B2730] text-gold-300">
                 <Mail size={18} />
               </span>
               <span className="min-w-0 flex-1">
@@ -242,7 +242,7 @@ export function Contact({ locale }: { locale: Locale }) {
               />
             </a>
             <div className="flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.03] p-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#3DC1C5]/40 text-[#3DC1C5]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/45 bg-[#0B2730] text-gold-300">
                 <MapPin size={18} />
               </span>
               <span className="min-w-0 flex-1">

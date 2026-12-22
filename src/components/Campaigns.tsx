@@ -5,6 +5,9 @@ import { m as motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/Section";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { Icon3D } from "@/components/ui/Icon3D";
+import type { Icon3DName } from "@/components/ui/Icon3D";
+
+const stepIcons: Icon3DName[] = ["bullseye", "pencil", "megaphone", "chart-up"];
 import { Reveal } from "@/components/ui/Reveal";
 import { useQuote } from "@/components/providers/QuoteProvider";
 import { useSound } from "@/components/providers/SoundProvider";
@@ -131,8 +134,8 @@ export function Campaigns({ locale }: { locale: Locale }) {
             <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
               {steps.map((step, i) => (
                 <div key={step} className="flex items-start gap-2.5 bg-[#04181E]/85 px-4 py-3.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#D1A246]/50 bg-[#07262F] font-grotesk text-small text-[#F2E04E]">
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-500/50 bg-[#0B2730]">
+                    <Icon3D name={stepIcons[i % stepIcons.length]} size={17} />
                   </span>
                   <span className="text-small  text-white/70 sm:text-small ">
                     {step}

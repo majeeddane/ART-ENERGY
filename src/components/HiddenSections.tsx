@@ -3,6 +3,7 @@
 import { SectionLabel } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowUpRight, Gift, Lock, Sparkle } from "@/components/ui/Icons";
+import { Icon3D } from "@/components/ui/Icon3D";
 import {
   useDict,
   useFlags,
@@ -76,7 +77,7 @@ function Placeholder({
       <div className="container">
         <Head label={label} title={title} text={text} tone={tone} />
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {[0, 1, 2].map((i) => (
+          {["/images/photos/work-1.webp", "/images/photos/journal-3.webp", "/images/photos/team-2.webp"].map((src, i) => (
             <div
               key={i}
               className={
@@ -85,7 +86,14 @@ function Placeholder({
                   : "rounded-2xl border border-dashed border-line bg-card p-5"
               }
             >
-              <div className="aspect-[4/3] rounded-xl bg-gradient-to-br from-teal-500/15 via-gold/10 to-transparent" />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#04181E]/70 to-transparent" />
+                <span className="absolute bottom-3 start-3 flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/50 bg-[#0B2730]/85">
+                  <Icon3D name={i === 0 ? "movie-camera" : i === 1 ? "pencil" : "handshake"} size={17} />
+                </span>
+              </div>
               <div className="mt-4 space-y-2">
                 <span className="block h-2 w-2/3 rounded-full bg-current opacity-10" />
                 <span className="block h-1.5 w-1/2 rounded-full bg-current opacity-[0.07]" />
@@ -121,9 +129,7 @@ function WorkCard({
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
           />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center font-grotesk text-small tracking-[0.24em] text-muted">
-            ART ENERGY / WORK
-          </span>
+          <img src="/images/photos/work-3.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
         )}
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-[#04181E]/85 to-transparent p-4 text-[#F7F2E9]">
           <span className="text-small font-medium">{category}</span>
@@ -179,8 +185,11 @@ function ClientCard({ item }: { item: ClientItem }) {
           className="max-h-14 max-w-[80%] object-contain opacity-80 transition hover:opacity-100"
         />
       ) : (
-        <span className="font-display text-subtitle text-[#F2E04E]/80">
-          {item.name}
+        <span className="flex flex-col items-center gap-2.5">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/45 bg-[#0B2730]">
+            <Icon3D name="briefcase" size={18} />
+          </span>
+          <span className="font-display text-subtitle text-[#F2E04E]/80">{item.name}</span>
         </span>
       )}
     </div>
@@ -255,9 +264,7 @@ function JournalRow({ item, locale }: { item: JournalItem; locale: Locale }) {
               className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           ) : (
-            <span className="absolute inset-0 flex items-center justify-center font-grotesk text-small tracking-[0.22em] text-white/70">
-              ART ENERGY
-            </span>
+            <img src="/images/photos/journal-1.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
           )}
         </div>
         <span className="mt-2 block font-grotesk text-small tracking-[0.2em] text-[#F2E04E]/70" dir="ltr">

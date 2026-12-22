@@ -232,7 +232,7 @@ export function Journey({ locale }: { locale: Locale }) {
           <div className="relative mt-6 flex items-center gap-3 ps-1">
             <span className="h-2 w-2 rounded-full bg-[#F2E04E]" />
             <span className="font-grotesk text-small tracking-[0.24em] text-[#F2E04E]/70" dir="ltr">
-              FINAL NOTE / IMPACT
+              النتيجة / الأثر
             </span>
           </div>
         </div>

@@ -6,6 +6,10 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { PackageBuilder } from "@/components/PackageBuilder";
 import { SectionLabel } from "@/components/ui/Section";
 import { ArrowUpRight, Check, Sparkle, WhatsApp } from "@/components/ui/Icons";
+import { Icon3D } from "@/components/ui/Icon3D";
+import type { Icon3DName } from "@/components/ui/Icon3D";
+
+const planIcons: Icon3DName[] = ["bullseye", "chart-up", "trophy"];
 import { Reveal } from "@/components/ui/Reveal";
 import { useQuote } from "@/components/providers/QuoteProvider";
 import { useSound } from "@/components/providers/SoundProvider";
@@ -134,11 +138,11 @@ export function Packages({ locale }: { locale: Locale }) {
                               className={cn(
                                 "flex h-12 w-12 items-center justify-center rounded-full border font-grotesk text-small",
                                 featured
-                                  ? "border-[#F2E04E]/40 bg-[#F2E04E] text-[#0B2730]"
-                                  : "border-gold/40 text-gold-700",
+                                  ? "border-gold-500/50 bg-[#0B2730]"
+                                  : "border-gold-500/45 bg-[#0B2730]",
                               )}
                             >
-                              {plan.number}
+                              <Icon3D name={planIcons[i % planIcons.length]} size={22} />
                             </span>
                             {featured ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-[#F2E04E] px-2.5 py-1 text-small font-bold  text-[#0B2730] shadow-[0_10px_24px_-12px_rgba(242,224,78,0.9)]">

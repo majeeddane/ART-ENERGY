@@ -78,7 +78,7 @@ function make(Icon: LucideIcon) {
     size = 20,
     rotate,
     style,
-    strokeWidth = 1.75,
+    strokeWidth = 1.65,
     ...props
   }: IconProps) {
     return (

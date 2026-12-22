@@ -16,6 +16,8 @@ const fadeUp = {
 export function StrategyPreview() {
   return (
     <div className="relative h-full min-h-[320px] overflow-hidden rounded-card bg-[#07262F] p-5 text-[#F7F2E9]">
+      <Image src="/images/photos/journal-1.webp" alt="" fill sizes="(max-width: 1024px) 90vw, 460px" className="object-cover opacity-25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#07262F]/70 via-[#07262F]/55 to-[#04181E]/90" />
       <div className="dot-grid absolute inset-0 opacity-20" />
       <div className="relative flex items-center justify-between">
         <span className="font-grotesk text-small tracking-[0.26em] text-[#F2E04E]/80" dir="ltr">
@@ -133,11 +135,11 @@ const identityTiles = [
   },
   {
     label: "SYSTEM",
-    icon: <Layers size={24} style={{ color: "#0E6572" }} />,
+    icon: <Layers size={24} style={{ color: "#936B2C" }} />,
   },
   {
     label: "MARK",
-    icon: <PenTool size={24} style={{ color: "#0E6572" }} />,
+    icon: <PenTool size={24} style={{ color: "#936B2C" }} />,
   },
 ];
 
@@ -181,6 +183,11 @@ export function BrandPreview() {
           <span className="h-4 w-4 rounded-full bg-[#F28C28]" />
           <span className="h-4 w-4 rounded-full bg-[#F2E04E]" />
         </div>
+      </div>
+
+      <div className="relative mt-3 h-16 overflow-hidden rounded-xl border border-[#0B2730]/10">
+        <Image src="/images/photos/work-2.webp" alt="" fill sizes="(max-width: 1024px) 90vw, 460px" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#04181E]/55 to-transparent" />
       </div>
 
       <motion.div
@@ -341,8 +348,12 @@ export function PrintPreview() {
               <span className="block h-1 w-full bg-[#0B2730]/10" />
               <span className="block h-1 w-5/6 bg-[#0B2730]/10" />
               <div className="grid grid-cols-2 gap-1.5 pt-2">
-                <span className="block h-12 rounded-sm bg-[#139CAA]/30" />
-                <span className="block h-12 rounded-sm bg-[#D1A246]/40" />
+                <span className="relative block h-12 overflow-hidden rounded-sm">
+                  <Image src="/images/photos/work-4.webp" alt="" fill sizes="90px" className="object-cover" />
+                </span>
+                <span className="relative block h-12 overflow-hidden rounded-sm">
+                  <Image src="/images/photos/journal-4.webp" alt="" fill sizes="90px" className="object-cover" />
+                </span>
               </div>
               <span className="block h-1 w-2/3 bg-[#0B2730]/10" />
               <span className="block h-1 w-1/2 bg-[#0B2730]/10" />
@@ -388,17 +399,17 @@ export function CampaignPreview() {
       </div>
 
       <div className="relative mt-3 grid grid-cols-3 gap-2">
-        {["PLAN", "LAUNCH", "SCALE"].map((label, i) => (
+        {(["bullseye", "megaphone", "chart-up"] as const).map((icon, i) => (
           <div
-            key={label}
+            key={icon}
             className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-2.5 text-center"
             dir="ltr"
           >
-            <span className="font-grotesk text-small tracking-[0.18em] text-[#F2E04E]/70">
-              0{i + 1}
+            <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full border border-gold-500/45 bg-[#0B2730]">
+              <Icon3D name={icon} size={16} />
             </span>
-            <span className="mt-0.5 block font-grotesk text-small tracking-[0.16em] text-white/65">
-              {label}
+            <span className="mt-1.5 block font-grotesk text-small tracking-[0.16em] text-white/65">
+              {["PLAN", "LAUNCH", "SCALE"][i]}
             </span>
           </div>
         ))}

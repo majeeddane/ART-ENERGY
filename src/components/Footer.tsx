@@ -71,11 +71,11 @@ export function Footer({ locale }: { locale: Locale }) {
                 : "An advertising and media agency building brands from idea to impact."}
             </p>
             <div className="mt-6 flex items-center gap-3">
-              <span className="flex items-center gap-1.5 text-[#F2E04E]">
-                <Megaphone size={13} />
-                <Palette size={13} />
-                <ChartColumn size={13} />
-              </span>
+              {[Megaphone, Palette, ChartColumn].map((Glyph, i) => (
+                <span key={i} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/45 bg-[#0B2730] text-gold-300">
+                  <Glyph size={16} />
+                </span>
+              ))}
             </div>
 
             <button
@@ -119,7 +119,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   href={settings.phoneHref}
                   className="group inline-flex items-center gap-3 text-white/80 transition hover:text-white"
                 >
-                  <Phone size={14} className="text-[#3DC1C5]" />
+                  <Phone size={14} className="text-gold-300" />
                   <span dir="ltr" className="font-grotesk">
                     {settings.phoneDisplay}
                   </span>
@@ -132,7 +132,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-3 text-white/80 transition hover:text-white"
                 >
-                  <WhatsApp size={14} className="text-[#F28C28]" />
+                  <WhatsApp size={14} className="text-gold-300" />
                   {dict.ui.whatsapp}
                 </a>
               </li>
@@ -141,7 +141,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   href={`mailto:${settings.email}`}
                   className="group inline-flex items-center gap-3 text-white/80 transition hover:text-white"
                 >
-                  <Mail size={14} className="text-[#D1A246]" />
+                  <Mail size={14} className="text-gold-300" />
                   <span dir="ltr" className="font-grotesk break-all">
                     {settings.email}
                   </span>
@@ -149,7 +149,7 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               {(settings.addressAr || settings.addressEn) && (
                 <li className="flex items-center gap-3 text-white/80">
-                  <MapPin size={14} className="shrink-0 text-[#3DC1C5]" />
+                  <MapPin size={14} className="shrink-0 text-gold-300" />
                   <span className="">
                     {locale === "ar" ? settings.addressAr : settings.addressEn}
                   </span>
