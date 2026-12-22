@@ -1,5 +1,6 @@
 "use client";
 
+import { LazyMotion, domAnimation } from "framer-motion";
 import { Preloader } from "@/components/Preloader";
 import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -30,6 +31,11 @@ export function Site({ locale }: { locale: Locale }) {
 
   return (
     <SoundProvider>
+      {/* Components use framer-motion's lightweight `m` elements, which only
+          animate when a LazyMotion provider supplies the animation features.
+          Without this, `initial={{ opacity: 0 }}` elements (e.g. the mobile
+          menu) stay invisible forever while still intercepting taps. */}
+      <LazyMotion features={domAnimation}>
       <QuoteProvider locale={locale}>
         <SmoothScroll>
           <a href="#main" className="skip-link">
@@ -60,6 +66,7 @@ export function Site({ locale }: { locale: Locale }) {
           <FloatingWhatsApp locale={locale} />
         </SmoothScroll>
       </QuoteProvider>
+      </LazyMotion>
     </SoundProvider>
   );
 }
