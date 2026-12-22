@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import type { ReactNode } from "react";
-import { useDict, useSettings } from "@/components/providers/SiteDataProvider";
+import { useDict, useFlags, useSettings } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 import type { Dict } from "@content/site";
 
@@ -67,6 +67,7 @@ export function QuoteProvider({
 }) {
   const dict = useDict(locale);
   const settings = useSettings();
+  const flags = useFlags();
   const [quote, setQuote] = useState<QuoteState>(empty);
   const [serviceFocus, setServiceFocus] = useState<string | null>(null);
 
@@ -108,7 +109,7 @@ export function QuoteProvider({
       items.push({
         id: `pkg-${quote.packageId}`,
         label: plan ? `${plan.name} — ${plan.nickname}` : quote.packageName,
-        price: plan?.price,
+        price: flags.packagePrices ? plan?.price : undefined,
         suffix: dict.packages.builder.monthly,
       });
     }
@@ -118,7 +119,7 @@ export function QuoteProvider({
         items.push({
           id: `prod-${id}`,
           label: item.title,
-          price: item.price,
+          price: flags.packagePrices ? item.price : undefined,
           suffix: dict.ui.from,
         });
       }
@@ -127,13 +128,13 @@ export function QuoteProvider({
       items.push({
         id: "campaign",
         label: dict.packages.builder.campaignName,
-        price: settings.campaignMin,
-        priceMax: settings.campaignMax,
+        price: flags.packagePrices ? settings.campaignMin : undefined,
+        priceMax: flags.packagePrices ? settings.campaignMax : undefined,
         suffix: dict.ui.sar,
       });
     }
     return items;
-  }, [quote, dict, settings.campaignMin, settings.campaignMax]);
+  }, [quote, dict, flags.packagePrices, settings.campaignMin, settings.campaignMax]);
 
   const value = useMemo(
     () => ({

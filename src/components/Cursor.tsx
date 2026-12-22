@@ -98,7 +98,7 @@ export function Cursor({ discoverLabel }: { discoverLabel: string }) {
       />
       <div
         ref={ring}
-        className="fixed left-0 top-0 flex items-center justify-center rounded-full border border-gold/70 text-[10px] font-semibold text-[#0b2730] backdrop-blur-[1px] transition-[width,height,background-color,border-color] duration-300 ease-outExpo"
+        className="fixed left-0 top-0 flex items-center justify-center rounded-full border border-gold/70 text-small font-semibold text-[#0b2730] backdrop-blur-[1px] transition-[width,height,background-color,border-color] duration-300 ease-outExpo"
         style={{
           width: isBig ? 84 : mode === "link" ? 52 : 34,
           height: isBig ? 84 : mode === "link" ? 52 : 34,

@@ -1,22 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { PackageBuilder } from "@/components/PackageBuilder";
 import { SectionLabel } from "@/components/ui/Section";
-import { ArrowUpRight, Check, Sparkle } from "@/components/ui/Icons";
+import { ArrowUpRight, Check, Sparkle, WhatsApp } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { useQuote } from "@/components/providers/QuoteProvider";
 import { useSound } from "@/components/providers/SoundProvider";
-import { cn, scrollToSection } from "@/lib/utils";
+import { cn, scrollToSection, whatsappLink } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
-import { useDict } from "@/components/providers/SiteDataProvider";
+import { useDict, useFlags, useSettings } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 
 export function Packages({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
+  const settings = useSettings();
+  const flags = useFlags();
+  const showPrices = flags.packagePrices;
   const [tab, setTab] = useState<"ready" | "builder">("ready");
+  const currentTab = showPrices ? tab : "ready";
   const { selectPackage, quote } = useQuote();
   const { play } = useSound();
 
@@ -51,46 +55,50 @@ export function Packages({ locale }: { locale: Locale }) {
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
-                {dict.packages.note}
+              <p className="mt-4 max-w-lg text-small  text-muted">
+                {showPrices
+                  ? dict.packages.note
+                  : dict.packages.notePricesHidden}
               </p>
             </Reveal>
           </div>
 
-          <Reveal delay={0.1}>
-            <div className="inline-flex rounded-full border border-line bg-card p-1" role="tablist">
-              {(
-                [
-                  ["ready", dict.packages.tabReady],
-                  ["builder", dict.packages.tabBuilder],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === key}
-                  onClick={() => {
-                    setTab(key);
-                    play("click");
-                  }}
-                  className={cn(
-                    "relative rounded-full px-4 py-2.5 text-xs font-semibold transition sm:px-5",
-                    tab === key
-                      ? "bg-[var(--deep)] text-[#F2E04E]"
-                      : "text-muted hover:text-foreground",
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </Reveal>
+          {showPrices && (
+            <Reveal delay={0.1}>
+              <div className="inline-flex rounded-full border border-line bg-card p-1" role="tablist">
+                {(
+                  [
+                    ["ready", dict.packages.tabReady],
+                    ["builder", dict.packages.tabBuilder],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === key}
+                    onClick={() => {
+                      setTab(key);
+                      play("click");
+                    }}
+                    className={cn(
+                      "relative rounded-full px-4 py-2.5 text-small font-semibold transition sm:px-5",
+                      tab === key
+                        ? "bg-[var(--deep)] text-[#F2E04E]"
+                        : "text-muted hover:text-foreground",
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </Reveal>
+          )}
         </div>
 
         <div className="mt-12">
           <AnimatePresence mode="wait" initial={false}>
-            {tab === "ready" ? (
+            {currentTab === "ready" ? (
               <motion.div
                 key="ready"
                 initial={{ opacity: 0, y: 14 }}
@@ -124,7 +132,7 @@ export function Packages({ locale }: { locale: Locale }) {
                           <div className="flex items-start justify-between">
                             <span
                               className={cn(
-                                "flex h-12 w-12 items-center justify-center rounded-full border font-grotesk text-sm",
+                                "flex h-12 w-12 items-center justify-center rounded-full border font-grotesk text-small",
                                 featured
                                   ? "border-[#F2E04E]/40 bg-[#F2E04E] text-[#0B2730]"
                                   : "border-gold/40 text-gold-700",
@@ -132,43 +140,66 @@ export function Packages({ locale }: { locale: Locale }) {
                             >
                               {plan.number}
                             </span>
-                            <span
-                              className={cn(
-                                "eyebrow text-[8px]",
-                                featured ? "text-[#F2E04E]/70" : "text-muted",
-                              )}
-                            >
-                              {dict.packages.period}
-                            </span>
+                            {featured ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#F2E04E] px-2.5 py-1 text-small font-bold  text-[#0B2730] shadow-[0_10px_24px_-12px_rgba(242,224,78,0.9)]">
+                                <Sparkle size={10} />
+                                {dict.packages.featured}
+                              </span>
+                            ) : (
+                              <span className="eyebrow text-small text-muted">
+                                {dict.packages.period}
+                              </span>
+                            )}
                           </div>
 
                           <div className="mt-7">
                             <p
                               className={cn(
-                                "text-[11px] font-medium",
+                                "text-small font-medium",
                                 featured ? "text-white/50" : "text-muted",
                               )}
                             >
                               {plan.name}
                             </p>
-                            <h3 className="mt-1 text-2xl font-bold sm:text-[1.7rem]">
+                            <h3 className="mt-1 text-subtitle font-bold sm:text-section">
                               {plan.nickname}
                             </h3>
                           </div>
 
-                          <div className="mt-5 flex flex-wrap items-end gap-x-2">
-                            <span className="font-grotesk text-[2.7rem] font-semibold leading-none">
-                              {formatNumber(plan.price, locale)}
-                            </span>
-                            <span
-                              className={cn(
-                                "pb-1 text-xs",
-                                featured ? "text-white/55" : "text-muted",
-                              )}
-                            >
-                              {dict.ui.sar} / {dict.packages.period}
-                            </span>
-                          </div>
+                          {showPrices ? (
+                            <div className="mt-5 flex flex-wrap items-end gap-x-2">
+                              <span className="font-grotesk text-section font-semibold">
+                                {formatNumber(plan.price, locale)}
+                              </span>
+                              <span
+                                className={cn(
+                                  "pb-1 text-small",
+                                  featured ? "text-white/55" : "text-muted",
+                                )}
+                              >
+                                {dict.ui.sar} / {dict.packages.period}
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="mt-5">
+                              <p
+                                className={cn(
+                                  "text-subtitle font-bold",
+                                  featured ? "text-[#F2E04E]" : "text-foreground",
+                                )}
+                              >
+                                {dict.packages.priceOnRequest}
+                              </p>
+                              <p
+                                className={cn(
+                                  "mt-1 text-small",
+                                  featured ? "text-white/55" : "text-muted",
+                                )}
+                              >
+                                {dict.packages.priceOnRequestHint}
+                              </p>
+                            </div>
+                          )}
 
                           <div
                             className={cn(
@@ -184,7 +215,7 @@ export function Packages({ locale }: { locale: Locale }) {
                               <li
                                 key={feature}
                                 className={cn(
-                                  "flex items-start gap-2 text-[0.82rem] leading-6",
+                                  "flex items-start gap-2 text-small ",
                                   featured ? "text-white/75" : "text-foreground/80",
                                 )}
                               >
@@ -209,28 +240,58 @@ export function Packages({ locale }: { locale: Locale }) {
                               onClick={() => choose(plan.number, plan.name)}
                               onMouseEnter={() => play("hover")}
                               className={cn(
-                                "btn w-full text-[0.82rem]",
+                                "btn w-full text-small",
                                 featured
                                   ? "bg-[#F2E04E] text-[#0B2730] hover:bg-[#e6d33f]"
                                   : "btn-primary",
                               )}
                             >
-                              {dict.packages.cta}
+                              {dict.packages.addToQuote}
                               <ArrowUpRight size={15} className="rtl:-scale-x-100" />
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => customise(plan.number, plan.name)}
+                            <div
                               className={cn(
-                                "flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-[10px] transition",
-                                featured
-                                  ? "text-white/40 hover:text-[#F2E04E]"
-                                  : "text-muted hover:text-foreground",
+                                "flex items-center gap-2",
+                                showPrices ? "justify-between" : "justify-end",
                               )}
                             >
-                              <Sparkle size={11} />
-                              {dict.packages.tabBuilder}
-                            </button>
+                              {showPrices && (
+                                <button
+                                  type="button"
+                                  onClick={() => customise(plan.number, plan.name)}
+                                  className={cn(
+                                    "inline-flex items-center gap-1.5 rounded-full px-1 py-1.5 text-small transition",
+                                    featured
+                                      ? "text-white/55 hover:text-[#F2E04E]"
+                                      : "text-muted hover:text-foreground",
+                                  )}
+                                >
+                                  <Sparkle size={11} />
+                                  {dict.packages.tabBuilder}
+                                </button>
+                              )}
+                              <a
+                                href={whatsappLink(
+                                  dict.packages.whatsappTemplate.replace(
+                                    "{package}",
+                                    plan.name,
+                                  ),
+                                  settings.whatsapp,
+                                )}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${dict.packages.whatsapp} — ${plan.name}`}
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-small font-semibold transition",
+                                  featured
+                                    ? "text-[#F2E04E]/85 hover:text-[#F2E04E]"
+                                    : "text-[#0F7480] hover:text-[#139CAA]",
+                                )}
+                              >
+                                <WhatsApp size={13} />
+                                {dict.packages.whatsapp}
+                              </a>
+                            </div>
                           </div>
 
                         </TiltCard>

@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import { previews } from "@/components/ServicePreviews";
 import { SectionLabel } from "@/components/ui/Section";
 import { ArrowUpRight, Check } from "@/components/ui/Icons";
@@ -24,79 +23,98 @@ export function Services({ locale }: { locale: Locale }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const stRef = useRef<ScrollTrigger | null>(null);
+  const stRef = useRef<ScrollTriggerType | null>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     if (reduced) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 1024px)", () => {
-      const pin = viewportRef.current;
-      const track = trackRef.current;
-      if (!pin || !track) return;
+    let disposed = false;
+    let revert: (() => void) | null = null;
 
-      const amount = () => {
-        const panel = track.querySelector<HTMLElement>(".service-panel");
-        if (!panel) return 0;
-        const styles = getComputedStyle(track);
-        const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
-        return (
-          (dict.services.items.length - 1) * (panel.offsetWidth + gap)
-        );
-      };
-      const isRtl = document.documentElement.dir === "rtl";
+    (async () => {
+      const [gsapModule, triggerModule] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (disposed) return;
 
-      const tween = gsap.to(track, {
-        x: () => (isRtl ? amount() : -amount()),
-        ease: "none",
-        scrollTrigger: {
-          trigger: pin,
-          start: "top top",
-          end: () => `+=${amount() + window.innerHeight * 0.3}`,
-          pin: true,
-          scrub: 0.8,
-          snap: {
-            snapTo: 1 / (dict.services.items.length - 1),
-            duration: { min: 0.2, max: 0.6 },
-            delay: 0.08,
-            ease: "power2.inOut",
+      const gsap = gsapModule.gsap;
+      const ScrollTrigger = triggerModule.ScrollTrigger;
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1024px)", () => {
+        const pin = viewportRef.current;
+        const track = trackRef.current;
+        if (!pin || !track) return;
+
+        const amount = () => {
+          const panel = track.querySelector<HTMLElement>(".service-panel");
+          if (!panel) return 0;
+          const styles = getComputedStyle(track);
+          const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+          return (
+            (dict.services.items.length - 1) * (panel.offsetWidth + gap)
+          );
+        };
+        const isRtl = document.documentElement.dir === "rtl";
+
+        const tween = gsap.to(track, {
+          x: () => (isRtl ? amount() : -amount()),
+          ease: "none",
+          scrollTrigger: {
+            trigger: pin,
+            start: "top top",
+            end: () => `+=${amount() + window.innerHeight * 0.3}`,
+            pin: true,
+            scrub: 0.8,
+            snap: {
+              snapTo: 1 / (dict.services.items.length - 1),
+              duration: { min: 0.2, max: 0.6 },
+              delay: 0.08,
+              ease: "power2.inOut",
+            },
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${self.progress})`;
+              }
+              const idx = Math.min(
+                dict.services.items.length - 1,
+                Math.round(self.progress * (dict.services.items.length - 1)),
+              );
+              setActive((prev) => (prev === idx ? prev : idx));
+            },
           },
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (progressRef.current) {
-              progressRef.current.style.transform = `scaleX(${self.progress})`;
-            }
-            const idx = Math.min(
-              dict.services.items.length - 1,
-              Math.round(self.progress * (dict.services.items.length - 1)),
-            );
-            setActive((prev) => (prev === idx ? prev : idx));
-          },
-        },
+        });
+
+        stRef.current = tween.scrollTrigger ?? null;
+        ScrollTrigger.refresh();
+
+        return () => {
+          stRef.current = null;
+          tween.scrollTrigger?.kill();
+          tween.kill();
+          gsap.set(track, { clearProps: "x" });
+        };
       });
 
-      stRef.current = tween.scrollTrigger ?? null;
-      ScrollTrigger.refresh();
-
-      return () => {
-        stRef.current = null;
-        tween.scrollTrigger?.kill();
-        tween.kill();
-        gsap.set(track, { clearProps: "x" });
+      const refresh = () => ScrollTrigger.refresh();
+      window.addEventListener("load", refresh);
+      const t = window.setTimeout(refresh, 700);
+      revert = () => {
+        window.removeEventListener("load", refresh);
+        window.clearTimeout(t);
+        mm.revert();
       };
-    });
-
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    const t = window.setTimeout(refresh, 700);
+    })();
 
     return () => {
-      window.removeEventListener("load", refresh);
-      window.clearTimeout(t);
-      mm.revert();
+      disposed = true;
+      revert?.();
+      stRef.current = null;
     };
   }, [reduced, dict.services.items.length]);
 
@@ -133,16 +151,16 @@ export function Services({ locale }: { locale: Locale }) {
             </Reveal>
           </div>
           <Reveal delay={0.1} className="shrink-0">
-            <p className="max-w-xs text-sm leading-7 text-muted">
+            <p className="max-w-xs text-small  text-muted">
               <span className="hidden lg:inline">{dict.services.hint}</span>
               <span className="lg:hidden">{dict.services.hintMobile}</span>
             </p>
             <div className="mt-5 flex items-center gap-4">
-              <span className="font-grotesk text-4xl font-light text-gold-500" dir="ltr">
+              <span className="font-grotesk text-section font-light text-gold-500" dir="ltr">
                 {String(active + 1).padStart(2, "0")}
               </span>
               <span className="h-px w-12 bg-line" />
-              <span className="font-grotesk text-sm text-muted" dir="ltr">
+              <span className="font-grotesk text-small text-muted" dir="ltr">
                 {formatNumber(dict.services.items.length, locale).padStart(2, "0")}
               </span>
             </div>
@@ -169,33 +187,33 @@ export function Services({ locale }: { locale: Locale }) {
                     <div className="flex flex-col justify-between p-6 sm:p-9 lg:p-10">
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="font-grotesk text-[11px] tracking-[0.24em] text-gold-700">
+                          <span className="font-grotesk text-small tracking-[0.24em] text-gold-700">
                             {service.number} / {String(dict.services.items.length).padStart(2, "0")}
                           </span>
-                          <span className="eyebrow text-[9px] text-muted">
+                          <span className="eyebrow text-small text-muted">
                             {dict.services.label}
                           </span>
                         </div>
 
                         <h3
                           id={`service-title-${i}`}
-                          className="mt-7 max-w-md text-balance text-3xl font-bold leading-[1.15] sm:text-4xl lg:text-[2.75rem]"
+                          className="mt-7 max-w-md text-balance text-section font-bold sm:text-section lg:text-section"
                         >
                           {service.title}
                         </h3>
-                        <p className="mt-3 max-w-md text-base font-medium text-teal-600 dark:text-teal-300">
+                        <p className="mt-3 max-w-md text-body font-medium text-teal-600 dark:text-teal-300">
                           {service.tagline}
                         </p>
 
                         <div className="mt-7">
-                          <span className="eyebrow text-[9px] text-muted">
+                          <span className="eyebrow text-small text-muted">
                             {dict.ui.services}
                           </span>
                           <ul className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                             {service.items.map((item) => (
                               <li
                                 key={item}
-                                className="flex items-start gap-2 text-[0.83rem] leading-6 text-foreground/80"
+                                className="flex items-start gap-2 text-small  text-foreground/80"
                               >
                                 <Check
                                   size={12}
@@ -212,14 +230,14 @@ export function Services({ locale }: { locale: Locale }) {
                         <button
                           type="button"
                           onClick={() => requestService(service.title)}
-                          className="group inline-flex items-center gap-2 text-sm font-semibold transition hover:text-teal-600"
+                          className="group inline-flex items-center gap-2 text-small font-semibold transition hover:text-teal-600"
                         >
                           {dict.packages.cta}
                           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line transition group-hover:border-teal-500 group-hover:bg-teal-500 group-hover:text-white">
                             <ArrowUpRight size={14} className="rtl:-scale-x-100" />
                           </span>
                         </button>
-                        <span className="font-grotesk text-[45px] font-light leading-none text-foreground/10 sm:text-[60px]">
+                        <span className="font-grotesk text-section font-light  text-foreground/10 sm:text-section">
                           {service.number}
                         </span>
                       </div>
@@ -252,7 +270,7 @@ export function Services({ locale }: { locale: Locale }) {
                   aria-label={`${String(i + 1).padStart(2, "0")} — ${s.title}`}
                   aria-current={active === i}
                   className={cn(
-                    "flex h-7 min-w-7 items-center justify-center rounded-full px-1.5 font-grotesk text-[9px] transition",
+                    "flex h-7 min-w-7 items-center justify-center rounded-full px-1.5 font-grotesk text-small transition",
                     active === i
                       ? "bg-[#0B2730] text-[#F2E04E]"
                       : "text-muted hover:text-foreground",
@@ -270,7 +288,7 @@ export function Services({ locale }: { locale: Locale }) {
                   style={{ transform: "scaleX(0)" }}
                 />
               </div>
-              <div className="mt-2 flex justify-between font-grotesk text-[8px] tracking-[0.2em] text-muted">
+              <div className="mt-2 flex justify-between font-grotesk text-small tracking-[0.2em] text-muted">
                 <span dir="ltr">SCROLL</span>
                 <span dir="ltr">HORIZONTAL</span>
               </div>

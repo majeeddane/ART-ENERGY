@@ -37,12 +37,17 @@ export const siteConfig = {
  * Hidden-by-default sections. Turn them on from .env.local:
  * NEXT_PUBLIC_SHOW_WORK=true, NEXT_PUBLIC_SHOW_CLIENTS=true,
  * NEXT_PUBLIC_SHOW_TEAM=true, NEXT_PUBLIC_SHOW_JOURNAL=true
+ * Packages are visible by default; prices are hidden by default and can be
+ * enabled with NEXT_PUBLIC_SHOW_PACKAGE_PRICES=true. Set
+ * NEXT_PUBLIC_SHOW_PACKAGES=false to hide the whole packages section.
  */
 export const featureFlags = {
   work: process.env.NEXT_PUBLIC_SHOW_WORK === "true",
   clients: process.env.NEXT_PUBLIC_SHOW_CLIENTS === "true",
   team: process.env.NEXT_PUBLIC_SHOW_TEAM === "true",
   journal: process.env.NEXT_PUBLIC_SHOW_JOURNAL === "true",
+  packages: process.env.NEXT_PUBLIC_SHOW_PACKAGES !== "false",
+  packagePrices: process.env.NEXT_PUBLIC_SHOW_PACKAGE_PRICES === "true",
 } as const;
 
 const ar = {
@@ -303,8 +308,17 @@ const ar = {
     label: "الباقات",
     title: "باقات شهرية تنمو مع علامتك",
     note: "الأسعار شهرية وتشمل ما هو مذكور في كل باقة.",
+    notePricesHidden:
+      "الأسعار تُحدَّد حسب احتياج علامتك. تواصل معنا لطلب عرض سعر مخصص.",
+    priceOnRequest: "السعر عند الطلب",
+    priceOnRequestHint: "عرض مخصص حسب احتياجك",
     period: "شهريًا",
     cta: "اطلب هذه الباقة",
+    featured: "الأكثر طلبًا",
+    addToQuote: "أضف إلى طلبك",
+    whatsapp: "اطلب عبر واتساب",
+    whatsappTemplate: "مرحبًا ART ENERGY، أرغب في طلب {package}.",
+    formHint: "أضفنا الباقة إلى طلبك — أكمل بياناتك وسنتواصل معك قريبًا.",
     tabReady: "الباقات الجاهزة",
     tabBuilder: "ابنِ باقتك",
     plans: [
@@ -381,6 +395,8 @@ const ar = {
     label: "خدمات إنتاج مستقلة",
     title: "الإنتاج المرئي والإعلامي",
     note: "الأسعار ابتداءً من، كما وردت في البروفايل.",
+    notePricesHidden:
+      "تواصل معنا لمعرفة تكلفة الخدمة المناسبة لمشروعك.",
     add: "أضف إلى طلبك",
     items: [
       { number: "01", title: "فيديوهات السوشيال ميديا", price: 3500 },
@@ -451,6 +467,7 @@ const ar = {
     phoneLabel: "هاتف / واتساب",
     emailLabel: "البريد الإلكتروني",
     addressLabel: "العنوان",
+    socialTitle: "تابعنا",
     form: {
       name: "الاسم",
       namePlaceholder: "الاسم الكامل",
@@ -478,12 +495,14 @@ const ar = {
       requiredMark: "مطلوب",
     },
     whatsappCta: "راسلنا على واتساب",
+    callCta: "اتصل بنا الآن",
     emailCta: "أرسل بريدًا",
   },
   footer: {
     tagline: "دعاية · تسويق · إنتاج إعلامي",
     navTitle: "روابط سريعة",
     contactTitle: "تواصل",
+    socialTitle: "تابعنا",
     officialTitle: "البيانات الرسمية",
     officialCompany: "شركة أرت إينرجي الإعلامية",
     crLabel: "السجل التجاري",
@@ -774,8 +793,17 @@ const en: Dict = {
     label: "Packages",
     title: "Monthly packages that grow with your brand",
     note: "Prices are monthly and include what is listed in each package.",
+    notePricesHidden:
+      "Pricing is tailored to your brand. Contact us for a custom quote.",
+    priceOnRequest: "Price on request",
+    priceOnRequestHint: "Tailored to your needs",
     period: "per month",
     cta: "Request this package",
+    featured: "Most popular",
+    addToQuote: "Add to your request",
+    whatsapp: "Order via WhatsApp",
+    whatsappTemplate: "Hello ART ENERGY, I would like to order the {package}.",
+    formHint: "Package added to your request — complete your details and we will get back to you shortly.",
     tabReady: "Ready packages",
     tabBuilder: "Build your own",
     plans: [
@@ -852,6 +880,8 @@ const en: Dict = {
     label: "Independent production services",
     title: "Visual & media production",
     note: "Prices are starting from, exactly as listed in the profile.",
+    notePricesHidden:
+      "Contact us for a quote tailored to your project.",
     add: "Add to your request",
     items: [
       { number: "01", title: "Social media videos", price: 3500 },
@@ -922,6 +952,7 @@ const en: Dict = {
     phoneLabel: "Phone / WhatsApp",
     emailLabel: "Email",
     addressLabel: "Address",
+    socialTitle: "Follow us",
     form: {
       name: "Name",
       namePlaceholder: "Full name",
@@ -951,12 +982,14 @@ const en: Dict = {
       requiredMark: "Required",
     },
     whatsappCta: "Message us on WhatsApp",
+    callCta: "Call us now",
     emailCta: "Send an email",
   },
   footer: {
     tagline: "Advertising · Marketing · Media",
     navTitle: "Quick links",
     contactTitle: "Contact",
+    socialTitle: "Follow us",
     officialTitle: "Official details",
     officialCompany: "ART ENERGY Media Company",
     crLabel: "Commercial registration",
@@ -998,6 +1031,10 @@ export const defaultSettings: SiteSettings = {
   nameAr: siteConfig.nameAr,
   nameEn: siteConfig.nameEn,
   legalName: siteConfig.legalName,
+  companyAr: siteConfig.companyAr,
+  companyEn: siteConfig.companyEn,
+  commercialRegistration: siteConfig.commercialRegistration,
+  vatNumber: siteConfig.vatNumber,
   url: siteConfig.url,
   email: siteConfig.email,
   phoneDisplay: siteConfig.phoneDisplay,
@@ -1008,10 +1045,10 @@ export const defaultSettings: SiteSettings = {
   addressEn: siteConfig.addressEn,
   campaignMin: 10000,
   campaignMax: 15000,
-  logoUrl: "",
-  heroImage: "/images/media-art.webp",
-  ogImage: "/og.png",
-  favicon: "/icon.svg",
+  logoUrl: "/images/brand/art-energy-logo.webp",
+  heroImage: "/images/hero/art-energy-hero.webp",
+  ogImage: "/og-image.jpg",
+  favicon: "/favicon-32.png",
   keywordsAr: [
     "ارت إنيرجي",
     "ART ENERGY",
@@ -1032,11 +1069,12 @@ export const defaultSettings: SiteSettings = {
     "Saudi Arabia",
   ],
   social: {
-    instagram: "",
-    x: "",
+    instagram: "https://www.instagram.com/art_energy.sa",
+    x: "https://x.com/art_energy26",
+    snapchat: "https://snapchat.com/t/G4QsLiWj",
     linkedin: "",
-    tiktok: "",
-    youtube: "",
+    tiktok: "https://www.tiktok.com/@art_energy.sa",
+    youtube: "https://www.youtube.com/@artenergy-q4u",
     behance: "",
     facebook: "",
   },
@@ -1048,6 +1086,8 @@ export const defaultFlags: FeatureFlags = {
   clients: featureFlags.clients,
   team: featureFlags.team,
   journal: featureFlags.journal,
+  packages: featureFlags.packages,
+  packagePrices: featureFlags.packagePrices,
 };
 
 export function emptyHidden(): HiddenData {

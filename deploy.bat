@@ -1,0 +1,2 @@
+set VERCEL_TOKEN=vercel_blob_rw_E1lcZAVVDKSSIfeL_yF8yMYn5DCkxkxonaBF8qjnNv4bFv2
+npx vercel --prod --confirm

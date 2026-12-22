@@ -9,6 +9,7 @@ export type Locale = "ar" | "en";
 export type SocialLinks = {
   instagram: string;
   x: string;
+  snapchat: string;
   linkedin: string;
   tiktok: string;
   youtube: string;
@@ -20,6 +21,10 @@ export type SiteSettings = {
   nameAr: string;
   nameEn: string;
   legalName: string;
+  companyAr: string;
+  companyEn: string;
+  commercialRegistration: string;
+  vatNumber: string;
   url: string;
   email: string;
   phoneDisplay: string;
@@ -44,6 +49,10 @@ export type FeatureFlags = {
   clients: boolean;
   team: boolean;
   journal: boolean;
+  /** Show the monthly packages section at all. */
+  packages: boolean;
+  /** Show package prices; when false the cards show “price on request”. */
+  packagePrices: boolean;
 };
 
 export type MediaItem = {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { Icon3D } from "@/components/ui/Icon3D";
 
@@ -51,7 +51,7 @@ export function Preloader({ skipLabel }: { skipLabel: string }) {
     if (started.current) return;
     started.current = true;
 
-    const duration = 600;
+    const duration = 420;
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
@@ -144,12 +144,11 @@ export function Preloader({ skipLabel }: { skipLabel: string }) {
               <Icon3D
                 name="light-bulb"
                 size={116}
-                priority
                 className="drop-shadow-[0_22px_36px_rgba(0,0,0,0.45)]"
               />
             </motion.div>
             <motion.span
-              className="absolute -bottom-3 font-grotesk text-[10px] tracking-[0.3em] text-[#F2E04E]/80"
+              className="absolute -bottom-3 font-grotesk text-small tracking-[0.3em] text-[#F2E04E]/80"
               animate={{ opacity: [0.4, 1, 0.4] }}
               transition={{ duration: 2, repeat: Infinity }}
               dir="ltr"
@@ -158,7 +157,7 @@ export function Preloader({ skipLabel }: { skipLabel: string }) {
             </motion.span>
           </motion.div>
 
-          <div className="mt-16 flex w-[min(78vw,360px)] items-center justify-between font-grotesk text-[10px] uppercase tracking-[0.3em] text-[#F7F2E9]/60">
+          <div className="mt-16 flex w-[min(78vw,360px)] items-center justify-between font-grotesk text-small uppercase tracking-[0.3em] text-[#F7F2E9]/60">
             <span dir="ltr">CREATIVE</span>
             <span className="text-[#F2E04E]" dir="ltr">
               {progress.toString().padStart(2, "0")}%
@@ -176,7 +175,7 @@ export function Preloader({ skipLabel }: { skipLabel: string }) {
         <button
           type="button"
           onClick={finish}
-          className="absolute bottom-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs font-medium text-[#F7F2E9]/70 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
+          className="absolute bottom-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-small font-medium text-[#F7F2E9]/70 transition hover:border-[#D1A246] hover:text-[#F2E04E]"
         >
           {skipLabel}
           <span aria-hidden className="font-grotesk">

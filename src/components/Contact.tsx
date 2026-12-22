@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/Section";
 import { ChartColumn } from "@/components/ui/Icons";
 import {
@@ -18,6 +18,7 @@ import { useSound } from "@/components/providers/SoundProvider";
 import { cn, mailtoLink, whatsappLink } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
 import { useDict, useSettings } from "@/components/providers/SiteDataProvider";
+import { SocialLinks } from "@/components/SocialLinks";
 import type { Locale } from "@content/model";
 
 type Status = "idle" | "sending" | "success" | "fallback" | "error";
@@ -129,6 +130,7 @@ export function Contact({ locale }: { locale: Locale }) {
       if (res.ok && data.ok) {
         setStatus("success");
         play("success");
+        window.dispatchEvent(new Event("ae:contact-success"));
       } else if (data.fallback) {
         setStatus("fallback");
         play("click");
@@ -163,16 +165,10 @@ export function Contact({ locale }: { locale: Locale }) {
       <div className="container relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
           <SectionLabel tone="light">{dict.contact.label}</SectionLabel>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="section-title mt-5 max-w-lg font-display"
-          >
+          <h2 className="section-title mt-5 max-w-lg font-display">
             {dict.contact.title}
-          </motion.h2>
-          <p className="mt-5 max-w-md text-sm leading-8 text-white/60 sm:text-base">
+          </h2>
+          <p className="mt-5 max-w-md text-small  text-white/60 sm:text-body">
             {dict.contact.text}
           </p>
 
@@ -185,10 +181,10 @@ export function Contact({ locale }: { locale: Locale }) {
                 <Phone size={18} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
                   {dict.contact.phoneLabel}
                 </span>
-                <span className="mt-0.5 block font-grotesk text-lg font-medium" dir="ltr">
+                <span className="mt-0.5 block font-grotesk text-subtitle font-medium" dir="ltr">
                   {settings.phoneDisplay}
                 </span>
               </span>
@@ -212,10 +208,10 @@ export function Contact({ locale }: { locale: Locale }) {
                 <WhatsApp size={19} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
                   {dict.ui.whatsapp}
                 </span>
-                <span className="mt-0.5 block font-grotesk text-lg font-medium" dir="ltr">
+                <span className="mt-0.5 block font-grotesk text-subtitle font-medium" dir="ltr">
                   {settings.phoneDisplay}
                 </span>
               </span>
@@ -233,10 +229,10 @@ export function Contact({ locale }: { locale: Locale }) {
                 <Mail size={18} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
                   {dict.contact.emailLabel}
                 </span>
-                <span className="mt-0.5 block truncate font-grotesk text-sm font-medium sm:text-base" dir="ltr">
+                <span className="mt-0.5 block break-words font-grotesk text-small font-medium sm:text-body" dir="ltr">
                   {settings.email}
                 </span>
               </span>
@@ -250,19 +246,29 @@ export function Contact({ locale }: { locale: Locale }) {
                 <MapPin size={18} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] uppercase tracking-[0.2em] text-white/40">
+                <span className="block text-small uppercase tracking-[0.2em] text-white/40">
                   {dict.contact.addressLabel}
                 </span>
-                <span className="mt-0.5 block text-sm font-medium leading-6 text-[#F7F2E9]">
+                <span className="mt-0.5 block text-small font-medium  text-[#F7F2E9]">
                   {locale === "ar" ? settings.addressAr : settings.addressEn}
                 </span>
               </span>
             </div>
           </div>
 
+          <div className="mt-8">
+            <p className="eyebrow text-small text-[#F2E04E]/70">
+              {dict.contact.socialTitle}
+            </p>
+            <SocialLinks
+              className="mt-3"
+              label={dict.contact.socialTitle}
+            />
+          </div>
+
           <div className="mt-10 flex items-center gap-3">
             <ChartColumn size={15} className="text-[#F2E04E]" />
-            <span className="font-grotesk text-[9px] uppercase tracking-[0.22em] text-white/35" dir="ltr">
+            <span className="font-grotesk text-small uppercase tracking-[0.22em] text-white/35" dir="ltr">
               READY TO GROW
             </span>
           </div>
@@ -275,10 +281,10 @@ export function Contact({ locale }: { locale: Locale }) {
           />
           <div className="pointer-events-none absolute -end-3 -top-3 h-16 w-16 rounded-full border border-[#D1A246]/40" />
           <div className="flex items-center justify-between">
-            <span className="eyebrow text-[9px] text-[#0B2730]/70">
+            <span className="eyebrow text-small text-[#0B2730]/70">
               {dict.contact.label}
             </span>
-            <span className="font-grotesk text-[9px] tracking-[0.2em] text-[#0B2730]/70" dir="ltr">
+            <span className="font-grotesk text-small tracking-[0.2em] text-[#0B2730]/70" dir="ltr">
               FORM / 01
             </span>
           </div>
@@ -286,22 +292,22 @@ export function Contact({ locale }: { locale: Locale }) {
           {summary.length > 0 && status !== "success" && (
             <div className="mt-4 rounded-xl border border-[#D1A246]/35 bg-[#D1A246]/10 p-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold">{f.quoteTitle}</span>
+                <span className="text-small font-bold">{f.quoteTitle}</span>
                 <button
                   type="button"
                   onClick={() => {
                     reset();
                     play("click");
                   }}
-                  className="text-[9px] text-[#0B2730]/70 underline-offset-2 hover:underline"
+                  className="text-small text-[#0B2730]/70 underline-offset-2 hover:underline"
                 >
                   {dict.packages.builder.reset}
                 </button>
               </div>
               <ul className="mt-2 space-y-1">
                 {summary.map((item) => (
-                  <li key={item.id} className="flex items-center justify-between gap-2 text-[10px]">
-                    <span className="truncate">{item.label}</span>
+                  <li key={item.id} className="flex items-center justify-between gap-2 text-small">
+                    <span className="break-words">{item.label}</span>
                     <span className="shrink-0 font-grotesk text-[#0B2730]/70" dir="ltr">
                       {item.price !== undefined
                         ? `${formatNumber(item.price, locale)}${item.priceMax ? `–${formatNumber(item.priceMax, locale)}` : ""} ${dict.ui.sar}`
@@ -344,11 +350,11 @@ export function Contact({ locale }: { locale: Locale }) {
                 <h3
                   ref={successRef}
                   tabIndex={-1}
-                  className="text-3xl font-bold outline-none"
+                  className="text-section font-bold outline-none"
                 >
                   {f.successTitle}
                 </h3>
-                <p className="mt-3 max-w-sm text-sm leading-7 text-[#0B2730]/75">
+                <p className="mt-3 max-w-sm text-small  text-[#0B2730]/75">
                   {f.successBody}
                 </p>
                 <a
@@ -363,7 +369,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="mt-4 text-xs text-[#0B2730]/70 underline-offset-4 hover:underline"
+                  className="mt-4 text-small text-[#0B2730]/70 underline-offset-4 hover:underline"
                 >
                   {f.another}
                 </button>
@@ -380,7 +386,7 @@ export function Contact({ locale }: { locale: Locale }) {
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="name" className="mb-1 flex items-center gap-1 text-[11px] font-semibold">
+                    <label htmlFor="name" className="mb-1 flex items-center gap-1 text-small font-semibold">
                       {f.name}
                       <span className="text-[#B8873A]">*</span>
                     </label>
@@ -403,7 +409,7 @@ export function Contact({ locale }: { locale: Locale }) {
                     )}
                   </div>
                   <div>
-                    <label htmlFor="phone" className="mb-1 flex items-center gap-1 text-[11px] font-semibold">
+                    <label htmlFor="phone" className="mb-1 flex items-center gap-1 text-small font-semibold">
                       {f.phone}
                       <span className="text-[#B8873A]">*</span>
                     </label>
@@ -429,7 +435,7 @@ export function Contact({ locale }: { locale: Locale }) {
                     )}
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="email" className="mb-1 flex items-center gap-1 text-[11px] font-semibold">
+                    <label htmlFor="email" className="mb-1 flex items-center gap-1 text-small font-semibold">
                       {f.email}
                       <span className="text-[#B8873A]">*</span>
                     </label>
@@ -457,7 +463,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 </div>
 
                 <fieldset className="mt-6">
-                  <legend className="mb-2 flex items-center gap-1 text-[11px] font-semibold">
+                  <legend className="mb-2 flex items-center gap-1 text-small font-semibold">
                     {f.service}
                     <span className="text-[#B8873A]">*</span>
                   </legend>
@@ -469,7 +475,7 @@ export function Contact({ locale }: { locale: Locale }) {
                         onClick={() => set("service", service.title)}
                         aria-pressed={values.service === service.title}
                         className={cn(
-                          "rounded-full border px-3 py-1.5 text-[10.5px] transition",
+                          "rounded-full border px-3 py-1.5 text-small transition",
                           values.service === service.title
                             ? "border-[#139CAA] bg-[#139CAA] text-white"
                             : "border-[#0B2730]/15 text-[#0B2730]/65 hover:border-[#139CAA]/60",
@@ -487,7 +493,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 </fieldset>
 
                 <div className="mt-6">
-                  <label htmlFor="message" className="mb-1 flex items-center gap-1 text-[11px] font-semibold">
+                  <label htmlFor="message" className="mb-1 flex items-center gap-1 text-small font-semibold">
                     {f.message}
                     <span className="text-[#B8873A]">*</span>
                   </label>
@@ -524,7 +530,7 @@ export function Contact({ locale }: { locale: Locale }) {
                 </div>
 
                 {(status === "fallback" || status === "error") && (
-                  <div className="mt-5 rounded-xl border border-[#B8873A]/40 bg-[#D1A246]/10 p-4 text-xs leading-6">
+                  <div className="mt-5 rounded-xl border border-[#B8873A]/40 bg-[#D1A246]/10 p-4 text-small ">
                     <p className="font-semibold">
                       {status === "fallback" ? f.fallbackNote : f.errorGeneric}
                     </p>
@@ -533,7 +539,7 @@ export function Contact({ locale }: { locale: Locale }) {
                         href={whatsappLink(messageText, settings.whatsapp)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F28C28] px-3.5 py-2 text-[11px] font-bold text-[#1b1206]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F28C28] px-3.5 py-2 text-small font-bold text-[#1b1206]"
                       >
                         <WhatsApp size={14} />
                         {dict.contact.whatsappCta}
@@ -544,7 +550,7 @@ export function Contact({ locale }: { locale: Locale }) {
                           messageText,
                           settings.email,
                         )}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#0B2730]/20 px-3.5 py-2 text-[11px] font-semibold"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#0B2730]/20 px-3.5 py-2 text-small font-semibold"
                       >
                         <Mail size={14} />
                         {dict.contact.emailCta}
@@ -575,13 +581,13 @@ export function Contact({ locale }: { locale: Locale }) {
                     href={whatsappLink(messageText, settings.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0B2730]/55 underline-offset-4 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-small font-medium text-[#0B2730]/55 underline-offset-4 hover:underline"
                   >
                     <WhatsApp size={13} />
                     {dict.contact.whatsappCta}
                   </a>
                 </div>
-                <p className="mt-4 text-[9px] text-[#0B2730]/70">{f.privacy}</p>
+                <p className="mt-4 text-small text-[#0B2730]/70">{f.privacy}</p>
               </motion.form>
             )}
           </AnimatePresence>

@@ -20,7 +20,7 @@ function Row({
         <span key={`${item}-${i}`} className="flex items-center">
           <span
             className={cn(
-              "whitespace-nowrap px-5 py-3.5 text-[13px] font-medium sm:px-8 sm:py-4 sm:text-sm",
+              "whitespace-nowrap px-5 py-3.5 text-small font-medium sm:px-8 sm:py-4 sm:text-small",
               outline &&
                 "text-transparent [-webkit-text-stroke:1px_rgba(209,162,70,0.65)]",
             )}

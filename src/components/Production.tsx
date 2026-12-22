@@ -15,7 +15,7 @@ import { useQuote } from "@/components/providers/QuoteProvider";
 import { useSound } from "@/components/providers/SoundProvider";
 import { cn, scrollToSection } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
-import { useDict } from "@/components/providers/SiteDataProvider";
+import { useDict, useFlags } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
 
 const reelIcons: Icon3DName[] = [
@@ -36,6 +36,8 @@ const reelGlow = [
 
 export function Production({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
+  const flags = useFlags();
+  const showPrices = flags.packagePrices;
   const railRef = useRef<HTMLDivElement>(null);
   const { quote, toggleProduction } = useQuote();
   const { play } = useSound();
@@ -62,8 +64,10 @@ export function Production({ locale }: { locale: Locale }) {
                 {dict.production.title}
               </h2>
             </Reveal>
-            <p className="mt-4 max-w-md text-sm leading-7 text-[#0B2730]/55">
-              {dict.production.note}
+            <p className="mt-4 max-w-md text-small  text-[#0B2730]/55">
+              {showPrices
+                ? dict.production.note
+                : dict.production.notePricesHidden}
             </p>
           </div>
 
@@ -112,7 +116,7 @@ export function Production({ locale }: { locale: Locale }) {
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_16%,rgba(255,255,255,0.14),transparent_58%)]" />
 
                   <div className="relative flex items-center justify-between">
-                    <span className="font-grotesk text-[9px] tracking-[0.24em] text-[#F2E04E]/85" dir="ltr">
+                    <span className="font-grotesk text-small tracking-[0.24em] text-[#F2E04E]/85" dir="ltr">
                       REEL / {item.number}
                     </span>
                     <Icon3D name="clapper-board" size={18} />
@@ -132,7 +136,7 @@ export function Production({ locale }: { locale: Locale }) {
                       />
                       <span
                         aria-hidden
-                        className="absolute bottom-1.5 end-3 font-grotesk text-[52px] font-bold leading-none text-white/[0.07]"
+                        className="absolute bottom-1.5 end-3 font-grotesk text-section font-bold  text-white/[0.07]"
                         dir="ltr"
                       >
                         {item.number}
@@ -141,16 +145,18 @@ export function Production({ locale }: { locale: Locale }) {
                   </div>
 
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04181E] via-[#04181E]/82 to-transparent p-4 pt-12">
-                    <h3 className="text-lg font-bold leading-6">{item.title}</h3>
-                    <p className="mt-1 flex items-baseline gap-1.5 font-grotesk text-[11px] text-[#F2E04E]">
-                      <span className="text-[8px] uppercase tracking-[0.16em] text-white/40" dir="ltr">
-                        {dict.ui.from}
-                      </span>
-                      <span className="text-sm font-semibold" dir="ltr">
-                        {formatNumber(item.price, locale)}
-                      </span>
-                      <span className="text-[8px] text-white/40">{dict.ui.sar}</span>
-                    </p>
+                    <h3 className="text-subtitle font-bold ">{item.title}</h3>
+                    {showPrices && (
+                      <p className="mt-1 flex items-baseline gap-1.5 font-grotesk text-small text-[#F2E04E]">
+                        <span className="text-small uppercase tracking-[0.16em] text-white/40" dir="ltr">
+                          {dict.ui.from}
+                        </span>
+                        <span className="text-small font-semibold" dir="ltr">
+                          {formatNumber(item.price, locale)}
+                        </span>
+                        <span className="text-small text-white/40">{dict.ui.sar}</span>
+                      </p>
+                    )}
                   </div>
 
                   <Icon3D
@@ -168,7 +174,7 @@ export function Production({ locale }: { locale: Locale }) {
                   }}
                   aria-pressed={active}
                   className={cn(
-                    "mt-3 flex w-full items-center justify-between gap-2 rounded-full border px-4 py-3 text-xs font-semibold transition",
+                    "mt-3 flex w-full items-center justify-between gap-2 rounded-full border px-4 py-3 text-small font-semibold transition",
                     active
                       ? "border-[#0B2730] bg-[#0B2730] text-[#F2E04E]"
                       : "border-[#0B2730]/20 bg-[#FBF8F1] text-[#0B2730] hover:border-[#0B2730]",
@@ -187,8 +193,14 @@ export function Production({ locale }: { locale: Locale }) {
                     </span>
                     {active ? dict.ui.selected : dict.production.add}
                   </span>
-                  <span className="font-grotesk text-[9px] tracking-[0.16em] text-[#0B2730]/70" dir="ltr">
-                    {dict.ui.from} {formatNumber(item.price, locale)}
+                  <span className="font-grotesk text-small tracking-[0.16em] text-[#0B2730]/70" dir="ltr">
+                    {showPrices ? (
+                      <>
+                        {dict.ui.from} {formatNumber(item.price, locale)}
+                      </>
+                    ) : (
+                      dict.packages.priceOnRequest
+                    )}
                   </span>
                 </button>
               </article>
@@ -197,17 +209,19 @@ export function Production({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#0B2730]/10 pt-6">
-          <p className="text-xs text-[#0B2730]/70">
+          <p className="text-small text-[#0B2730]/70">
             {dict.packages.builder.selectedLabel}: {quote.production.length}
           </p>
-          <button
-            type="button"
-            onClick={() => scrollToSection("packages")}
-            className="inline-flex items-center gap-2 text-xs font-semibold underline-offset-4 hover:underline"
-          >
-            {dict.packages.tabBuilder}
-            <ArrowLeft size={14} className="rtl:rotate-180" />
-          </button>
+          {showPrices && flags.packages && (
+            <button
+              type="button"
+              onClick={() => scrollToSection("packages")}
+              className="inline-flex items-center gap-2 text-small font-semibold underline-offset-4 hover:underline"
+            >
+              {dict.packages.tabBuilder}
+              <ArrowLeft size={14} className="rtl:rotate-180" />
+            </button>
+          )}
         </div>
       </div>
     </section>

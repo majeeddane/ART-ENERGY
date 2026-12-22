@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "@/components/ui/Icons";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { cn, scrollToSection } from "@/lib/utils";
@@ -22,7 +22,14 @@ export function Hero({ locale }: { locale: Locale }) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const lines = [dict.hero.titleA, dict.hero.titleB, dict.hero.titleC];
+  // The headline is written as two deliberate lines instead of letting the
+  // browser choose its own breaks. Arabic: "حلول متكاملة من الفكرة" then
+  // "إلى التأثير". English keeps the semantic order: "Integrated solutions"
+  // then "from idea to impact".
+  const lines =
+    locale === "ar"
+      ? [`${dict.hero.titleA} ${dict.hero.titleB}`, dict.hero.titleC]
+      : [dict.hero.titleA, `${dict.hero.titleB} ${dict.hero.titleC}`];
   const ease = [0.16, 1, 0.3, 1] as const;
 
   return (
@@ -36,7 +43,8 @@ export function Hero({ locale }: { locale: Locale }) {
         alt={dict.meta.ogAlt}
         fill
         priority
-        unoptimized={/^https?:\/\//i.test(heroImage)}
+        fetchPriority="high"
+        quality={82}
         sizes="100vw"
         className="object-cover object-center"
       />
@@ -49,38 +57,38 @@ export function Hero({ locale }: { locale: Locale }) {
       </div>
 
       <div className="container relative z-10 flex min-h-[100svh] flex-col justify-end pb-14 pt-28 sm:pb-16 sm:pt-32 lg:pb-20">
-        <div className="max-w-[44rem]">
+        <div className="w-full lg:w-[58vw] lg:max-w-full">
           {/* brand lockup over the image */}
           <motion.div
-            className="inline-flex flex-col items-start"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+            className="hero-reveal inline-flex flex-col items-start"
+            initial={reduced ? false : { opacity: 1, y: 0 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.1, ease }}
           >
             <span
-              className="whitespace-nowrap font-grotesk text-[1.08rem] font-semibold uppercase leading-none tracking-[0.14em] text-[#F7F2E9] sm:text-[1.3rem] sm:tracking-[0.18em]"
+              className="whitespace-nowrap font-grotesk text-body font-semibold uppercase  tracking-[0.14em] text-[#F7F2E9] sm:text-subtitle sm:tracking-[0.18em]"
               dir="ltr"
             >
               ART ENERGY
             </span>
             <span className="mt-2 flex items-center gap-2" dir="ltr">
               <span className="h-px w-5 shrink-0 bg-[#F2E04E]/60" aria-hidden />
-              <span className="whitespace-nowrap font-grotesk text-[7.5px] uppercase leading-none tracking-[0.22em] text-[#F2E04E]/90 sm:text-[8.5px] sm:tracking-[0.26em]">
+              <span className="whitespace-nowrap font-grotesk text-small uppercase  tracking-[0.22em] text-[#F2E04E]/90 sm:text-small sm:tracking-[0.26em]">
                 Creative media agency
               </span>
             </span>
           </motion.div>
 
-          {/* headline */}
-          <h1 className="hero-title mt-6 font-display text-[#F7F2E9] sm:mt-7">
+          {/* headline: exactly two balanced lines, the second in gold */}
+          <h1 className="hero-title mt-6 font-display text-[#F7F2E9] text-balance">
             {lines.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.04em]">
+              <span key={line} className="block">
                 <motion.span
                   className={cn(
-                    "block",
-                    i === 2 && "text-[#F0D48A]",
+                    "hero-reveal block",
+                    i === 1 && "text-[#F0D48A]",
                   )}
-                  initial={reduced ? false : { y: "110%" }}
+                  initial="show"
                   animate={ready ? { y: "0%" } : {}}
                   transition={{
                     duration: 1.05,
@@ -95,29 +103,29 @@ export function Hero({ locale }: { locale: Locale }) {
           </h1>
 
           <motion.div
-            className="mt-6 max-w-xl sm:mt-7"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+            className="hero-reveal mt-6 w-full"
+            initial="show"
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.42, ease }}
           >
-            <p className="text-base font-medium leading-8 text-[#F7F2E9]/85 sm:text-lg">
+            <p className="text-balance text-body font-medium text-[#F7F2E9]/85 sm:text-subtitle">
               {dict.hero.subtitle}
             </p>
-            <p className="mt-2.5 text-[0.9rem] leading-7 text-[#F7F2E9]/60 sm:text-[0.95rem]">
+            <p className="mt-2.5 text-balance text-small text-[#F7F2E9]/60 sm:text-body">
               {dict.hero.body}
             </p>
           </motion.div>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-3"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+            className="hero-reveal mt-8 flex flex-wrap items-center gap-3"
+            initial="show"
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.52, ease }}
           >
             <button
               type="button"
               onClick={() => scrollToSection("contact")}
-              className="btn btn-primary"
+              className="btn btn-primary hero-cta"
             >
               {dict.hero.ctaPrimary}
               <ArrowUpRight className="rtl:-scale-x-100" size={18} />
@@ -125,7 +133,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => scrollToSection("services")}
-              className="btn border border-white/35 bg-white/5 text-[#F7F2E9] backdrop-blur-sm transition hover:border-white/60 hover:bg-white/12"
+              className="btn hero-cta border border-white/35 bg-white/5 text-[#F7F2E9] backdrop-blur-sm transition hover:border-white/60 hover:bg-white/12"
             >
               {dict.hero.ctaSecondary}
             </button>
@@ -133,28 +141,19 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* scroll cue, kept away from the copy */}
-      <motion.button
+      {/* scroll cue - simplified, always visible text */}
+      <button
         type="button"
         onClick={() => scrollToSection("about")}
-        className="absolute bottom-10 end-8 z-20 hidden flex-col items-center gap-3 text-[#F7F2E9]/55 transition hover:text-[#F7F2E9] lg:flex"
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ delay: 1.1, duration: 0.8 }}
+        className="absolute bottom-10 end-8 z-20 lg:flex flex-col items-center gap-3 text-[#F7F2E9]/55 transition hover:text-[#F7F2E9]"
       >
-        <span className="font-grotesk text-[8.5px] uppercase tracking-[0.32em]" dir="ltr">
+        <span className="font-grotesk text-small uppercase tracking-[0.32em]" dir="ltr">
           Scroll
         </span>
-        <span className="relative h-14 w-px overflow-hidden bg-white/25">
-          <motion.span
-            className="absolute inset-x-0 top-0 h-4 bg-[#F2E04E]/80"
-            animate={{ y: [-16, 56] }}
-            transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
+        <span className="relative h-14 w-px overflow-hidden bg-white/25" />
         <ArrowDown size={13} />
         <span className="sr-only">{dict.ui.scroll}</span>
-      </motion.button>
+      </button>
     </section>
   );
 }

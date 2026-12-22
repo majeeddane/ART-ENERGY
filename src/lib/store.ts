@@ -4,6 +4,7 @@ import { cache } from "react";
 import { Pool } from "pg";
 import { createDefaultSiteData, type SiteData } from "@content/site";
 import { normalizeSiteData } from "@/lib/site-data";
+import { withOptimizedAssets } from "@/lib/assets";
 
 const ROW_ID = "site";
 const DATA_FILE = path.join(process.cwd(), "content", "runtime.json");
@@ -546,9 +547,9 @@ export async function logAdminAction({
 async function readFileStore(): Promise<SiteData> {
   try {
     const raw = await readFile(DATA_FILE, "utf8");
-    return normalizeSiteData(JSON.parse(raw));
+    return withOptimizedAssets(normalizeSiteData(JSON.parse(raw)));
   } catch {
-    return createDefaultSiteData();
+    return withOptimizedAssets(createDefaultSiteData());
   }
 }
 
@@ -563,9 +564,9 @@ export async function readSiteData(): Promise<SiteData> {
       [ROW_ID],
     );
     if (result.rows[0]?.data) {
-      return normalizeSiteData(result.rows[0].data);
+      return withOptimizedAssets(normalizeSiteData(result.rows[0].data));
     }
-    return createDefaultSiteData();
+    return withOptimizedAssets(createDefaultSiteData());
   } catch (error) {
     console.error(
       "[art-energy] Postgres read failed, falling back to local file:",
