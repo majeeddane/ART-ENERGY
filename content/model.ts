@@ -9,6 +9,7 @@ export type Locale = "ar" | "en";
 export type SocialLinks = {
   instagram: string;
   x: string;
+  snapchat: string;
   linkedin: string;
   tiktok: string;
   youtube: string;

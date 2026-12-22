@@ -18,6 +18,7 @@ import { useSound } from "@/components/providers/SoundProvider";
 import { cn, mailtoLink, whatsappLink } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
 import { useDict, useSettings } from "@/components/providers/SiteDataProvider";
+import { SocialLinks } from "@/components/SocialLinks";
 import type { Locale } from "@content/model";
 
 type Status = "idle" | "sending" | "success" | "fallback" | "error";
@@ -253,6 +254,16 @@ export function Contact({ locale }: { locale: Locale }) {
                 </span>
               </span>
             </div>
+          </div>
+
+          <div className="mt-8">
+            <p className="eyebrow text-small text-[#F2E04E]/70">
+              {dict.contact.socialTitle}
+            </p>
+            <SocialLinks
+              className="mt-3"
+              label={dict.contact.socialTitle}
+            />
           </div>
 
           <div className="mt-10 flex items-center gap-3">

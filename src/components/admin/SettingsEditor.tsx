@@ -39,6 +39,7 @@ const FLAG_COPY: Record<keyof FeatureFlags, { label: string; description: string
 const SOCIAL_FIELDS: Array<[keyof SocialLinks, string, React.ComponentType<{ size?: number; className?: string }>]> = [
   ["instagram", "Instagram", Globe],
   ["x", "X (Twitter)", Globe],
+  ["snapchat", "Snapchat", Globe],
   ["linkedin", "LinkedIn", Globe],
   ["tiktok", "TikTok", Globe],
   ["youtube", "YouTube", Globe],

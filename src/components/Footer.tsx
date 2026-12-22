@@ -15,6 +15,7 @@ import {
   WhatsApp,
 } from "@/components/ui/Icons";
 import { scrollToSection } from "@/lib/utils";
+import { SocialLinks } from "@/components/SocialLinks";
 import {
   useDict,
   useFlags,
@@ -46,16 +47,6 @@ export function Footer({ locale }: { locale: Locale }) {
       : []),
     { id: "contact", label: dict.nav.contact },
   ];
-
-  const socials = [
-    ["instagram", "Instagram"],
-    ["x", "X"],
-    ["linkedin", "LinkedIn"],
-    ["tiktok", "TikTok"],
-    ["youtube", "YouTube"],
-    ["behance", "Behance"],
-    ["facebook", "Facebook"],
-  ].filter(([key]) => Boolean(settings.social[key as keyof typeof settings.social]));
 
   const toTop = () => {
     const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number, o?: object) => void } }).__lenis;
@@ -171,23 +162,16 @@ export function Footer({ locale }: { locale: Locale }) {
               )}
             </ul>
 
-            {socials.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {socials.map(([key, label]) => (
-                  <li key={key}>
-                    <a
-                      href={settings.social[key as keyof typeof settings.social]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-small font-medium text-white/60 transition hover:border-gold hover:text-[#F2E04E]"
-                      dir="ltr"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <div className="mt-6">
+              <p className="eyebrow text-small text-[#F2E04E]/70">
+                {dict.footer.socialTitle}
+              </p>
+              <SocialLinks
+                className="mt-3"
+                size="sm"
+                label={dict.footer.socialTitle}
+              />
+            </div>
 
             <div className="mt-7 flex items-center gap-2">
               <Link
