@@ -4,7 +4,7 @@ import Image from "next/image";
 import { m as motion } from "framer-motion";
 import { BrandMark } from "@/components/brand/Logo";
 import { Icon3D } from "@/components/ui/Icon3D";
-import { Layers, LayoutGrid, PenTool, Play, Sparkle } from "@/components/ui/Icons";
+import { Heart, Layers, LayoutGrid, MessageCircle, PenTool, Play, Plus, Share2, Sparkle } from "@/components/ui/Icons";
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
@@ -125,19 +125,19 @@ const identityTiles = [
   },
   {
     label: "GRID",
-    icon: <LayoutGrid size={24} style={{ color: "#B0822F" }} />,
+    icon: <LayoutGrid size={24} style={{ color: "#936B2C" }} />,
   },
   {
     label: "IDEA",
-    icon: <Sparkle size={24} style={{ color: "#E07B1A" }} />,
+    icon: <Sparkle size={24} style={{ color: "#936B2C" }} />,
   },
   {
     label: "SYSTEM",
-    icon: <Layers size={24} style={{ color: "#6B7472" }} />,
+    icon: <Layers size={24} style={{ color: "#0E6572" }} />,
   },
   {
     label: "MARK",
-    icon: <PenTool size={24} style={{ color: "#0E7C89" }} />,
+    icon: <PenTool size={24} style={{ color: "#0E6572" }} />,
   },
 ];
 
@@ -209,19 +209,21 @@ export function ContentPreview() {
             </div>
             <div className="space-y-2 p-2">
               {[
-                "bg-gradient-to-br from-[#139CAA] to-[#3DC1C5]",
-                "bg-gradient-to-br from-[#D1A246] to-[#F2E04E]",
-                "bg-gradient-to-br from-[#0B2730] to-[#0E4E59]",
-              ].map((bg, i) => (
+                "/images/photos/journal-2.webp",
+                "/images/photos/work-6.webp",
+                "/images/photos/journal-3.webp",
+              ].map((src, i) => (
                 <motion.div
-                  key={bg}
+                  key={src}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.15 * i }}
                   className="overflow-hidden rounded-lg border border-black/5 bg-white"
                 >
-                  <div className={`h-14 w-full ${bg}`} />
+                  <div className="relative h-14 w-full overflow-hidden">
+                    <Image src={src} alt="" fill sizes="150px" className="object-cover" />
+                  </div>
                   <div className="space-y-1 p-1.5">
                     <span className="block h-1 w-3/4 rounded-full bg-black/15" />
                     <span className="block h-1 w-1/2 rounded-full bg-black/10" />
@@ -236,14 +238,14 @@ export function ContentPreview() {
         </div>
 
         <div className="absolute -start-1 top-1/2 flex -translate-y-1/2 flex-col gap-2">
-          {["+", "◇", "↗", "♥"].map((c, i) => (
+          {[Plus, MessageCircle, Share2, Heart].map((Glyph, i) => (
             <motion.span
-              key={c}
+              key={i}
               className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-small text-white/70 backdrop-blur"
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
             >
-              {c}
+              <Glyph size={13} />
             </motion.span>
           ))}
         </div>
@@ -260,7 +262,7 @@ export function ProductionPreview() {
   return (
     <div className="group relative h-full min-h-[320px] overflow-hidden rounded-card bg-[#04181E]">
       <Image
-        src="/images/media-art.webp"
+        src="/images/photos/work-6.webp"
         alt=""
         fill
         sizes="(max-width: 1024px) 90vw, 460px"

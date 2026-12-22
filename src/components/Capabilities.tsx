@@ -3,10 +3,13 @@
 import { SectionLabel } from "@/components/ui/Section";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { Icon3D } from "@/components/ui/Icon3D";
+import type { Icon3DName } from "@/components/ui/Icon3D";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn, scrollToSection } from "@/lib/utils";
 import { useDict } from "@/components/providers/SiteDataProvider";
 import type { Locale } from "@content/model";
+
+const groupIcons: Icon3DName[] = ["bullseye", "pencil", "movie-camera"];
 
 function OrbitStamp({ text, locale }: { text: string; locale: Locale }) {
   const pathId = `cap-orbit-${locale}`;
@@ -59,7 +62,7 @@ function OrbitStamp({ text, locale }: { text: string; locale: Locale }) {
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#8a6a25] dark:text-[#E8C97E]">
         <Icon3D name="megaphone" size={30} />
       </span>
-      <Icon3D name="sparkles" size={20} className="absolute -end-1 top-2" />
+      <span className="absolute -end-1 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 bg-[#FBF8F1] shadow-soft dark:bg-[#0B2730]"><Icon3D name="bullseye" size={15} /></span>
     </div>
   );
 }
@@ -103,11 +106,13 @@ export function Capabilities({ locale }: { locale: Locale }) {
                   <span className="font-grotesk text-small tracking-[0.24em] text-gold-700">
                     {group.number}
                   </span>
-                  <Icon3D
-                    name="sparkles"
-                    size={22}
-                    className="transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-12"
-                  />
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-gold/10 transition duration-500 group-hover:border-gold group-hover:bg-[#0B2730]">
+                    <Icon3D
+                      name={groupIcons[index % groupIcons.length]}
+                      size={20}
+                      className="transition-transform duration-500 group-hover:-translate-y-0.5"
+                    />
+                  </span>
                 </div>
                 <h3 className="mt-7 text-subtitle font-bold ">
                   {group.title}

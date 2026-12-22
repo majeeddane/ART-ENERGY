@@ -12,7 +12,7 @@ import type { Locale } from "@content/model";
 export function Hero({ locale }: { locale: Locale }) {
   const dict = useDict(locale);
   const settings = useSettings();
-  const heroImage = settings.heroImage || "/images/media-art.webp";
+  const heroImage = settings.heroImage || "/images/photos/campaign.webp";
   const reduced = useReducedMotionSafe();
   const [ready, setReady] = useState(false);
 

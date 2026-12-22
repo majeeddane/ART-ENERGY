@@ -17,6 +17,7 @@ import {
   Film as LFilm,
   Gift as LGift,
   Globe as LGlobe,
+  Heart as LHeart,
   Image as LImage,
   Layers as LLayers,
   LayoutGrid as LLayoutGrid,
@@ -26,6 +27,7 @@ import {
   MapPin as LMapPin,
   Megaphone as LMegaphone,
   Menu as LMenu,
+  MessageCircle as LMessageCircle,
   Mic as LMic,
   Minus as LMinus,
   Moon as LMoon,
@@ -111,6 +113,7 @@ export const Eye = make(LEye);
 export const Film = make(LFilm);
 export const Gift = make(LGift);
 export const Globe = make(LGlobe);
+export const Heart = make(LHeart);
 export const ImageIcon = make(LImage);
 export const Layers = make(LLayers);
 export const LayoutGrid = make(LLayoutGrid);
@@ -120,6 +123,7 @@ export const Mail = make(LMail);
 export const MapPin = make(LMapPin);
 export const Megaphone = make(LMegaphone);
 export const Menu = make(LMenu);
+export const MessageCircle = make(LMessageCircle);
 export const Mic = make(LMic);
 export const Minus = make(LMinus);
 export const Moon = make(LMoon);

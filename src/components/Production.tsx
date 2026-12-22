@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { SectionLabel } from "@/components/ui/Section";
 import {
   ArrowLeft,
@@ -24,6 +25,14 @@ const reelIcons: Icon3DName[] = [
   "movie-camera",
   "video-camera",
   "camera",
+];
+
+const reelPhotos = [
+  "/images/photos/campaign.webp",
+  "/images/photos/work-6.webp",
+  "/images/photos/work-3.webp",
+  "/images/photos/journal-2.webp",
+  "/images/photos/work-5.webp",
 ];
 
 const reelGlow = [
@@ -103,9 +112,14 @@ export function Production({ locale }: { locale: Locale }) {
                 className="group w-[270px] sm:w-[305px]"
               >
                 <div className="relative aspect-square overflow-hidden rounded-card bg-[#0B2730] p-4 text-[#F7F2E9] shadow-[0_20px_50px_-30px_rgba(11,39,48,0.8)] transition duration-500 group-hover:-translate-y-1">
-                  <div
-                    className="absolute inset-0 bg-[linear-gradient(160deg,#0B3B48_0%,#07262F_58%,#04181E_100%)]"
+                  <Image
+                    src={reelPhotos[i % reelPhotos.length]}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 270px, 305px"
+                    className="object-cover opacity-55 transition duration-700 group-hover:scale-105 group-hover:opacity-70"
                   />
+                  <div className="absolute inset-0 bg-[linear-gradient(165deg,rgba(11,59,72,0.72)_0%,rgba(7,38,47,0.82)_58%,rgba(4,24,30,0.96)_100%)]" />
                   <div
                     className="absolute inset-0"
                     style={{
@@ -131,7 +145,7 @@ export function Production({ locale }: { locale: Locale }) {
                       <span className="absolute bottom-2 right-2 h-2 w-2 border-b border-r border-[#F2E04E]/55" />
                       <Icon3D
                         name={reelIcons[i % reelIcons.length]}
-                        size={88}
+                        size={72}
                         className="drop-shadow-[0_18px_30px_rgba(0,0,0,0.35)] transition duration-700 group-hover:scale-110"
                       />
                       <span

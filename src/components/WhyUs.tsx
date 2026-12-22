@@ -1,6 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
+import Image from "next/image";
 import { SectionLabel } from "@/components/ui/Section";
 import { Check } from "@/components/ui/Icons";
 import { Icon3D } from "@/components/ui/Icon3D";
@@ -26,19 +27,28 @@ export function WhyUs({ locale }: { locale: Locale }) {
             </h2>
           </Reveal>
 
-          <div className="relative mt-12 hidden w-44 lg:block">
-            <div className="relative flex h-44 w-44 flex-col items-center justify-center gap-3 rounded-[1.75rem] border border-gold/45 bg-gradient-to-br from-[#F2E04E]/22 via-[#FBF8F1] to-transparent shadow-soft">
-              <span className="absolute left-4 top-4 h-3 w-3 border-l border-t border-gold/70" />
-              <span className="absolute right-4 top-4 h-3 w-3 border-r border-t border-gold/70" />
-              <span className="absolute bottom-4 left-4 h-3 w-3 border-b border-l border-gold/70" />
-              <span className="absolute bottom-4 right-4 h-3 w-3 border-b border-r border-gold/70" />
-              <span className="pointer-events-none absolute inset-0 rounded-[1.75rem] bg-[radial-gradient(circle_at_32%_22%,rgba(242,224,78,0.35),transparent_62%)]" />
-              <Icon3D name="trophy" size={86} className="relative drop-shadow-[0_16px_24px_rgba(11,39,48,0.18)]" />
-              <span className="relative font-grotesk text-small tracking-[0.24em] text-[#0B2730]/55" dir="ltr">
-                FOCUS / IMPACT
-              </span>
+          <div className="relative mt-12 hidden w-64 lg:block">
+            <div className="relative h-72 overflow-hidden rounded-[1.75rem] border border-gold/45 shadow-soft">
+              <Image
+                src="/images/photos/work-5.webp"
+                alt=""
+                fill
+                sizes="256px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,24,30,0.05)_35%,rgba(4,24,30,0.82)_100%)]" />
+              <span className="absolute left-4 top-4 h-3 w-3 border-l border-t border-white/70" />
+              <span className="absolute right-4 top-4 h-3 w-3 border-r border-t border-white/70" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+                <span className="font-grotesk text-small tracking-[0.24em] text-white/85" dir="ltr">
+                  FOCUS / IMPACT
+                </span>
+                <Icon3D name="trophy" size={56} />
+              </div>
             </div>
-            <Icon3D name="sparkles" size={24} className="absolute -end-3 top-2" />
+            <span className="absolute -end-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#FBF8F1] shadow-soft dark:bg-[#0B2730]">
+              <Icon3D name="sparkles" size={16} />
+            </span>
           </div>
         </div>
 

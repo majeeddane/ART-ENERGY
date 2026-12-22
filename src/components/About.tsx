@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { m as motion, useScroll, useTransform } from "framer-motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { Sparkle, Check } from "@/components/ui/Icons";
@@ -30,38 +31,47 @@ function IdeaVisual({ top, bottom }: { top: string; bottom: string }) {
   return (
     <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[440px]">
       <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-gold/30" />
-      <div className="absolute inset-6 rounded-full border border-ink/10" />
-      <div className="absolute inset-0 rounded-full border border-gold/35 bg-[radial-gradient(circle_at_32%_24%,#FFFDF8_0%,#FAF2DD_48%,#EEE0BA_100%)] shadow-[0_40px_90px_-55px_rgba(209,162,70,0.5)]" />
-      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.55),transparent_55%)]" />
-
-      <div className="absolute inset-0 flex items-center justify-center">
+      <div className="absolute inset-5 overflow-hidden rounded-full border border-gold/40 shadow-[0_40px_90px_-55px_rgba(11,39,48,0.65)]">
         <motion.div
-          className="absolute"
-          style={
-            reduced
-              ? { opacity: 1 }
-              : { opacity: qOpacity, scale: qScale, rotate: qRotate, y: qY }
-          }
+          className="absolute inset-0"
+          style={reduced ? { opacity: 1 } : { opacity: qOpacity, scale: qScale, y: qY }}
         >
-          <Icon3D
-            name="magnifier"
-            size={150}
-            className="drop-shadow-[0_16px_26px_rgba(11,39,48,0.18)]"
+          <Image
+            src="/images/photos/journal-2.webp"
+            alt=""
+            fill
+            sizes="(max-width: 640px) 85vw, 440px"
+            className="object-cover"
           />
         </motion.div>
-
         <motion.div
-          className="absolute flex items-center justify-center"
-          style={
-            reduced
-              ? { opacity: 1 }
-              : { opacity: ideaOpacity, scale: ideaScale, rotate: ideaRotate }
-          }
+          className="absolute inset-0"
+          style={reduced ? { opacity: 0 } : { opacity: ideaOpacity, scale: ideaScale }}
         >
-          <span className="absolute h-[80%] w-[80%] rounded-full border border-ink/10" />
-          <Icon3D name="light-bulb" size={176} className="drop-shadow-[0_18px_28px_rgba(11,39,48,0.22)]" />
+          <Image
+            src="/images/photos/work-6.webp"
+            alt=""
+            fill
+            sizes="(max-width: 640px) 85vw, 440px"
+            className="object-cover"
+          />
         </motion.div>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,24,30,0.04)_45%,rgba(4,24,30,0.42)_100%)]" />
+        <span className="absolute inset-3 rounded-full border border-white/25" />
       </div>
+
+      <motion.div
+        className="absolute bottom-10 start-8"
+        style={reduced ? { opacity: 1 } : { opacity: qOpacity, rotate: qRotate }}
+      >
+        <Icon3D name="magnifier" size={64} />
+      </motion.div>
+      <motion.div
+        className="absolute bottom-10 start-8"
+        style={reduced ? { opacity: 0 } : { opacity: ideaOpacity, rotate: ideaRotate }}
+      >
+        <Icon3D name="light-bulb" size={64} />
+      </motion.div>
 
       <span className="absolute -start-3 top-8 rounded-full border border-ink/15 bg-[#FBF8F1] px-3 py-1.5 font-grotesk text-small tracking-[0.24em] text-ink/70" dir="ltr">
         {top}

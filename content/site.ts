@@ -1046,7 +1046,7 @@ export const defaultSettings: SiteSettings = {
   campaignMin: 10000,
   campaignMax: 15000,
   logoUrl: "/images/brand/art-energy-logo.webp",
-  heroImage: "/images/hero/art-energy-hero.webp",
+  heroImage: "/images/photos/campaign.webp",
   ogImage: "/og-image.jpg",
   favicon: "/favicon-32.png",
   keywordsAr: [
